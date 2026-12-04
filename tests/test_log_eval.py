@@ -21,28 +21,31 @@ def test_query_log_round_trip(tmp_path):
 
 @pytest.fixture
 def fake_test_set(tmp_path):
-    """A made-up spreadsheet in the same layout (the real questions are never used in tests)."""
+    """A made-up workbook in the course template's layout (the real questions are never used in tests)."""
     import openpyxl
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Test Set"
-    ws.append(["#", "Type", "Type (in full)", "Set", "Follow-up of", "Question", "Ground-truth answer", "Source location"])
-    ws.append([1, "DIR", "", "Development", None, "Made-up question one?", "x", "y"])
-    ws.append([2, "DOC", "", "Held-out", None, "SECRET held-out question?", "x", "y"])
-    ws.append([3, "COM", "", "Development", 1, "Made-up follow-up?", "x", "y"])
+    ws.append(["QID", "Question", "Ground-truth answer", "Source location", "Set", "Type"])
+    ws.append(["Q01", "Made-up question one?", "x", "y", "Development", "Direct lookups"])
+    ws.append(["Q02", "SECRET held-out question?", "x", "y", "Held-out", "Answerable only from the documents"])
+    ws.append(["Q03", "Made-up follow-up?", "x", "y", "Development", "Requiring information to be combined"])
+    ws.append(["Q04", None, None, None, None, None])               # an empty template row
     path = tmp_path / "test_set.xlsx"
     wb.save(path)
+    (tmp_path / "follow_ups.csv").write_text("QID,Follow-up of\nQ03,Q01\n", encoding="utf-8")
     return path
 
 
 def test_held_out_questions_are_not_loaded_by_default(fake_test_set):
-    qs = load_test_set(fake_test_set)
+    qs = load_test_set(fake_test_set, follow_ups=fake_test_set.parent / "follow_ups.csv")
     assert [q.number for q in qs] == [1, 3]
+    assert [q.type for q in qs] == ["DIR", "COM"]
     assert all("SECRET" not in q.question for q in qs)
-    assert [q.number for q in load_test_set(fake_test_set, allow_held_out=True)] == [1, 2, 3]
+    assert [q.number for q in load_test_set(fake_test_set, allow_held_out=True, follow_ups=fake_test_set.parent / "follow_ups.csv")] == [1, 2, 3]
 
 
 def test_follow_up_brings_its_parent(fake_test_set):
-    qs = load_test_set(fake_test_set)
+    qs = load_test_set(fake_test_set, follow_ups=fake_test_set.parent / "follow_ups.csv")
     picked = with_parents([q for q in qs if q.number == 3], qs)
     assert [q.number for q in picked] == [1, 3]

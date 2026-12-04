@@ -2,7 +2,7 @@
 
 IT8413 Generative AI for Data Insights · Bahrain Polytechnic · Group Project, Brief D · **Group G3**
 
-BizLocate BH helps advisors answer people who want to open a small business in Bahrain: **where** similar businesses are, **what each area is like** (residents, land use, area) and **which registration and licensing rules apply**. Every number is computed in code from published datasets, every rule is cited to its official document, and the tool says so when the sources cannot answer.
+BizLocate BH helps advisors answer people who want to open a small business in Bahrain: **where** similar businesses are, **what each area is like** (residents, land use, area) and **which registration and licensing rules apply**. Every number is computed in code from published datasets, every rule is quoted word for word from its official document and cited, and the tool says so when the sources cannot answer.
 
 **Try it online:** https://bizlocate-bh.streamlit.app
 
@@ -60,7 +60,7 @@ All settings are in `app/config.py` and shown in the sidebar.
 ## Evaluation
 
 ```
-python scripts/run_eval.py --run v1 --test-set "<path to IT8413_G3_Test_Set_and_Results.xlsx>"
+python scripts/run_eval.py --run v1 --test-set "<path to G3 - Test Set and Results.xlsx>"
 ```
 `--run` can be `control` (question only), `baseline` (all sources pasted in, no retrieval or tools), `v1` or `v2` (v2 changes one setting: `V2_CHANGE` in `app/config.py`). Runs use the **development** questions and save `results/<run>_development_<date>.csv`. The held-out questions stay locked until the final evaluation (`--final`).
 

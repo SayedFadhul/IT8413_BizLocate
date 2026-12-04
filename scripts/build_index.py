@@ -5,7 +5,7 @@ Run once after scripts/setup_sources.py, and again if the chunk size or embeddin
     python scripts/build_index.py --version v2 # if the v2 change is the chunk size or embedding model
 
 It sends about 9 batched embedding requests (20 passages each) and saves documents/index/*.json,
-which Git ignores because it contains the documents' text.
+which is stored in the repository with the documents.
 """
 from __future__ import annotations
 

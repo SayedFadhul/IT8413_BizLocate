@@ -47,6 +47,22 @@ def test_keyword_search():
     assert keyword_search(chunks, "food premises licence")[0][1].id == "P1"
 
 
+def test_text_layer_fixes_give_the_printed_words():
+    from app.documents import _clean_line
+    assert (_clean_line("D6", "the MOH approval for the interior design requirem ents of")
+            == "the MOH approval for the interior design requirements of")
+    assert (_clean_line("D6", "called “Food Truck Activity Licensing ” s ervice, allows")
+            == "called “Food Truck Activity Licensing” service, allows")
+    assert (_clean_line("D3", "2. “ No objection ” letter from the current employer")
+            == "2. “No objection” letter from the current employer")
+    assert _clean_line("D3", "the sole proprietorship ’ s individual") == "the sole proprietorship’s individual"
+    # printed as they are: contents dot leaders, the space inside a link, and D4's own "under neath"
+    assert _clean_line("D3", "Introduction ......... 3") == "Introduction ......... 3"
+    assert _clean_line("D3", "(www.business.gov.bh ) by following") == "(www.business.gov.bh ) by following"
+    assert _clean_line("D4", "of dirt under neath these devices.") == "of dirt under neath these devices."
+    assert _clean_line("D1", "Article (8) :") == "Article (8) :"          # other documents are not changed
+
+
 @pytest.mark.skipif(not (DOCS_DIR / "D4_MOH_Food_Safety_Guideline_FCS3_v4.pdf").exists(),
                     reason="documents not downloaded")
 def test_real_collection():
@@ -57,6 +73,8 @@ def test_real_collection():
     assert all(1 <= c.words <= 200 for c in chunks)
     assert not any("| Food Safety Guideline in Food Premises" in c.text for c in chunks)   # page headers removed
     assert any("Article (10)" in c.sections for c in chunks if c.doc == "D2")
+    d6 = " ".join(c.text for c in chunks if c.doc == "D6")
+    assert "interior design requirements of" in d6 and "requirem ents" not in d6
 
 
 def test_every_amended_document_carries_a_currency_note():

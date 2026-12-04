@@ -28,13 +28,19 @@ from google.genai import types
 
 from app import query_log
 from app.assistant import Answer, Assistant, response_text
-from app.config import LOG_DIR, RESULTS_DIR, Settings
+from app.config import LOG_DIR, RESULTS_DIR, ROOT, Settings
 from app.data_prep import Datasets
 from app.gemini import Gemini, failure_tag
 
 RUNS = ("control", "baseline", "v1", "v2")
 SET_DEV, SET_HELD = "Development", "Held-out"
 SHEET = "Test Set"
+FOLLOW_UPS = ROOT / "data" / "test_set_follow_ups.csv"     # QID,Follow-up of (e.g. Q11,Q10)
+TYPE_CODES = {"Answerable only from the documents": "DOC",
+              "Requiring information to be combined": "COM",
+              "Not answerable from any of the sources": "UNA",
+              "Questions where the correct answer contradicts a common expectation": "CTR",
+              "Direct lookups": "DIR"}
 
 BASELINE_INSTRUCTION = (
     "You answer questions from advisors at a business support centre in Bahrain. Use only the sources "
@@ -51,24 +57,39 @@ class TestQuestion:
     question: str
 
 
-def load_test_set(path: Path, allow_held_out: bool = False) -> list[TestQuestion]:
-    """The questions of the test-set spreadsheet. Held-out rows are skipped unless allow_held_out is True."""
+def qid_number(qid) -> int:
+    """'Q07' -> 7 (a plain number is accepted too)."""
+    return int(str(qid).strip().lstrip("Qq"))
+
+
+def load_follow_ups(path: Path = FOLLOW_UPS) -> dict[int, int]:
+    """Follow-up question -> the question it follows (the test-set template has no column for this)."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as f:
+        return {qid_number(r["QID"]): qid_number(r["Follow-up of"]) for r in csv.DictReader(f) if r.get("QID")}
+
+
+def load_test_set(path: Path, allow_held_out: bool = False, follow_ups: Path = FOLLOW_UPS) -> list[TestQuestion]:
+    """The questions of the test-set workbook (the course template: QID, Question, ..., Set, Type).
+    Held-out rows are skipped unless allow_held_out is True."""
     import openpyxl
 
+    parents = load_follow_ups(follow_ups)
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     rows = wb[SHEET].iter_rows(values_only=True)
     header = [str(h).strip() if h is not None else "" for h in next(rows)]
-    col = {name: header.index(name) for name in ("#", "Type", "Set", "Follow-up of", "Question")}
+    col = {name: header.index(name) for name in ("QID", "Question", "Set", "Type")}
     out = []
     for row in rows:
-        number, qset = row[col["#"]], row[col["Set"]]
-        if number is None or qset not in (SET_DEV, SET_HELD):
-            continue
+        qid, qset = row[col["QID"]], row[col["Set"]]
+        if qid is None or qset not in (SET_DEV, SET_HELD):
+            continue                                    # empty template rows have no Set
         if qset == SET_HELD and not allow_held_out:
             continue                                    # skipped before the question text is read
-        parent = row[col["Follow-up of"]]
-        out.append(TestQuestion(number=int(number), set=qset, type=str(row[col["Type"]]),
-                                follow_up_of=int(parent) if parent not in (None, "") else None,
+        number = qid_number(qid)
+        out.append(TestQuestion(number=number, set=qset, type=TYPE_CODES.get(row[col["Type"]], str(row[col["Type"]])),
+                                follow_up_of=parents.get(number),
                                 question=str(row[col["Question"]]).strip()))
     wb.close()
     return out

@@ -3,7 +3,10 @@
 Method (as in Lab 3.3, "Splitting the Laws into Chunks"):
   1. Read each document page by page, so every passage keeps its page numbers for citations.
      Six PDFs have a text layer (read with pypdf). D1a and D3a are scans: their text is the
-     group's checked OCR text in documents/ocr/.
+     group's checked OCR text in documents/ocr/. The text layers of D3 and D6 break some words
+     ("requirem ents") and put spaces before punctuation that the printed pages do not show. Each of
+     these was checked against the printed page and is joined again (TEXT_LAYER_FIXES), so a quoted
+     rule keeps the printed words.
   2. Split each page into paragraphs: a new paragraph starts at a blank line, a heading
      (Article (10), Section 5, 5.4.5 ...) or a list item.
   3. Group whole paragraphs into passages of at most `chunk_words` words (200 in v1, as in the lab),
@@ -55,6 +58,24 @@ D4_HEADER = re.compile(r"^\d+\s*\|\s*Food Safety Guideline in Food Premises", re
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[A-Za-z]")
 
+# Words the D3 and D6 text layers break in two, each checked against the printed page.
+# (D4 p. 17 prints "under neath" with a real space, so it is not changed.)
+TEXT_LAYER_FIXES = {
+    "D3": [("Docu m e nts", "Documents"), ("sha ll be certif ie d b y the follo w in g", "shall be certified by the following"),
+           ("registra tion", "registration"), ("Fore ign", "Foreign"), ("Ba hra in", "Bahrain"),
+           ("submit ting", "submitting")],
+    "D6": [("environm ent", "environment"), ("investm ent", "investment"), ("proced ures", "procedures"),
+           ("accord ance", "accordance"), ("standard s", "standards"), ("s ervice", "service"), ("e- portal", "e-portal"),
+           ("conclud ing", "concluding"), ("requirem ents", "requirements"), ("perform ance", "performance")],
+}
+# Spaces the same two text layers put before punctuation and inside quotation marks. Dot leaders of a
+# contents page and the space printed inside the link "(www.business.gov.bh )" stay as they are.
+SPACED_PUNCTUATION = [
+    (re.compile(r"(?<=\w) (?=[,;:”]|\.(?!\.))"), ""),     # "system ." -> "system.", "Licensing ”" -> "Licensing”"
+    (re.compile(r"“ (?=\w)"), "“"),                       # "“ No objection" -> "“No objection"
+    (re.compile(r"(?<=\w) ?’ s\b"), "’s"),                # "facility’ s" -> "facility’s"
+]
+
 
 @dataclass
 class Page:
@@ -105,7 +126,13 @@ def _clean_line(doc: str, line: str) -> str | None:
         return None
     if ARABIC.search(line) and len(ARABIC.findall(line)) > len(LATIN.findall(line)):
         return None                                     # D5 prints Arabic and English side by side: keep the English
-    return re.sub(r"\s+", " ", line)
+    line = re.sub(r"\s+", " ", line)
+    if doc in TEXT_LAYER_FIXES:                         # D3 and D6: the printed words, not the text layer's
+        for wrong, right in TEXT_LAYER_FIXES[doc]:
+            line = re.sub(rf"\b{re.escape(wrong)}\b", right, line)
+        for pattern, repl in SPACED_PUNCTUATION:
+            line = pattern.sub(repl, line)
+    return line
 
 
 def ocr_file_for(name: str) -> str:

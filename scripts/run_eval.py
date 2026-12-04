@@ -1,9 +1,9 @@
 """Run one evaluation configuration on the test set and save the results.
 
 Examples (from the repository folder):
-    python scripts/run_eval.py --run control  --test-set "<path to IT8413_G3_Test_Set_and_Results.xlsx>"
+    python scripts/run_eval.py --run control  --test-set "<path to G3 - Test Set and Results.xlsx>"
     python scripts/run_eval.py --run baseline --test-set "..."
-    python scripts/run_eval.py --run v1       --test-set "..." --questions 9,10,11
+    python scripts/run_eval.py --run v1       --test-set "..." --questions Q09,Q10,Q11
     python scripts/run_eval.py --run v2       --test-set "..."
 
 Only DEVELOPMENT questions are run. The held-out questions are reserved for the final evaluation
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import get_api_key, get_settings  # noqa: E402
 from app.data_prep import load_all  # noqa: E402
-from app.evaluation import RUNS, Runner, baseline_sources, load_test_set, run_questions, with_parents  # noqa: E402
+from app.evaluation import RUNS, Runner, baseline_sources, load_test_set, qid_number, run_questions, with_parents  # noqa: E402
 from app.gemini import Gemini  # noqa: E402
 
 
@@ -54,7 +54,7 @@ def main() -> int:
 
     questions = load_test_set(Path(args.test_set), allow_held_out=args.final)
     if args.questions:
-        wanted = {int(x) for x in args.questions.split(",")}
+        wanted = {qid_number(x) for x in args.questions.split(",")}
         missing = wanted - {q.number for q in questions}
         if missing:
             print(f"Not run (held-out or unknown): {sorted(missing)}")
