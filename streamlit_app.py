@@ -3,7 +3,7 @@
 Run:  streamlit run streamlit_app.py
 
 Page layout
-  Sidebar ........ settings in use (F10: model, settings, v1/v2 change), API key, filters (F2)
+  Sidebar ........ settings in use (F10: model, settings, the change of each version), API key, filters (F2)
   Dashboard ...... summary figures and charts for the current filters (F3)
   Ask ............ questions over the data and documents, with citations (F4-F8)
   Report ......... downloadable report for the current filters (F9)
@@ -20,7 +20,7 @@ import importlib.util
 
 import streamlit as st
 
-from app.config import DATA_EXTRACTED, V2_CHANGE, describe_v2_change, get_api_key, get_settings
+from app.config import DATA_EXTRACTED, describe_change, get_api_key, get_settings, ready_versions
 from app.ui_style import apply_style, footer, page_header, sidebar_brand
 
 st.set_page_config(page_title="BizLocate BH", page_icon=":material/location_on:", layout="wide")
@@ -59,8 +59,10 @@ ds = get_data() if has("data") else None
 # ------------------------------------------------------------------ sidebar: settings in use (F10)
 with st.sidebar:
     sidebar_brand()
-    version = st.segmented_control("Version", ["v1", "v2"], default="v1", key="version",
-                                   help="v2 = v1 with exactly one setting changed (brief 7.5).") or "v1"
+    versions = ready_versions()
+    version = st.segmented_control("Version", versions, default="v1", key="version",
+                                   help="Each version = the one before it with exactly one setting changed "
+                                        "(brief 7.5).") or "v1"
     settings = get_settings(version)
     with st.expander("Settings in use", expanded=False, icon=":material/tune:"):
         st.markdown(
@@ -68,14 +70,16 @@ with st.sidebar:
             f"**Backup model (only if busy, not in evaluation runs):** `{settings.fallback_model}`  \n"
             f"**Embeddings:** `{settings.embedding_model}`  \n"
             f"**Temperature:** {settings.temperature} · **Thinking:** {settings.thinking_level}  \n"
+            f"**Check rule in the prompt:** {'on' if settings.check_rule else 'off'}  \n"
+            f"**Area change note in the function description:** "
+            f"{'on' if settings.area_note_in_description else 'off'}  \n"
             f"**Max output tokens:** {settings.max_output_tokens}  \n"
             f"**Passages per question (k):** {settings.top_k} · **Chunk size:** {settings.chunk_words} words  \n"
             f"**Generation calls per question (max):** {settings.max_generation_calls}  \n"
             f"**Follow-up memory:** {settings.history_turns} previous questions"
         )
-    st.caption(f"**Changed in v2:** {describe_v2_change()}")
-    if version == "v2" and not V2_CHANGE:
-        st.caption("v2 is still identical to v1.")
+    for v in versions[1:]:
+        st.caption(f"**Changed in {v}:** {describe_change(v)}")
 
     key = get_api_key()
     if not key:

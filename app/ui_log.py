@@ -2,7 +2,7 @@
 
 Shows every question asked in the app, with the answer, citations, response time, tokens and cost,
 and lets the log be downloaded (JSON Lines with every field, or CSV with the main fields).
-The settings and the v1/v2 change of each record are stored in the log itself.
+The settings and the version of each record are stored in the log itself.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import json
 import streamlit as st
 
 from app import query_log
-from app.config import Settings, describe_v2_change
+from app.config import Settings, describe_changes
 from app.ui_style import card, card_title
 
 
@@ -19,7 +19,7 @@ def render_log(settings: Settings) -> None:
     records = query_log.read()
     st.caption(f":material/save: Every question asked in the app is saved in `logs/query_log.jsonl` (one JSON record "
                f"per question). Settings now: **{settings.version}**, model `{settings.model}`. "
-               f"Changed in v2: {describe_v2_change()}.")
+               f"Version changes: {describe_changes()}.")
     if not records:
         st.info("No questions have been asked yet.", icon=":material/inbox:")
         return

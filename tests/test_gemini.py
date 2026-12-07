@@ -85,7 +85,7 @@ def test_evaluation_keeps_the_lab_pauses_and_gives_up_after_them(monkeypatch):
 def test_request_settings_come_from_config():
     g = Gemini("test-value-not-a-key", get_settings("v1"))
     cfg = g.config("instruction", tools=[types.FunctionDeclaration(name="f", description="d")], tool_mode="AUTO")
-    assert cfg.temperature == 1.0 and cfg.max_output_tokens == 1024
+    assert cfg.temperature == 1.0 and cfg.max_output_tokens == 4096
     assert cfg.system_instruction == "instruction"
     assert cfg.automatic_function_calling.disable is True       # we run the functions ourselves
     assert cfg.tool_config.function_calling_config.mode == "AUTO"

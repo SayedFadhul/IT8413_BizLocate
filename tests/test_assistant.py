@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from google.genai import errors, types
 
-from app.assistant import REFUSAL, Assistant, is_follow_up, parse_citations
+from app.assistant import CHECK_RULE, REFUSAL, SYSTEM_INSTRUCTION, Assistant, is_follow_up, parse_citations
 from app.config import get_settings
 from app.data_prep import load_all
 from app.data_tools import DataTools
@@ -43,7 +43,8 @@ class FakeGemini:
         return [[1.0, 0.0, 0.0] for _ in texts]
 
     def generate(self, contents, usage, system_instruction=None, tools=None, tool_mode=None):
-        self.requests.append({"contents": list(contents), "tools": tools, "tool_mode": tool_mode})
+        self.requests.append({"contents": list(contents), "tools": tools, "tool_mode": tool_mode,
+                              "system_instruction": system_instruction})
         r = self.responses.pop(0)
         usage.add_response(r)
         return r
@@ -85,6 +86,33 @@ def test_last_call_cannot_call_functions(tools, index):
     assert fake.requests[-1]["tools"] is None and modes[-1] is None      # no function list on the last call
     assert all(m == "AUTO" for m in modes[:-1]) and all(r["tools"] for r in fake.requests[:-1])
     assert len(fake.requests) == s.max_generation_calls and a.text == "Done [T1]."
+
+
+def test_v4_changes_only_the_area_description(tools, index):
+    sent = {}
+    for version in ("v3", "v4"):
+        fake = FakeGemini([text_response("Answer [P1].")])
+        Assistant(fake, get_settings(version), tools=tools, index=index).ask("Question?")
+        sent[version] = fake.requests[0]
+    assert sent["v3"]["system_instruction"] == sent["v4"]["system_instruction"]
+    v3 = {d.name: d.description for d in sent["v3"]["tools"]}
+    v4 = {d.name: d.description for d in sent["v4"]["tools"]}
+    assert [name for name in v3 if v3[name] != v4[name]] == ["get_area"]
+    assert "five governorates" in v3["get_area"] and "five governorates" not in v4["get_area"]
+
+
+def test_v2_adds_only_the_check_rule_to_the_prompt(tools, index):
+    sent = {}
+    for version in ("v1", "v2"):
+        fake = FakeGemini([text_response("Answer [P1].")])
+        Assistant(fake, get_settings(version), tools=tools, index=index).ask("Question?")
+        sent[version] = fake.requests[0]["system_instruction"]
+    assert sent["v1"] == SYSTEM_INSTRUCTION and CHECK_RULE not in sent["v1"]
+    added = [line for line in sent["v2"].split("\n") if line not in SYSTEM_INSTRUCTION.split("\n")]
+    assert added == [CHECK_RULE]                                   # v2 = v1 + one rule, nothing else changed
+    assert sent["v2"].replace(CHECK_RULE + "\n", "") == SYSTEM_INSTRUCTION
+    lines = sent["v2"].split("\n")
+    assert lines[lines.index(CHECK_RULE) - 1].startswith("- Answer every part of the question")
 
 
 def test_refusal_is_detected(tools, index):

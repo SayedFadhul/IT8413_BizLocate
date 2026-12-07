@@ -58,6 +58,27 @@ Rules:
 - If the Note of a passage you use says that the article you rely on was amended or is out of date, say so in your answer.
 - Write short, plain English: the direct answer first, then the details."""
 
+# v2 (brief 7.5): one extra rule, added when Settings.check_rule is on. In v1 the right passage or function result
+# was given to the model, but a condition of a rule or the asked place's own figure was left out of the answer.
+CHECK_RULE = ("- Before you answer, check the passages and function results again for facts the question needs that "
+              "your answer would leave out. Quote a rule together with every condition or exception that comes with it "
+              "(for example a part that starts with \"unless\", \"except\" or \"provided that\"), also when another "
+              "passage gives the same rule with that condition. When the question is about one place (for example the "
+              "governorate with the most of something), give that place's own value for each other measure the "
+              "question asks about, with its rank if the function result gives one, not only the value of the top "
+              "place.")
+
+
+def system_instruction(settings: Settings) -> str:
+    """The system prompt for these settings: the v1 rules, with CHECK_RULE after the 'Answer every part' rule
+    when settings.check_rule is on (v2)."""
+    if not settings.check_rule:
+        return SYSTEM_INSTRUCTION
+    lines = SYSTEM_INSTRUCTION.split("\n")
+    i = next(n for n, line in enumerate(lines) if line.startswith("- Answer every part of the question"))
+    return "\n".join(lines[:i + 1] + [CHECK_RULE] + lines[i + 1:])
+
+
 FOLLOW_UP_WORDS = re.compile(r"\b(it|its|that|this|those|these|they|them|there|same|also|above|previous|instead)\b", re.I)
 CITATION_GROUP = re.compile(r"\[([^\[\]]{1,80})\]")
 CITATION_ID = re.compile(r"\b([PT]\d+)\b")
@@ -264,7 +285,7 @@ class Assistant:
         contents.append(types.Content(role="user", parts=[types.Part(text=prompt)]))
 
         # 3. generation with tool use: at most max_generation_calls calls
-        declarations = self.tools.declarations() if self.tools is not None else None
+        declarations = self.tools.declarations(s.area_note_in_description) if self.tools is not None else None
         next_id = 1 + sum(len(h.tool_results) for h in history)
         response = None
         for call_no in range(1, s.max_generation_calls + 1):
@@ -272,7 +293,7 @@ class Assistant:
             # The last call gets no function list at all, so it must write the answer
             # (with the list and mode NONE the model sometimes still asked for a function).
             use_tools = declarations if (declarations and not last) else None
-            response = self.gemini.generate(contents, ans.usage, SYSTEM_INSTRUCTION, tools=use_tools,
+            response = self.gemini.generate(contents, ans.usage, system_instruction(s), tools=use_tools,
                                             tool_mode="AUTO" if use_tools else None)
             calls = response.function_calls or []
             if not calls or last:
