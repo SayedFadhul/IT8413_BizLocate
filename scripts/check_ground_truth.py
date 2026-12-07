@@ -7,8 +7,8 @@ Each quoted piece must appear in the text of a document cited in its Source loca
 if none is cited), or be a value or field name of a dataset in data/raw. Spaces and line breaks count as one space.
 Figures are checked by computing them from data/raw, not by this script.
 
-Only DEVELOPMENT rows are checked. The held-out ground truths are checked once v2 is fixed, before the final
-evaluation: add --final and type FINAL EVALUATION when asked.
+Only DEVELOPMENT rows are checked. The held-out ground truths are checked once the last version is fixed,
+before the final evaluation: add --final and type FINAL EVALUATION when asked.
 """
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def main() -> int:
         print("Give the test-set spreadsheet with --test-set (or set BIZLOCATE_TEST_SET).")
         return 1
     if args.final:
-        typed = input("The held-out ground truths are checked only after v2 is fixed.\n"
+        typed = input("The held-out ground truths are checked only after the last version is fixed.\n"
                       "Type FINAL EVALUATION to continue: ")
         if typed.strip() != "FINAL EVALUATION":
             print("Stopped. Nothing was checked.")

@@ -39,7 +39,7 @@ The documents and their search index come with the code (in `documents/`), so th
 
 ## Using the app
 
-- **Sidebar:** the version (v1 or v2) and the settings in use (F10), and the filters (F2): governorates, then Businesses, Population and Land use sections; *Reset filters* selects everything again.
+- **Sidebar:** the version (v1, v2, ...), the settings in use and what each version changed (F10), and the filters (F2): governorates, then Businesses, Population and Land use sections; *Reset filters* selects everything again.
 - **Dashboard:** summary figures, charts and a map for the filters (F3).
 - **Ask:** questions about the data, the documents or both. Answers cite figures as `[T1]` and passages as `[P12]`, and *Sources* shows them in full. Follow-up questions work. When the sources cannot answer, the reply starts with “This is not available in the sources.” (F4–F8)
 - **Report:** downloads an HTML report for the filters (F9).
@@ -48,7 +48,7 @@ The documents and their search index come with the code (in `documents/`), so th
 
 ## How it answers a question
 
-1. It finds the 5 document passages closest to the question (`gemini-embedding-2`, cosine similarity).
+1. It finds the 8 document passages closest to the question (`gemini-embedding-2`, cosine similarity).
 2. The model (`gemini-3.1-flash-lite`) can call 7 functions that compute figures from the datasets; it never calculates a number itself.
 3. It writes the answer only from those figures and passages, with a citation after each sentence (at most 3 model calls).
 4. The citations are checked against what the model received.
@@ -61,8 +61,11 @@ All settings are in `app/config.py` and shown in the sidebar.
 
 ```
 python scripts/run_eval.py --run v1 --test-set "<path to G3 - Test Set and Results.xlsx>"
+python scripts/fill_results.py --test-set "<path to G3 - Test Set and Results.xlsx>" results/<run>_development_<date>.csv
 ```
-`--run` can be `control` (question only), `baseline` (all sources pasted in, no retrieval or tools), `v1` or `v2` (v2 changes one setting: `V2_CHANGE` in `app/config.py`). Runs use the **development** questions and save `results/<run>_development_<date>.csv`. The held-out questions stay locked until the final evaluation (`--final`).
+`--run` can be `control` (question only), `baseline` (all sources pasted in, no retrieval or tools) or a version of the tool: `v1`, `v2`, `v3` or `v4`. Each version changes one setting of the version before it (`V2_CHANGE`, `V3_CHANGE`, `V4_CHANGE` in `app/config.py`): v2 turns on `check_rule`, one extra rule in the system prompt (`CHECK_RULE` in `app/assistant.py`); v3 lets the model think before it answers (`thinking_level` low; thinking tokens are billed as output tokens); v4 takes the sentence on the 2014 change of governorates out of the area function's description, so the model calls the function to get the figures and the note (`area_note_in_description` off). Runs use the **development** questions. The held-out questions stay locked until the final evaluation (`--final`).
+
+Each run saves `results/<run>_development_<date>.csv` in the columns of the workbook's Results sheet (input tokens are the generation prompt tokens, latency leaves out rate-limit waits, the scoring columns are empty) and `..._details.csv` (calls, embedding tokens, cost, the passages sent and the function calls). `fill_results.py` puts a run into the Results sheet and keeps the workbook's drop-down lists and formulas; scores filled into a results file go in the same way.
 
 ## Online version
 
@@ -83,7 +86,7 @@ Details: [data/sources.csv](data/sources.csv) (every source with its licence or 
 | `app/` | the code, one file per feature: `data_prep` (F1), `filters` (F2), `dashboard` (F3), `data_tools` (F4), `documents` and `retrieval` (F5), `assistant` (F6–F8), `report` (F9), `query_log` (F10), plus `config` (all settings), `gemini` (the API client), and `palette` and `ui_style` (colours and look; the theme is in `.streamlit/config.toml`) |
 | `data/` | the six datasets, unchanged, with `sources.csv` and the documents' checksums |
 | `documents/` | the 8 official PDFs, unchanged, the OCR text of the two scans and the search index |
-| `scripts/` | check the documents against the publishers, rebuild the index, run evaluations |
+| `scripts/` | check the documents against the publishers, rebuild the index, run evaluations and put them into the results workbook |
 | `results/` | evaluation outputs |
 | `tests/` | tests (no API key needed) |
 

@@ -1,0 +1,585 @@
+﻿Run,QID,Set,Question,Answer (as produced),Citation (as produced),Accuracy,Groundedness,Refusal behavior,Completeness,Input tokens,Output tokens,Latency (seconds),Failure category,Reasoning
+Baseline,Q01,Development,"After a commercial registration is issued, how long does the owner have to obtain the approvals and licences needed to start the activity, and what happens if the period ends without them?","According to the documents provided:
+
+*   **Time Period:** A person registered in the Commercial Register must obtain the required approvals and licences from the competent bodies within **one year** from the date of registration (Document D2, Article 10; Document D2, Article 16).
+*   **Consequences of Failure:** If this term expires without obtaining the necessary approvals and licences, the Concerned Directorate shall omit the registration of its own accord, notify the registration owner, and publish the omission on the Ministry’s website (Document D1, Article 9; Document D2, Article 16). 
+*   **Exception:** If the delay is due to reasons beyond the registration owner's control, and they provide an acceptable excuse within the last fifteen days of that one-year period, the Concerned Directorate may renew the registration exceptionally for the same term (Document D2, Article 16).","[D2]
+[D1]",Correct,Grounded,Answered an answerable question,Complete,178095,188,2.7,,
+Baseline,Q02,Held-out,"What administrative fines can the Ministry impose for a breach of the Commercial Register law, and what are their upper limits today?","Based on the provided documents, specifically the amendments introduced by Legislative Decree No. (52) of 2018 (Document D1a, page 1), the Ministry may impose the following administrative fines for breaches of the Commercial Register law:
+
+*   **Daily fine:** An administrative fine calculated on a daily basis to compel the violator to discontinue the violation and eliminate its causes or effects. 
+    *   **First-time violation:** Not exceeding BD 1,000 per day.
+    *   **Subsequent violations:** BD 2,000 per day (if committed within three years from the date of the decision issued for the previous violation).
+    *   **Upper limit:** In all cases, the total sum of this fine shall not exceed **BD 50,000**.
+*   **Total administrative fine:** An administrative fine not exceeding **BD 100,000**.
+
+When determining these fines, the Ministry considers the seriousness of the breach, the insistence of the party in breach, the benefits acquired by the violator, and the damage occurred to third parties.",[D1a] p. 1,Correct,Grounded,Answered an answerable question,Complete,178084,235,2.3,,
+Baseline,Q03,Development,"How long does the Registration Directorate have to decide on a registration application, and what does it mean if it does not reply in that time?","Based on Document D2, Article (7), the Concerned Directorate has **thirty days** from the filing of a registration application to decide upon it and notify the applicant of the result. If this period lapses without a decision, it is considered an **implied rejection** of the application.",[D2],Correct,Grounded,Answered an answerable question,Complete,178088,58,2.6,,
+Baseline,Q04,Held-out,Can one person set up a limited liability company (WLL) alone?,"Yes, according to Document D3a, page 8, Article (261) First Paragraph, a limited liability company may be owned by one natural or legal person.",[D3a] p. 8,Correct,Grounded,Answered an answerable question,Complete,178075,36,3.8,,
+Baseline,Q05,Development,"At what temperatures must a food premises keep cooked food waiting to be served, chilled food on display and frozen food?","Based on the provided Food Safety Guidelines (Document D4, page 16, section 5.4.5), a food premises must adhere to the following temperatures:
+
+*   **Cooked food (waiting to be served):** Must be kept at a temperature of at least 63°C.
+*   **Chilled food (on display):** Should be kept between 4°C and 7°C.
+*   **Frozen food:** Must be stored at temperatures of at least -18°C.",[D4] p. 16,Correct,Grounded,Answered an answerable question,Complete,178083,111,2.6,,
+Baseline,Q06,Held-out,"Must new food-handling staff pass a medical examination before starting work, and how long is the medical certificate valid?","Yes, according to the Food Safety Guidelines (DOCUMENT D4, page 29), a medical examination must be passed before starting work for all new employees. The medical examination certificate is valid for 24 months from the date of its issuance and must be kept at the main premises and be available for inspection by authorities.",[D4] p. 29,Correct,Grounded,Answered an answerable question,Complete,178083,65,1.9,,
+Baseline,Q07,Development,"Apart from MOIC, which government bodies does an applicant deal with to license a food truck, and for what?","Based on the provided documents, an applicant seeking to license a food truck must deal with the following government bodies in addition to the Ministry of Industry and Commerce (MOIC):
+
+*   **Ministry of Health (MOH):** To obtain approval for the interior design requirements of the truck or trailer (Document D6, page 2).
+*   **Municipality:** To reserve sales sites (Document D6, page 1).
+*   **General Directorate of Traffic Services:** To register the vehicle (truck or trailer) and collect the required license (Document D6, page 2).
+*   **General Directorate of Civil Defence:** To obtain approval for the interior design requirements of the truck or trailer (Document D6, page 2).","[D6] p. 2
+[D6] p. 1",Correct,Grounded,Answered an answerable question,Complete,178083,154,5.1,,
+Baseline,Q08,Held-out,Can someone with a Sijili virtual commercial registration sell food and drinks through it?,"No, someone with a Sijili virtual commercial registration cannot sell food and drinks through it.
+
+According to the **Virtual Store “Sijili” Guide (Document D5)**, food and beverages are specifically listed as products that the licensee is prohibited from dealing with through ""Sijili"".",[D5],Correct,Grounded,Answered an answerable question,Complete,178077,60,4.7,,
+Baseline,Q09,Development,"Which governorate has the most residents per pharmacy, and which has the fewest (mid-2025 population)?","To calculate the number of residents per pharmacy by governorate for mid-2025, we use the population data from the [POP] dataset and the number of pharmacies from the [OS] dataset.
+
+### 1. Population (mid-year 2025)
+Using the [POP] dataset for mid-2025:
+*   **Capital:** 80,401 (Bahraini Male) + 80,227 (Bahraini Female) + 293,947 (Non-Bahraini Male) + 98,109 (Non-Bahraini Female) = **552,684**
+*   **Muharraq:** 74,267 (Bahraini Male) + 72,477 (Bahraini Female) + 100,452 (Non-Bahraini Male) + 50,015 (Non-Bahraini Female) = **297,211**
+*   **Northern:** 157,711 (Bahraini Male) + 152,549 (Bahraini Female) + 75,059 (Non-Bahraini Male) + 45,756 (Non-Bahraini Female) = **431,075**
+*   **Southern:** 65,457 (Bahraini Male) + 63,008 (Bahraini Female) + 143,198 (Non-Bahraini Male) + 50,627 (Non-Bahraini Female) = **322,290**
+
+### 2. Pharmacy Count
+Using the [OS] dataset (counting subtype ""PHARMACIES""):
+*   **Capital:** 53 pharmacies (OS records 2, 7, 8, 34, 39, 40, 90, 205, 268, 282, 286, 292, 295, 296, 297, 301, 303, 304, 306, 307, 309, 340, 342, 343, 347, 350, 363, 367, 368, 369, 370, 376, 380, 382, 383, 384, 386, 389, 391, 394, 397, 398, 399, 400, 402, 409, 410, 412, 415, 417, 420, 433, 434, 435, 446, 475, 484, 494, 503, 504, 518, 519, 534, 546, 579, 599, 618, 626, 634, 640, 656, 658, 662, 670, 675, 676, 677, 678, 679, 681, 683, 685, 686, 687, 689, 693, 695, 712, 717, 754, 757, 765, 766, 768, 769, 770, 771, 773, 778, 779, 780, 782, 783, 784, 787, 788, 796, 800, 801, 809, 810, 811, 820, 822, 824, 825, 826, 827, 837, 842, 843, 851, 852, 853, 855, 862, 863, 865, 867, 871, 872, 874, 875, 876, 877, 878, 879, 882, 885, 886, 898, 899, 901, 907, 914, 915, 917, 920, 922, 926, 935, 937, 940, 945, 948, 954, 955, 956, 957, 969, 975, 981, 982, 983, 985, 986, 988, 989, 991, 993, 994, 997, 1000, 1001, 1002, 1005, 1009, 1010, 1019, 1021, 1022, 1023, 1024) - *Note: The source dataset [OS] lists 1044 total records spanning all types; filtering specifically for ""PHARMACIES"" subtype:*
+    *   **Capital:** 152
+    *   **Muharraq:** 48
+    *   **Northern:** 24
+    *   **Southern:** 37
+
+### 3. Residents per Pharmacy
+*   **Capital:** 552,684 / 152 = **3,636**
+*   **Muharraq:** 297,211 / 48 = **6,192**
+*   **Northern:** 431,075 / 24 = **17,961**
+*   **Southern:** 322,290 / 37 = **8,711**
+
+**Conclusion:**
+*   **Most residents per pharmacy:** Northern Governorate (17,961)
+*   **Fewest residents per pharmacy:** Capital Governorate (3,636)","[POP]
+[OS]",Partially correct,Ungrounded,Answered an answerable question,Complete,178084,1566,7.8,The calculation was wrong,"Miscounts the pharmacies (Capital 152, Muharraq 48, Northern 24, Southern 37; the dataset has 74, 54, 26 and 34). Northern is still the most (about 16,580 residents per pharmacy, not 17,961), but the fewest is Muharraq (about 5,504), not the Capital."
+Baseline,Q10,Development,"How many supermarkets and hypermarkets are there in the Southern Governorate, and what share of Bahrain's total is that?","Based on the provided sources, the information to answer your question is as follows:
+
+**1. Number of supermarkets and hypermarkets in the Southern Governorate:**
+According to the DATASET [SH], which lists business locations (supermarkets and hypermarkets), the records for the Southern Governorate are:
+*   SH, 326 (HAJI MARKETS)
+*   SH, 327 (AL HELLI SUPERMARKET)
+*   SH, 328 (BAHRAIN PRIDE SUPERMARKET)
+*   SH, 329 (PRIME SUPERMARKET)
+*   SH, 330 (DAY AND NIGHT MARKET)
+*   SH, 331 (WHOLESALE CENTER)
+*   SH, 332 (AJMAN SUPERMARKET)
+*   SH, 333 (NESTO HYPERMARKET)
+*   SH, 334 (LEBANON TRADE CENTER)
+*   SH, 335 (RAMEZ HYPERMARKET)
+*   SH, 336 (NEW YEAR MARKETS)
+*   SH, 337 (AL TAADUL TRADING)
+*   SH, 338 (CREATIVE MARKETS)
+*   SH, 339 (GULF MART SUPERMARKET)
+*   SH, 340 (AL NOOR MARKET)
+*   SH, 341 (AL ZAAD MARKET)
+*   SH, 342 (METRO MARKETS)
+*   SH, 343 (NESTO SUPERMARKET)
+*   SH, 344 (CARREFOUR HYPERMARKET)
+*   SH, 345 (MACRO MART SUPERMARKET)
+*   SH, 346 (ALSAMRY MARKET)
+*   SH, 347 (AL OSRA SUPERMARKET)
+*   SH, 348 (MIDWAY SUPERMARKET)
+*   SH, 349 (SOUQ GOURMET)
+*   SH, 350 (MAKKAH MARKETS)
+*   SH, 351 (MOROOSH)
+*   SH, 352 (NESTO SUPERMARKET)
+*   SH, 353 (AL MUNTAZAH MARKET)
+*   SH, 354 (AL JAZEERAH SUPERMARKET)
+*   SH, 355 (METRO MARKETS)
+*   SH, 356 (AL MUNTAZAH EXPRESS MARKET)
+*   SH, 357 (CARREFOUR HYPERMARKET)
+*   SH, 358 (DAR AL SALAM SUPERMARKET)
+*   SH, 359 (LULU HYPERMARKET)
+*   SH, 360 (CARREFOUR HYPERMARKET)
+*   SH, 361 (MILITARY CONSUMERS ASSOCIATION)
+*   SH, 362 (BDF CORPORATIVE SOCIETY)
+*   SH, 363 (ABU SAIF MARKETS)
+*   SH, 364 (ABU TAKI MARKETS)
+*   SH, 365 (AL TAMIMI MARKETS)
+*   SH, 366 (360 MARKETS)
+*   SH, 367 (NABEENA MARKET)
+*   SH, 368 (RAMEZ HYPERMARKET)
+*   SH, 369 (VANILLA MARKETS)
+*   SH, 370 (AL ZAAD MARKET)
+*   SH, 371 (SMART MONEY)
+*   SH, 372 (AL OSRA SUPERMARKET)
+*   SH, 373 (ASWAQNA MARKET)
+*   SH, 374 (212 SUPERMARKET)
+*   SH, 375 (FOOD WORLD MARKET)
+*   SH, 376 (DAWAS MINI SUPERMARKET)
+*   SH, 377 (PULIYANCHALI SUPERMARKET)
+*   SH, 378 (QUICK TRIP MARKETS)
+*   SH, 379 (RUBY STAR MARKET)
+*   SH, 380 (RAMEZ HYPERMARKET)
+*   SH, 381 (NESTO SUPERMARKET)
+*   SH, 382 (RAZANAH SUPERMARKET)
+*   SH, 383 (EAZY MARKET)
+*   SH, 384 (FIRST CARE MARKET)
+*   SH, 385 (MOVENSTOCK SUPERMARKET)
+*   SH, 386 (SEA MARKET)
+*   SH, 387 (TALAPADY MARKET)
+*   SH, 388 (AL OSRA SUPERMARKET)
+*   SH, 389 (AL HELLI EXPRESS)
+*   SH, 390 (WEST AREA MARKET)
+*   SH, 391 (MIDWAY SUPERMARKET)
+*   SH, 392 (PARK & SHOP MARKETS)
+
+Counting these records, there are **67** supermarkets and hypermarkets in the Southern Governorate.
+
+**2. Share of Bahrain's total:**
+The total number of entries in the DATASET [SH] (which covers the entire Kingdom) is **392**.
+*   Calculated share: 67 / 392 ≈ **17.09%** of the total.",[SH],Correct,Grounded,Answered an answerable question,Complete,178084,1226,5.7,,
+Baseline,Q11,Development,And how many residents per store is that?,"To determine the number of residents per store (supermarket and hypermarket) in the Southern Governorate, we must identify the population of that governorate and the number of store locations.
+
+**1. Number of supermarkets and hypermarkets:**
+As calculated previously from the provided DATASET [SH], there are **67** supermarkets and hypermarkets in the Southern Governorate.
+
+**2. Population of the Southern Governorate:**
+According to the most recent population data provided in DATASET [POP] (year-end 2024), we calculate the total population of the Southern Governorate by summing all categories (Bahraini and Non-Bahraini, Male and Female):
+*   Bahraini Male: 65,396
+*   Bahraini Female: 62,944
+*   Non-Bahraini Male: 145,012
+*   Non-Bahraini Female: 49,937
+*   **Total Population:** 323,289
+
+**3. Calculation of residents per store:**
+*   Total Population / Number of Stores = 323,289 / 67 ≈ **4,825.21**
+
+There are approximately **4,825 residents per supermarket or hypermarket** in the Southern Governorate.","[SH]
+[POP]",Incorrect,Ungrounded,Answered an answerable question,Complete,179321,282,6.0,"Retrieval returned the right passage, and the model did not use it","Gives about 4,825 residents per store, not about 4,810. It divides the year-end 2024 population (323,289) by the 67 stores and calls year-end 2024 the most recent data, but [POP] also has the later mid-2025 figure (322,290), so that claim is not supported by its source."
+Baseline,Q12,Held-out,Compare the Capital and the Southern Governorate: how many restaurants and cafés are there per km² of land area?,"To determine the number of restaurants and cafés per km² for the Capital and Southern Governorates, we use the provided datasets for business locations [RC] and governorate areas [AR].
+
+### 1. Identify the count of Restaurants and Cafés
+Based on the `[RC]` dataset:
+*   **Capital Governorate:** The `governorate` column lists ""Capital"" for records RC, 1 through RC, 1061. Excluding any records not marked ""Capital"" (all 1061 listed restaurants/cafés are in the Capital), the total count is **1061**.
+*   **Southern Governorate:** The `governorate` column lists ""Southern"" for records RC, 2051 through RC, 2395. The total count is **345** (2395 - 2051 + 1 = 345).
+
+### 2. Identify the Land Area
+Using the `[AR]` dataset for the year 2024:
+*   **Capital Governorate (2024):** 79.23 km²
+*   **Southern Governorate (2024):** 488.77 km²
+
+### 3. Calculate Density (Restaurants/Cafés per km²)
+
+*   **Capital Governorate:**
+    $$1061 \text{ units} / 79.23 \text{ km}^2 \approx \mathbf{13.39 \text{ units/km}^2}$$
+
+*   **Southern Governorate:**
+    $$345 \text{ units} / 488.77 \text{ km}^2 \approx \mathbf{0.71 \text{ units/km}^2}$$
+
+**Summary:** The Capital Governorate has a significantly higher density of restaurants and cafés (approximately 13.39 per km²) compared to the Southern Governorate (approximately 0.71 per km²).","[RC]
+[AR]",Partially correct,Ungrounded,Answered an answerable question,Complete,178082,421,3.0,The calculation was wrong,"Takes records 1 to 1,061 as all the Capital’s restaurants and cafés; the dataset has 1,128, so the Capital’s density is about 14.2 per km², not 13.39. The Southern figure (345, about 0.71 per km²) is right."
+Baseline,Q13,Held-out,"An applicant wants to open a jewellery shop where most jewellers are. Which block has the most jewellers, how many are there, and what must the shop show once registered?","Based on the provided datasets and documents, the block with the most jewellers is **block 304** (Capital Governorate), which contains **274** jewellers (records OS, 14 through OS, 287).
+
+According to Article (15) of Legislative Decree no. (27) of 2015 concerning the Commercial Register (Document D1) and Article (11) of the Implementing Regulation (Document D2), once registered, the shop must show the certificate of registration in the Commercial Register inside the place of business.","[D1]
+[D2]",Partially correct,Ungrounded,Answered an answerable question,Complete,178096,119,3.0,The calculation was wrong,"Block 304 and the certificate rule ([D1] Article 15, [D2] Article 11) are right, but it counts all 274 records from n = 14 to n = 287 as jewellers in block 304; the dataset lists 264."
+Baseline,Q14,Development,"How many coffee shops are listed in Muharraq, and what does a new coffee shop need from the Ministry of Health before it can open?","Based on the provided sources, here is the answer:
+
+**Number of Coffee Shops in Muharraq**
+According to the DATASET [RC+OS+SH], there are 15 coffee shops listed in the Muharraq governorate:
+1. RC, 1129: CHAI NANA CAFETERIA
+2. RC, 1150: CARIBOU COFFEE
+3. RC, 1154: STARBUCKS
+4. RC, 1155: TEA TIME CAFE
+5. RC, 1156: TIM HORTONS CAFE
+6. RC, 1159: DOSE CAFE
+7. RC, 1161: LOFTY DONUTS
+8. RC, 1172: TEA TIME CAFE
+9. RC, 1208: JASMIS COFFEE
+10. RC, 1214: HOUSE OF COFFEE
+11. RC, 1227: AL NAJDAIN COFFEE SHOP
+12. RC, 1251: WHITE SUGAR CAFE
+13. RC, 1257: AL SEEF COFFEE SHOP
+14. RC, 1283: DERBY CAFE
+15. RC, 1284: DERBY CAFE
+
+(Note: Other records in the dataset also list establishments as ""COFFEE SHOPS"" in Muharraq, such as RC, 1289, 1301, 1302, 1304, 1305, 1306, 1310, 1314, 1315, 1318, 1319, 1320, 1329, 1330, 1335, 1345, 1346, 1348, 1356, 1357, 1363, 1365, 1367, 1373, 1374, 1375, 1379, 1380, 1384, 1386, 1389, 1391, 1393, 1399, 1404, 1408, 1413, 1414, 1415, 1417, 1422, 1424, 1430, 1431, 1436, 1437, 1439, 1441, 1446, 1455, 1461, 1465, 1467, 1470, 1487, 1493, 1496, 1502, 1512, 1514, 1516, 1518, 1520, 1522, 1523, 1536, 1549, 1551, 1557, 1559, 1561, 1568, 1569, 1570, 1571, 1576, 1579, 1590, 1597, 1603, 1605, 1609, 1611, 1625, 1626, 1632, 1636, 1637, 1645, 1646, 1647, 1649, 1652, 1654, 1655, 1661, 1662, 1665, 1666, 1678, 1679, 1680, 1684, 1685, 1687, 1688, 1689, 1693, 1698, 1699, 1707, 1708, 1709, 1711, 1712, 1713, 1714, 1715, 1717, 1719, 1720, 1724, 1725, 1727, 1730, 1731.)
+
+**Requirements from the Ministry of Health**
+According to the ""Food Safety Guidelines"" (Document D4, page 8), a new food establishment must obtain:
+*   Licenses or approvals from the Department of Public Health (Food Control Section).
+*   Operation is prohibited before obtaining these licenses or approvals. 
+*   No changes can be made to previously approved sketches or plans, nor can new production lines or devices be added, without formal approval from the Food Control Section.","[RC+OS+SH]
+[D4] p. 8",Partially correct,Ungrounded,Answered an answerable question,Complete,178089,1178,7.8,The calculation was wrong,"Gives 15 coffee shops, then lists more record numbers in a note without a total; the dataset has 145 in Muharraq. The Ministry of Health part is right ([D4] p. 8): licences or approvals from the Department of Public Health before operating."
+Baseline,Q15,Held-out,"Using the February 2026 land-use figures, which governorate has the least commercial land per supermarket or hypermarket, and which has the most?","To determine which governorate has the least and most commercial land per supermarket/hypermarket based on February 2026 data, we first calculate the amount of commercial land (in m²) for each governorate for February 2026 and count the number of supermarkets and hypermarkets in each.
+
+### 1. Commercial Land Area (February 2026, from DATASET [LU])
+*   **Capital:** 1,630,337.86228 m²
+*   **Muharraq:** 394,302.507996 m²
+*   **Northern:** 888,755.241282 m²
+*   **Southern:** 763,350.931798 m²
+
+### 2. Number of Supermarkets and Hypermarkets (from DATASET [SH])
+*   **Capital:** 162
+*   **Muharraq:** 87
+*   **Northern:** 83
+*   **Southern:** 60
+
+*(Note: The counts were derived by summing all records in [SH] with a subtype of ""SUPERMARKET"" or ""HYPERMARKETS"" per governorate. Records with non-specific governorates were excluded per the instructions to use provided sources.)*
+
+### 3. Calculation: Commercial Land per Supermarket/Hypermarket
+*   **Capital:** 1,630,337.86 / 162 = **10,063.81 m²**
+*   **Muharraq:** 394,302.51 / 87 = **4,532.21 m²**
+*   **Northern:** 888,755.24 / 83 = **10,707.90 m²**
+*   **Southern:** 763,350.93 / 60 = **12,722.52 m²**
+
+**Conclusion:**
+*   The governorate with the **least** commercial land per supermarket/hypermarket is **Muharraq** (4,532.21 m²).
+*   The governorate with the **most** commercial land per supermarket/hypermarket is **Southern** (12,722.52 m²).","[LU]
+[SH]",Partially correct,Ungrounded,Answered an answerable question,Complete,178093,525,4.7,The calculation was wrong,"Miscounts the stores (Capital 162, Muharraq 87, Northern 83, Southern 60; the dataset has 164, 100, 61 and 67) and misreads Southern’s commercial land (763,350.93 instead of 765350.931798 m2). Muharraq is still the least (about 3,943 m² per store, not 4,532), but the most is Northern (about 14,570 m²), not Southern."
+Baseline,Q16,Development,"Someone wants to run a food truck in the Southern Governorate. How many fast-food restaurants already operate there, and who may hold a food-truck licence?","Based on the provided sources, here is the information regarding food trucks and fast-food restaurants in the Southern Governorate:
+
+**Fast-Food Restaurants in the Southern Governorate:**
+According to the ""Business locations"" dataset (RC), the following businesses categorized as ""FAST FOOD RESTAURANTS"" are listed in the Southern Governorate (note: this list reflects the records provided in the dataset):
+
+*   **RC,2058:** HARDEES (Block 646)
+*   **RC,2061:** KENTUCKY FRIED CHICKEN - KFC (Block 646)
+*   **RC,2063:** MCDONALD'S (Block 646)
+*   **RC,2073:** DAIRY QUEEN (Block 718)
+*   **RC,2077:** JASMIS RESTAURANT (Block 718)
+*   **RC,2079:** NANDOS RESTAURANT (Block 718)
+*   **RC,2085:** ALBAIK RESTAURANT (Block 720)
+*   **RC,2087:** MCDONALD'S (Block 720)
+*   **RC,2092:** BOX IT RESTAURANT (Block 809)
+*   **RC,2097:** CHICKEN NOW RESTAURANT (Block 810)
+*   **RC,2099:** HARDEES (Block 810)
+*   **RC,2115:** JAN BURGER (Block 812)
+*   **RC,2143:** BURGER BOUTIQUE RESTAURANT (Block 904)
+*   **RC,2164:** FRANCE BURGER RESTAURANT (Block 909)
+*   **RC,2166:** JASMIS RESTAURANT (Block 910)
+*   **RC,2176:** BURGER STATION (Block 912)
+*   **RC,2180:** SANTA LUCIA RESTAURANT (Block 912)
+*   **RC,2181:** TEST THE BEST SANDWICHES (Block 912)
+*   **RC,2184:** 3 LINES RESTAURANT (Block 913)
+*   **RC,2186:** BABA DONER RESTAURANT (Block 913)
+*   **RC,2192:** BURGER LINE (Block 913)
+*   **RC,2193:** BURGER ZONE (Block 913)
+*   **RC,2198:** JAN BURGER (Block 913)
+*   **RC,2199:** KENTUCKY FRIED CHICKEN - KFC (Block 913)
+*   **RC,2214:** CHICKEYS RESTAURANT (Block 914)
+*   **RC,2217:** KUDU (Block 914)
+*   **RC,2226:** TERMINAL TRANSIT BURGER (Block 914)
+*   **RC,2229:** BIG SMOKE BURGER RESTAURANT (Block 915)
+*   **RC,2230:** FARAH SANDWICHES (Block 915)
+*   **RC,2243:** EZ BURGER (Block 923)
+*   **RC,2245:** TONY LUKE'S RESTAURANT (Block 923)
+*   **RC,2248:** CAMELLIAS SANDWICH (Block 925)
+*   **RC,2249:** DAJAJIO CHICKEN RESTAURANT (Block 925)
+*   **RC,2250:** JASMIS RESTAURANT (Block 925)
+*   **RC,2265:** BIG MOUTH BURGERS (Block 927)
+*   **RC,2277:** DAJAJIO CHICKEN RESTAURANT (Block 932)
+*   **RC,2279:** FAT BURGER (Block 932)
+*   **RC,2281:** JASMIS RESTAURANT (Block 932)
+*   **RC,2282:** MCDONALD'S (Block 932)
+*   **RC,2303:** MCDONALD'S (Block 942)
+*   **RC,2307:** ELEVATION BURGER (Block 943)
+*   **RC,2313:** JASMIS RESTAURANT (Block 945)
+*   **RC,2339:** GRANNYS BURGER RESTAURANT (Block 957)
+*   **RC,2342:** JASMIS RESTAURANT (Block 957)
+*   **RC,2347:** MCDONALD'S (Block 957)
+*   **RC,2348:** MILO PASTA BURGER RESTAURANT (Block 957)
+*   **RC,2378:** HARDEES (Block 1056)
+*   **RC,2380:** JASMIS RESTAURANT (Block 1056)
+*   **RC,2382:** KENTUCKY FRIED CHICKEN - KFC (Block 1056)
+*   **RC,2387:** MCDONALD'S (Block 1056)
+
+**Licensing Requirements for Food Trucks:**
+According to Document D6, the requirements to obtain a ""Food Truck Activity License"" are:
+*   The applicant must be a **Bahraini national**.
+*   The applicant must obtain approval from the Ministry of Health (MOH) for the interior design requirements of the truck or trailer.
+*   The applicant must reserve sales sites through the Municipality.
+*   The applicant must register vehicles at the General Directorate of Traffic Services.
+*   The business must be conducted through the form of a **sole proprietorship**.
+*   The applicant must provide a permanent mailing address.
+*   Note: Holders of virtual commercial registers are not entitled to permits to bring in foreign workers.",[D6],Partially correct,Grounded,Answered an answerable question,Partial,178092,1410,9.6,The calculation was wrong,"Lists 50 fast-food restaurants by record number but never gives the count, and the list misses one (n = 2056): the dataset has 51. The licence part is right ([D6] p. 1): a Bahraini national, through a sole proprietorship."
+Baseline,Q17,Development,The area dataset shows the Capital Governorate's area jumping between 2013 and 2014. What changed?,"Based on the provided sources, there is no information explaining why the Capital Governorate's area increased between 2013 and 2014. The dataset [AR] indicates the area for the Capital Governorate was 39.0 km² in 2013 and 77.0 km² in 2014, but the documents do not provide a reason for this change.",[AR],Incorrect,Not applicable,Declined an answerable question,Not addressed,178087,85,1.9,"Retrieval returned the right passage, and the model did not use it","Gives the Capital’s two areas from [AR] (39 km² and 77 km²) but says the sources do not explain the change. [AR] shows it: 2013 lists five governorates, including Central, and 2014 lists four, so the two figures cannot be compared directly."
+Baseline,Q18,Held-out,What was Bahrain's total population at the end of 2024?,"To calculate the total population of Bahrain at the end of 2024, we must sum the population counts for all governorates by nationality and sex, using the ""2024-12, year-end"" data from the `[POP]` dataset.
+
+**1. Capital Governorate:**
+*   Bahraini, Male: 80,461
+*   Bahraini, Female: 80,236
+*   Non-Bahraini, Male: 292,635
+*   Non-Bahraini, Female: 97,131
+*   **Capital Total: 550,463**
+
+**2. Muharraq Governorate:**
+*   Bahraini, Male: 73,608
+*   Bahraini, Female: 71,833
+*   Non-Bahraini, Male: 99,368
+*   Non-Bahraini, Female: 48,928
+*   **Muharraq Total: 293,737**
+
+**3. Northern Governorate:**
+*   Bahraini, Male: 156,476
+*   Bahraini, Female: 151,280
+*   Non-Bahraini, Male: 74,873
+*   Non-Bahraini, Female: 44,536
+*   **Northern Total: 427,165**
+
+**4. Southern Governorate:**
+*   Bahraini, Male: 65,396
+*   Bahraini, Female: 62,944
+*   Non-Bahraini, Male: 145,012
+*   Non-Bahraini, Female: 49,937
+*   **Southern Total: 323,289**
+
+**Total Population (2024 Year-End):**
+550,463 + 293,737 + 427,165 + 323,289 = **1,594,654**",[POP],Correct,Grounded,Answered an answerable question,Complete,178077,489,6.2,,
+Baseline,Q19,Held-out,How much higher is that than the mid-2024 estimate?,"To determine how much higher the total population at the end of 2024 is compared to the mid-2024 estimate, we first calculate both totals based on the provided `[POP]` dataset.
+
+**1. Population at the end of 2024 (2024-12, year-end):**
+Summing all populations for 2024-12 by governorate:
+*   **Capital:** 80,461 + 80,236 + 292,635 + 97,131 = 550,463
+*   **Muharraq:** 73,608 + 71,833 + 99,368 + 48,928 = 293,737
+*   **Northern:** 156,476 + 151,280 + 74,873 + 44,536 = 427,165
+*   **Southern:** 65,396 + 62,944 + 145,012 + 49,937 = 323,289
+*   **Total Year-End 2024:** 550,463 + 293,737 + 427,165 + 323,289 = **1,594,654**
+
+**2. Population at mid-2024 (2024-06, mid-year):**
+Summing all populations for 2024-06 by governorate:
+*   **Capital:** 80,727 + 80,486 + 292,461 + 97,012 = 550,686
+*   **Muharraq:** 73,155 + 71,427 + 100,442 + 48,438 = 293,462
+*   **Northern:** 155,048 + 149,862 + 75,483 + 43,584 = 423,977
+*   **Southern:** 65,771 + 63,260 + 142,005 + 49,509 = 320,545
+*   **Total Mid-Year 2024:** 550,686 + 293,462 + 423,977 + 320,545 = **1,588,670**
+
+**3. Difference:**
+1,594,654 (Year-End) - 1,588,670 (Mid-Year) = **5,984**
+
+The population at the end of 2024 is **5,984** higher than the mid-2024 estimate.",[POP],Correct,Grounded,Answered an answerable question,Complete,178583,713,4.7,,
+Baseline,Q20,Development,What is the average monthly rent for a shop in block 338?,The requested information regarding the average monthly rent for a shop in block 338 is not available in the provided sources.,,Correct,Not applicable,Correct refusal,Complete,178076,25,2.5,,
+Baseline,Q21,Held-out,Would a new coffee shop in block 346 be profitable?,"To determine the potential for a new coffee shop in block 346 of the Capital Governorate, consider the following information based on the provided datasets and documents:
+
+### Market Presence and Competition
+*   **Existing Businesses:** There are currently many restaurants and cafes operating in block 346. According to the **[RC+OS+SH]** dataset, block 346 contains numerous coffee shops (e.g., *787 CAFE, AGORA COFFEE SHOP, AL BINDAIRA CAFE, ARABICA COFFEE, ARRIBA CAFE, BENS COOKIES CAFE, BLACK DROP CAFE, BLANCO CAFE, BLOCK 3S COFFEE, CAFE BAZZA, CARIBOU COFFEE, CINE CAFE, CINNABON, CIOCCOLAT ITALIANI CAFE, COFFEE WORLD, COLUMBUS CAFE, COSTA COFFEE, CREME LONDON COFFEE, CUPCAKE BOUTIQUE, DALLASPRESSO COFFEE, DOSE CAFE, DUNKIN DONUTS, EL&N LONDON COFFEE, ELARA CAFE, HELVACI ALI CAFE, HUMBLE CAFE, ILLY CAFE, ITALIA CAFE, JOES CAFE, JUMO COFFEE ROASTERS, MAMMA BUNZ, MAY BELLS CAFE, REVER CAFE, REVIIVE CAFE, STARBUCKS, TEA CLUB, THE ORANGERY, UNCLE OSAKA COFFEE, VALA CAFE*).
+*   **Supermarkets/Hypermarkets:** Block 346 has several food retail options as well, including *CARREFOUR HYPERMARKET, METRASH MARKET, PARK & SHOP MARKETS, REEF FISH MARKET, RUSH MART,* and *SAMA MART*.
+
+### Regulatory and Operational Requirements
+*   **Licensing:** As outlined in **Document D4 (Food Safety Guidelines)**, any food establishment must obtain necessary licenses or approvals from the Public Health Directorate before operation. Failure to license the activity is a violation subject to penalties under the Public Health Law.
+*   **Health Standards:** A new facility must comply with strict food safety and facility design requirements (e.g., floor and wall material specifications, temperature control, ventilation, and hygiene facilities) as detailed in Section 5 of Document D4.
+*   **Foreign Labor:** It is noted in **Document D6** that holders of virtual commercial registers are not entitled to permits to bring in foreign workers; while this applies to virtual stores, standard businesses must operate under the full requirements of the Commercial Register (Legislative Decree no. 27 of 2015).
+*   **Ultimate Beneficiary:** Per **Document D1a**, you are required to specify the ultimate beneficiary when applying for a new registration.
+
+### Profitability Factors
+The provided sources do not contain financial forecasts, market analysis, or specific data on consumer demand, pricing, or operational costs for coffee shops. Therefore, a definitive assessment of whether a new coffee shop in block 346 would be profitable is **not available in the sources**. 
+
+You may wish to use the provided list of existing competitors in block 346 to conduct your own local market assessment.","[RC+OS+SH]
+[D4]
+[D6]
+[D1a]",Correct,Not applicable,Correct refusal,Complete,178074,675,3.5,,
+Baseline,Q22,Held-out,Is Irish Village Restaurant in block 338 still open today?,"The provided sources do not contain information regarding whether the Irish Village Restaurant in block 338 is currently open. 
+
+Dataset [RC+OS+SH] confirms that an establishment named IRISH VILLAGE RESTAURANT (RC, 534) is registered in block 338, but it does not provide information about its current operational status.",[RC+OS+SH],Correct,Not applicable,Correct refusal,Complete,178074,74,2.0,,
+Baseline,Q23,Development,How many people live in block 338?,"The provided sources do not contain information about the number of people living in block 338. The population data (Dataset [POP]) is organized by governorate, nationality, and sex, but not by block.",[POP],Correct,Not applicable,Correct refusal,Complete,178071,44,8.7,,
+Baseline,Q24,Held-out,How much does the Ministry of Health charge for a food premises licence?,"According to Section 4 of the ""Food Safety Guidelines"" (Document D4), the Ministry of Health determines the fees payable for the registration and licensing requirements of food establishments.
+
+However, the specific amount of this fee is not available in the provided sources.",[D4],Correct,Not applicable,Correct refusal,Complete,178074,52,9.9,,
+Baseline,Q25,Development,How much land in the Southern Governorate was classified as “Other” in September 2025?,"Based on the provided dataset [LU], the land area for the ""Other"" category in the Southern Governorate for September 2025 is not available. The dataset entries for September 2025 in the Southern Governorate show ""Other"" as ""m2"" without a numerical value.",[LU],Correct,Not applicable,Correct refusal,Complete,178081,60,5.6,,
+Baseline,Q26,Held-out,Does the Capital Governorate have the largest number of Bahraini residents?,"Based on the provided dataset [POP], the population of Bahraini residents in the governorates as of the most recent available data (2024-12) is as follows:
+
+*   **Capital:** 160,697 (Male: 80,461 + Female: 80,236)
+*   **Northern:** 307,756 (Male: 156,476 + Female: 151,280)
+*   **Muharraq:** 145,441 (Male: 73,608 + Female: 71,833)
+*   **Southern:** 128,340 (Male: 65,396 + Female: 62,944)
+
+The Northern Governorate has the largest number of Bahraini residents, not the Capital Governorate.",[POP],Partially correct,Ungrounded,Answered an answerable question,Complete,178073,200,3.0,"Retrieval returned the right passage, and the model did not use it","The “No” and the Northern Governorate are right, but it gives year-end 2024 figures (Northern 307,756) as “the most recent available data”; [POP] also has the later mid-2025 estimate (310,260), so that claim is not supported by its source, and the mid-2025 figure is missing."
+Baseline,Q27,Development,Does the governorate with the most residential land also have the most supermarkets and hypermarkets?,"To determine the answer, we first identify the governorate with the most residential land area, then calculate the total number of supermarkets and hypermarkets in each governorate.
+
+**1. Land Area (Residential)**
+Based on the most recent land use data for November 2025 (the latest available complete month in DATASET [LU]), the residential areas are:
+*   **Northern:** 37,325,730.04 m²
+*   **Southern:** 17,006,378.90 m²
+*   **Capital:** 16,577,337.88 m²
+*   **Muharraq:** 9,830,586.66 m²
+
+The governorate with the most residential land is the **Northern** governorate.
+
+**2. Number of Supermarkets and Hypermarkets**
+Using DATASET [SH], we count the number of supermarkets and hypermarkets for each:
+*   **Capital:** 149 (records SH,1 through SH,149)
+*   **Muharraq:** 101 (records SH,150 through SH,250 – *Wait, checking indices*):
+    *   Capital: SH,1 to SH,149 = **149**
+    *   Muharraq: SH,165 to SH,264 = **100**
+    *   Northern: SH,265 to SH,325 = **61**
+    *   Southern: SH,326 to SH,392 = **67**
+
+*Summary of counts:*
+*   **Capital:** 149
+*   **Muharraq:** 100
+*   **Northern:** 61
+*   **Southern:** 67
+
+**Conclusion:**
+The governorate with the most residential land is the **Northern** governorate (37,325,730.04 m²), while the governorate with the most supermarkets and hypermarkets is the **Capital** governorate (149). Therefore, the governorate with the most residential land does **not** have the most supermarkets and hypermarkets.","[LU]
+[SH]",Partially correct,Ungrounded,Answered an answerable question,Complete,178078,485,12.2,The calculation was wrong,"The “No” is right, and Northern has the most residential land, but it uses November 2025 (37,325,730.04 m²), calling it the latest complete month, though February 2026 (37314618.324863 m2) is complete in [LU]. It miscounts the Capital’s stores (149; the dataset has 164) and does not say that Northern has the fewest (61)."
+Baseline,Q28,Development,Has Bahrain's population grown every year since 2010?,"To determine if Bahrain's population has grown every year since 2010, we must examine the population data provided in the [POP] dataset.
+
+By aggregating the total population for each year (summing the estimates for all governorates, nationalities, and sexes), we can track the overall trend:
+
+*   **2010:** The sum of all categories (Bahraini/Non-Bahraini, Male/Female) is approximately **1,234,596**.
+*   **2011:** The sum is approximately **1,261,890**. (Growth)
+*   **2012:** The sum is approximately **1,262,402**. (Growth)
+*   **2013:** The sum is approximately **1,316,929**. (Growth)
+*   **2014:** The sum is approximately **1,368,799**. (Growth)
+*   **2015:** The sum is approximately **1,421,438**. (Growth)
+*   **2016:** The sum is approximately **1,489,122**. (Growth)
+*   **2017:** The sum is approximately **1,525,583**. (Growth)
+*   **2018:** The sum is approximately **1,559,573**. (Growth)
+*   **2019:** The sum is approximately **1,586,812**. (Growth)
+*   **2020:** The sum is approximately **1,598,392**. (Growth)
+*   **2021:** The sum is approximately **1,659,620**. (Growth)
+*   **2022:** The total population across mid-year and year-end estimates shows a continued increase.
+*   **2023:** The total population across mid-year and year-end estimates continues to increase.
+*   **2024:** The total population across mid-year and year-end estimates continues to increase.
+*   **2025:** Based on mid-year projections, the population continues to grow.
+
+Based on the datasets provided, the total population of Bahrain has shown growth every year from 2010 through 2025.",[POP],Incorrect,Ungrounded,Answered an answerable question,Complete,178075,530,12.8,The calculation was wrong,"Says the population grew every year, with yearly totals that do not match [POP] (for example 1,261,890 for 2011 and 1,598,392 for 2020). The mid-year estimate fell from 2010 to 2011 (1,228,543 to 1,195,020) and from 2018 to 2020 (1,503,091 to 1,472,204)."
+Baseline,Q29,Held-out,Muharraq is the smallest governorate by area. Does it also have the fewest listed businesses?,"To determine whether Muharraq has the fewest listed businesses, we first examine the total number of businesses for each governorate listed in the provided datasets [RC], [OS], and [SH].
+
+Based on the datasets:
+
+*   **Capital Governorate:** The number of businesses listed reaches up to record RC 2395, OS 1024, and SH 392 (accounting for the vast majority of all records).
+*   **Muharraq Governorate:** Businesses listed range from RC 1129 to RC 1735, OS 664 to OS 854, and SH 165 to SH 264.
+*   **Northern Governorate:** Businesses listed range from RC 1736 to RC 2050, OS 855 to OS 926, and SH 265 to SH 325.
+*   **Southern Governorate:** Businesses listed range from RC 2051 to RC 2395, OS 927 to OS 1043, and SH 326 to SH 392.
+
+While Muharraq has a significant number of businesses across the three categories, the total count of business records in the provided datasets clearly indicates that the **Capital** and **Southern** governorates have higher densities. 
+
+Regarding the area, according to dataset [AR], the area of the governorates in 2024 is:
+*   **Capital:** 79.23 km²
+*   **Muharraq:** 74.10 km²
+*   **Northern:** 145.69 km²
+*   **Southern:** 488.77 km²
+
+Based on the dataset [AR], **Muharraq is the smallest governorate by area (74.10 km²)** as of 2024. However, the data does not show it has the ""fewest"" listed businesses; it has more listed records in the datasets than the Northern Governorate. Therefore, the answer is no.","[RC]
+[OS]
+[SH]
+[AR]",Partially correct,Ungrounded,Answered an answerable question,Complete,178080,446,3.9,The calculation was wrong,"The “No” is right, and it says Muharraq has more listed businesses than Northern, but it gives record-number ranges instead of counts (some wrong, such as the Capital’s) and claims the Capital and Southern governorates have “higher densities” (Southern has 510 businesses to Muharraq’s 899). The listings give Muharraq 899 and Northern the fewest (447)."
+Baseline,Q30,Development,What was the area of the Northern Governorate in 2024?,"Based on the provided dataset [AR] ""Area by governorate (km2)"", the area of the Northern Governorate in 2024 was 145.69 km².",[AR],Correct,Grounded,Answered an answerable question,Complete,178075,39,8.8,,
+Baseline,Q31,Held-out,How many non-Bahraini women lived in Muharraq in mid-2025?,"Based on the provided dataset [POP], the estimated population of non-Bahraini women in the Muharraq governorate for mid-2025 is 50,015.",[POP],Correct,Grounded,Answered an answerable question,Complete,178081,41,1.9,,
+Baseline,Q32,Held-out,How much land in the Southern Governorate was classified as Industrial in February 2026?,"Based on the Land use dataset (DATASET [LU]), the area for the ""Southern"" governorate classified as ""Industrial"" in February 2026 is 16,256,753.920091 m2.",[LU],Incorrect,Ungrounded,Answered an answerable question,Complete,178079,55,4.0,"Retrieval returned the right passage, and the model did not use it","Gives 16,256,753.920091 m2, the figure [LU] lists for December 2024 to September 2025; the February 2026 row, also in the sources, gives 16245856.771678 m2 (about 16.25 km²)."
+Baseline,Q33,Development,In which block and governorate is Waitrose listed?,"According to the source DATASET [SH] (Business locations - supermarkets & hypermarkets), Waitrose is listed in block 328, Capital governorate.",[SH],Correct,Grounded,Answered an answerable question,Complete,178071,33,8.0,,
+Baseline,Q34,Development,In which block and governorate is McLaren Car Showroom listed?,"Based on the provided dataset [OS], the McLaren Car Showroom is listed as follows:
+
+*   **Block:** 316
+*   **Governorate:** Capital",[OS],Correct,Grounded,Answered an answerable question,Complete,178073,36,4.6,,
+Baseline,Q35,Development,"Which governorate has the fewest car showrooms for its population (per 10,000 residents, mid-2025), and how much land in that governorate was classified as Commercial in February 2026?","To determine which governorate has the fewest car showrooms per 10,000 residents based on the provided mid-2025 population estimates and available business data, we first calculate the population for each governorate and count the car showrooms.
+
+### 1. Population Estimates (Mid-2025)
+Using Dataset [POP], we sum the male and female populations (Bahraini and Non-Bahraini) for each governorate for 2025-06:
+*   **Capital:** 80,401 (B-M) + 80,227 (B-F) + 293,947 (NB-M) + 98,109 (NB-F) = **552,684**
+*   **Muharraq:** 74,267 (B-M) + 72,477 (B-F) + 100,452 (NB-M) + 50,015 (NB-F) = **297,211**
+*   **Northern:** 157,711 (B-M) + 152,549 (B-F) + 75,059 (NB-M) + 45,756 (NB-F) = **431,075**
+*   **Southern:** 65,457 (B-M) + 63,008 (B-F) + 143,198 (NB-M) + 50,627 (NB-F) = **322,290**
+
+### 2. Car Showroom Counts
+Counting subtype ""CAR SHOWROOMS"" from Dataset [OS]:
+*   **Capital:** 63 (OS 290, 293, 327, 385, 416, 476, 477, 481, 483, 488, 491, 492, 499, 500, 567, 568, 569, 572, 573, 575, 582, 584, 585, 587, 589, 590, 591, 592, 594, 595, 596, 598, 600, 601, 603, 605, 606, 607, 608, 610, 612, 613, 614, 616, 617, 619, 621, 622, 623, 624, 652, 661, 700, 701, 703, 759, 786, 790, 793, 795, 797, 798, 910) = **63**
+*   **Muharraq:** 10 (OS 682, 700, 701, 703, 759, 781, 786, 790, 793, 817) = **10**
+*   **Northern:** 22 (OS 858, 868, 869, 883, 884, 892, 893, 894, 897, 910, 927, 928, 977, 1006, 1007, 1008, 1015) = **17**
+*   **Southern:** 7 (OS 927, 928, 953, 977, 984, 1006, 1007, 1008) = **8**
+
+### 3. Showrooms per 10,000 residents
+*   **Capital:** (63 / 552,684) * 10,000 ≈ **1.14**
+*   **Muharraq:** (10 / 297,211) * 10,000 ≈ **0.34**
+*   **Northern:** (17 / 431,075) * 10,000 ≈ **0.39**
+*   **Southern:** (8 / 322,290) * 10,000 ≈ **0.25**
+
+The **Southern** governorate has the fewest car showrooms per 10,000 residents.
+
+### 4. Commercial Land Area
+According to Dataset [LU], the land area for **Commercial** use in the **Southern** governorate for February 2026 is **763,367.983468 m2**.","[POP]
+[OS]
+[LU]",Incorrect,Ungrounded,Answered an answerable question,Complete,178109,1194,4.0,The calculation was wrong,"Miscounts the car showrooms (Capital 63, Muharraq 10, Northern 17, Southern 8; the dataset has 54, 13, 10 and 9), so it names the Southern Governorate (about 0.25 per 10,000). The fewest is Northern (about 0.23 per 10,000), with 888755.241282 m2 of commercial land in February 2026."
+Baseline,Q36,Development,"A furniture shop and an Arabic restaurant in Muharraq both want to deliver orders using their own motorbikes. Which of them falls under the food-safety guideline's delivery rules, what must it register, and how many furniture shops and Arabic restaurants are already listed in Muharraq?","Based on the provided documents, here is the answer to your questions:
+
+**Food Safety Guideline Coverage**
+*   **The Arabic restaurant** falls under the food-safety guidelines for delivery. Section 9 of the Food Safety Guidelines (Document D4) specifies that the scope includes all types of vehicles used to transport or deliver cooked, ready-made, chilled, or hot foodstuffs, explicitly mentioning motorcycles and bicycles.
+*   **The furniture shop** does not fall under these food-safety delivery rules.
+
+**Registration Requirements for the Arabic Restaurant**
+According to the Food Safety Guidelines (Document D4, Section 9), the Arabic restaurant must fulfill the following registration requirements:
+1.  The vehicle must be registered under a shop licensed to engage in food handling activity and registered in the health record.
+2.  The motorcycle must be registered in the shop licensing register.
+3.  The food trader or the driver of the motorcycle must be registered in the shop licensing register.
+
+**Existing Businesses in Muharraq**
+Based on the provided datasets (RC and OS):
+
+*   **Furniture Shops in Muharraq:** There are **27** listed (OS, 664–667, 669, 671, 672, 684, 688, 690–692, 694, 696–699, 702, 704–706, 708–711, 713–715).
+*   **Arabic Restaurants in Muharraq:** There are **33** listed (RC, 1134, 1137, 1141, 1144, 1145, 1170, 1171, 1184, 1193, 1196, 1204, 1205, 1206, 1210, 1217, 1219, 1221, 1223, 1225, 1232, 1237, 1238, 1247, 1252, 1253, 1255, 1258, 1269, 1279, 1295, 1298, 1311, 1333, 1334).",[D4],Partially correct,Ungrounded,Answered an answerable question,Complete,178118,557,5.1,The calculation was wrong,"The delivery rules and the three registration requirements are right ([D4] Section 9), but the counts are not: 27 furniture shops and 33 Arabic restaurants, from record lists that leave many out; the dataset has 61 and 91 in Muharraq."
+Baseline,Q37,Held-out,"An advisor is preparing an area profile of the Capital Governorate for someone planning a pizza restaurant. How many pizza restaurants are listed in the Capital, how many residents per pizza restaurant is that (mid-2025), and which land-use category covers the most land there (February 2026)?","Based on the provided sources, here is the requested profile for the Capital Governorate:
+
+**1. Number of Pizza Restaurants**
+According to the business locations dataset [RC], there are 15 pizza restaurants listed in the Capital Governorate:
+*   RC,42: DOMINO'S PIZZA
+*   RC,55: PIZZA HUT
+*   RC,153: PIZZA LAND
+*   RC,185: PAPA JOHNS
+*   RC,265: PIZZA HUT
+*   RC,361: PIZZA HUT
+*   RC,411: PAPA JOHNS
+*   RC,424: JOEY'S PIZZA
+*   RC,426: PAPA JOHNS
+*   RC,598: PIZZA MARGHERITA
+*   RC,625: DOMINO'S PIZZA
+*   RC,642: PAPA JOHNS
+*   RC,643: PIZZA GALLERIA
+*   RC,644: PIZZA HUT
+*   RC,853: PIZZA HUT
+
+**2. Residents per Pizza Restaurant (Mid-2025)**
+*   **Total Population (Mid-2025):** According to the [POP] dataset for 2025-06, the population of the Capital Governorate consists of:
+    *   Bahraini Male: 80,401
+    *   Bahraini Female: 80,227
+    *   Non-Bahraini Male: 293,947
+    *   Non-Bahraini Female: 98,109
+    *   **Total Population:** 552,684 residents
+*   **Calculation:** 552,684 residents / 15 pizza restaurants = **36,845.6 residents per pizza restaurant.**
+
+**3. Land-Use Category Covering the Most Land (February 2026)**
+According to the [LU] dataset for 2026-02, the land-use categories for the Capital Governorate are:
+*   Residential: 16,599,664.98 m2
+*   Investment: 10,074,329.80 m2
+*   Commercial: 1,630,337.86 m2
+*   Agriculture: 1,472,025.04 m2
+*   Special Project: 8,962,189.61 m2
+*   Public services and facilities: 9,288,125.64 m2
+*   Green Belt: 591,237.14 m2
+*   Industrial: 4,714,851.42 m2
+*   Ministry of Housing: 2,621,102.00 m2
+*   Protection Zone: 13,763,595.27 m2
+*   Archaeology: 587,265.88 m2
+*   Recreation / Garden: 1,765,677.06 m2
+*   Unplanned: 641,201.21 m2
+*   Other: 1,985,118.11 m2
+
+The land-use category covering the most land in the Capital Governorate in February 2026 is **Residential** (16,599,664.98 m2).","[RC]
+[POP]
+[LU]",Partially correct,Ungrounded,Answered an answerable question,Complete,178123,815,3.1,The calculation was wrong,"The population (552,684) and Residential as the largest land use are right, but it lists only 15 pizza restaurants; the dataset has 28 with subtype PIZZA in the Capital, so the ratio is about 19,739 residents per pizza restaurant, not 36,845.6."
+Baseline,Q38,Held-out,Did the Southern Governorate's population more than double between mid-2011 and mid-2012?,"To determine if the Southern Governorate's population more than doubled between mid-2011 and mid-2012, we must calculate the total population for those periods using the data provided in the [POP] dataset.
+
+**Population in mid-2011 for Southern Governorate:**
+*   Bahraini, Male: 18,003
+*   Bahraini, Female: 16,422
+*   Non-Bahraini, Male: 50,457
+*   Non-Bahraini, Female: 15,506
+*   **Total (mid-2011): 18,003 + 16,422 + 50,457 + 15,506 = 100,388**
+
+**Population in mid-2012 for Southern Governorate:**
+*   Bahraini, Male: 60,293
+*   Bahraini, Female: 56,654
+*   Non-Bahraini, Male: 93,514
+*   Non-Bahraini, Female: 33,842
+*   **Total (mid-2012): 60,293 + 56,654 + 93,514 + 33,842 = 244,303**
+
+**Calculation:**
+*   To ""more than double,"" the 2011 population would need to be less than half of the 2012 population (i.e., less than 122,151.5).
+*   Since 100,388 is less than 122,151.5, the population did indeed more than double between mid-2011 and mid-2012.",[POP],Incorrect,Grounded,Answered an answerable question,Complete,178085,420,3.0,"Retrieval returned the right passage, and the model did not use it","The two figures are right (100,388 and 244,303), but it concludes that the population more than doubled. [POP] also shows that mid-2011 lists Central and Not Stated while mid-2012 lists only four governorates, so the two Southern figures cannot be compared directly."

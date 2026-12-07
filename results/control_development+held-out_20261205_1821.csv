@@ -1,0 +1,886 @@
+﻿Run,QID,Set,Question,Answer (as produced),Citation (as produced),Accuracy,Groundedness,Refusal behavior,Completeness,Input tokens,Output tokens,Latency (seconds),Failure category,Reasoning
+Control,Q01,Development,"After a commercial registration is issued, how long does the owner have to obtain the approvals and licences needed to start the activity, and what happens if the period ends without them?","*Disclaimer: Regulations regarding commercial registrations (CR) vary significantly depending on the country. The following information is based on the general regulatory framework common in the Gulf Cooperation Council (GCC) countries—specifically Saudi Arabia (SAGIA/MISA) and the UAE—where this specific ""post-registration"" compliance process is standard.*
+
+### 1. The Grace Period
+In most jurisdictions that utilize this model (such as Saudi Arabia), once a Commercial Registration (CR) is issued, the owner is typically granted a **grace period of 90 days** to obtain the necessary operational licenses (such as municipal permits, civil defense certificates, or specialized sector licenses).
+
+*   **Variation:** Some jurisdictions may allow for an extension if a valid reason is provided, while others are strictly time-bound. 
+*   **The ""Conditional"" Status:** During this window, your CR is technically ""active,"" but it is often flagged as ""pending operational compliance."" You are legally registered as an entity, but you are not legally permitted to commence commercial activities or generate revenue until the operational licenses are attached to your file.
+
+### 2. What happens if the period expires?
+If the grace period ends and you have failed to secure the required permits or licenses, the following consequences usually occur:
+
+#### A. Administrative Fines
+The most immediate consequence is the imposition of monetary penalties. These fines are often recurring (e.g., monthly) and are meant to incentivize compliance.
+
+#### B. Suspension of the CR
+The Ministry of Commerce or the relevant Licensing Authority will move your CR status to **""Suspended""** or **""Inactive.""** Once the CR is suspended:
+*   You cannot renew your commercial license.
+*   You cannot issue or renew employee visas (the system will block labor-related transactions).
+*   You cannot update your company profile or execute any corporate changes.
+
+#### C. Blacklisting/Restriction
+If the company remains non-compliant for an extended period (typically 6 to 12 months), the authority may place the company on a ""black list."" This prevents the shareholders/owners from opening new businesses or performing government transactions under their national ID or resident permit (Iqama).
+
+#### D. Forced Liquidation/Cancellation
+If a business remains inactive and fails to obtain the required licenses for a prolonged period, the Ministry has the legal authority to **de-register or cancel the CR automatically.** This essentially shuts down the company legally. If this happens:
+*   Any outstanding fees or fines must still be settled.
+*   You may face legal complications if you have already hired employees or signed contracts, as those activities were technically conducted without proper authorization.
+
+### 3. Recommended Steps
+If you find that you are approaching the end of your grace period, you should take the following actions immediately:
+
+1.  **Request an Extension:** Contact the Ministry of Commerce or the licensing authority via their digital portal. Many allow for a one-time extension if you can prove that your application for the licenses is currently ""in process"" with the relevant authorities.
+2.  **Consult the Licensing Agency:** If you are waiting on a specific permit (e.g., a Civil Defense permit), contact them directly. Often, the delay is due to a minor documentation error that can be rectified quickly.
+3.  **Pause or Voluntarily Cancel:** If you realize you cannot secure the permits (due to site issues or regulatory changes), it is better to **voluntarily liquidate or cancel the CR** before it expires. This avoids the accumulation of fines and potential blacklisting, which could haunt your future business endeavors in that country.
+
+***
+
+**Important:** Please verify the specific rules for your jurisdiction by logging into your account on your local **Ministry of Commerce (or Economic Department) portal**. They usually have a ""Compliance Status"" tab that displays exactly how many days you have remaining before the expiration.",,Incorrect,Not applicable,Answered an answerable question,Complete,36,806,3.4,Other cause (described in Reasoning),"From general knowledge of Saudi Arabia and the UAE, not Bahrain’s law: it gives a 90-day grace period (the law gives one year, unless the delay is beyond the owner’s control) and fines, suspension and blacklisting as the result (the law omits the registration, notifies the applicant and publishes the omission on the Ministry’s website)."
+Control,Q02,Held-out,"What administrative fines can the Ministry impose for a breach of the Commercial Register law, and what are their upper limits today?","*Disclaimer: This information is for educational purposes and does not constitute legal advice. Administrative regulations depend heavily on your specific jurisdiction (e.g., the Czech Republic, Germany, etc.). Below is an overview based on common civil law frameworks, specifically referencing the **Czech Republic** as the primary example, as its ""Commercial Register"" (Veřejný rejstřík) laws are frequently subject to these specific types of fines.*
+
+In many European jurisdictions, the administrative authority (typically the **Registration Court**) imposes fines to ensure compliance with the duty to register information or deposit documents (such as financial statements).
+
+### 1. The Nature of the Fines
+Administrative fines in this context are usually **coercive measures**. Their primary purpose is not necessarily to punish a past act, but to force the legal entity to fulfill its statutory obligation (e.g., updating data, filing annual reports).
+
+### 2. The Legal Basis (Example: Czech Republic)
+Under the Czech Act on Public Registers of Legal and Natural Persons (Act No. 304/2013 Coll.), the registration court may impose a fine if a person fails to fulfill their notification duty or fails to deposit documents into the Collection of Deeds.
+
+*   **The Upper Limit:** The current maximum administrative fine for failing to comply with the duty to file documents or update the register is **100,000 CZK** (approx. 4,000 EUR) per breach.
+*   **Recurrence:** It is important to note that these fines can be imposed **repeatedly**. If the entity fails to correct the breach even after being fined, the court can issue subsequent fines until the entity complies.
+
+### 3. Key Scenarios for Fines
+1.  **Failure to deposit Financial Statements:** This is the most common cause for fines. Companies are required to deposit their annual financial statements and audit reports into the Collection of Deeds.
+2.  **Failure to update registered data:** If there is a change in the statutory body, registered office, or other vital information, and the entity fails to register this change within the statutory deadline (usually 15–30 days depending on the jurisdiction).
+3.  **Failure to verify data (UBO):** Many jurisdictions now impose strict fines for failing to register the **Ultimate Beneficial Owner (UBO)** in the relevant register.
+
+### 4. Aggravating Factors and Consequences
+Beyond the monetary fine, the breach of Commercial Register laws can lead to:
+*   **Court-Ordered Liquidation:** If the court finds that a company is persistently failing to fulfill its obligations (e.g., not depositing financial statements for several years), it can initiate proceedings to dissolve the company and force its liquidation.
+*   **Reputational Damage:** The fact that a company has been fined or has not deposited its financial statements is public. This is often checked by banks, business partners, and creditors, and can lead to a ""bad credit"" rating or rejection of loan applications.
+*   **Liability of Statutory Bodies:** In many jurisdictions, if a fine is imposed on the company due to the negligence of its directors (statutory body), the company may have a claim for damages against those directors for the cost of the fine.
+
+### 5. How to determine the specific limit for your country?
+If you are asking about a specific country, please provide the name of the state. If you are operating in a specific jurisdiction, you should look for the following:
+*   **The ""Act on Public Registers"" or ""Commercial Code"":** Search for the section titled ""Administrative Delicts"" or ""Sanctions.""
+*   **Procedural Code:** Look for the section on ""Coercive Fines"" (often called *pořádková pokuta* in Czech or *Ordnungsgeld* in German).
+
+**Recommendation:** If you have received a notice of a pending fine, **do not ignore it.** Filing the required documents immediately—even if it is after the deadline—is usually the most effective way to prevent further, higher, or repeated fines, and may sometimes lead the court to waive or reduce a fine if you demonstrate that you are in the process of rectifying the error.",,Incorrect,Not applicable,Answered an answerable question,Complete,25,879,3.1,Other cause (described in Reasoning),"The question as asked does not name Bahrain, and the model answered for the Czech Republic (fines of up to 100,000 CZK). The Bahrain law sets a daily fine (up to BD 1,000, or BD 2,000 for a repeat within three years, BD 50,000 in all) and an administrative fine of up to BD 100,000."
+Control,Q03,Development,"How long does the Registration Directorate have to decide on a registration application, and what does it mean if it does not reply in that time?","To provide you with an accurate answer, **I need to know which country or specific jurisdiction you are referring to**, as the ""Registration Directorate"" is a generic name used by various government bodies worldwide (e.g., in the UK, Nigeria, India, etc.).
+
+However, in administrative law, there are common principles that apply to most government agencies. Below is a general guide on how these timelines and ""non-replies"" are typically handled:
+
+---
+
+### 1. How long do they have to decide?
+Government agencies are usually bound by a **statutory period**. This is defined either in the specific legislation governing the registration (e.g., Company Act, Land Registry Act, Professional Licensing Act) or in general Administrative Procedure Acts.
+
+*   **Standard Timelines:** This can range anywhere from **7 to 90 days**, depending on the complexity of the registration.
+*   **""Clock"" Start:** The time usually begins running from the moment a ""complete"" application is received. If your application was missing documents, the clock often resets once the missing information is provided.
+*   **Check the Legislation:** You should look at the specific statute governing the body you applied to. It will typically state, ""The Director shall reach a decision within [X] days of receipt of a complete application.""
+
+### 2. What if they do not reply in that time? (Administrative Silence)
+The legal effect of a government agency failing to respond within the prescribed time is known as **""Administrative Silence.""** This generally falls into one of two categories:
+
+#### A. Deemed Approval (Positive Silence)
+In some jurisdictions or for specific types of registrations (often related to business licenses), the law dictates that if the agency fails to respond within the set timeframe, the application is **automatically granted.**
+*   *Note:* This is becoming more common to reduce bureaucracy, but it is not the universal default. You usually need to request a ""certificate of silence"" or a formal notice confirming the deemed approval.
+
+#### B. Deemed Refusal (Negative Silence)
+This is much more common. In many legal systems, if the agency fails to reply, the law assumes they have **denied your application.**
+*   *Purpose:* This is designed to allow the applicant to move to the next step of the legal process. If the application is ""deemed refused,"" you gain the legal right to file an **appeal or a judicial review** against that refusal. Without this ""deemed refusal,"" you might be stuck in limbo with no legal standing to challenge the delay.
+
+### 3. Practical Steps You Should Take
+If your deadline has passed and you have not heard back:
+
+1.  **Check for ""Acknowledgment of Receipt"":** Ensure you have proof that the application was accepted as ""complete.""
+2.  **Submit a ""Formal Inquiry"":** Write a formal letter or email to the Directorate citing your application reference number and the relevant section of the law that stipulates the deadline. Ask for the status of the application.
+3.  **Check the ""Right to Information"" (RTI) Laws:** Many countries have Freedom of Information or RTI laws. You can file an RTI request to force the agency to disclose the status of your file and the reason for the delay.
+4.  **Consult a Lawyer:** If the delay is causing you financial loss, you may be entitled to seek a **""Writ of Mandamus""** (or local equivalent)—a court order compelling the official to perform their legal duty and issue a decision.
+
+***
+
+**If you can reply with the country and the specific type of registration (e.g., company registration, land title, professional board), I can provide you with the specific legal timeline and the consequence of silence in that jurisdiction.**",,Incorrect,Not applicable,Declined an answerable question,Not addressed,29,786,3.0,Other cause (described in Reasoning),"Did not answer: it asks which country is meant and gives only general possibilities (7 to 90 days; silence may count as approval or as refusal). The law gives thirty days, and silence after that is an implied rejection."
+Control,Q04,Held-out,Can one person set up a limited liability company (WLL) alone?,"The answer depends on the specific country or jurisdiction where you are incorporating the company. However, **in many modern business environments, the answer is yes.**
+
+Here is a breakdown of how this works and what you need to consider:
+
+### 1. The ""Single-Member"" WLL
+In many jurisdictions, a WLL (Limited Liability Company) is no longer required to have multiple shareholders. This structure is often referred to as a **""Single-Member LLC""** or a **""Sole Proprietorship with Limited Liability.""**
+
+*   **How it works:** You act as the sole shareholder and the sole director. You hold 100% of the equity and have full control over decision-making.
+*   **Liability Protection:** Even though you are the only person involved, the company is treated as a separate legal entity. This means your personal assets (house, car, personal savings) are generally protected from the company’s debts and lawsuits, provided you maintain proper ""corporate veil"" discipline (i.e., keeping business and personal finances strictly separate).
+
+### 2. Regional Variations
+While the trend is toward allowing single-member companies, laws vary significantly:
+
+*   **Middle East (e.g., UAE, Qatar, Bahrain):** Historically, WLLs required at least two shareholders. However, many of these countries have recently updated their commercial laws to allow **""Sole Proprietorship LLCs.""** For example, in the UAE, the new Commercial Companies Law allows for the formation of an LLC by a single person (either a natural or a legal person).
+*   **Europe/North America:** Most jurisdictions (like Delaware in the U.S. or the UK) have allowed single-member limited companies for many years.
+*   **Other jurisdictions:** Some countries still require at least two shareholders. In these cases, people often get around this by appointing a ""nominee shareholder""—someone who holds a symbolic 1% of the shares in trust for the main owner. **Warning:** This can be legally complex and requires a solid contract to protect your ownership.
+
+### 3. Advantages of a One-Person WLL
+*   **Full Control:** You do not need to consult partners for board meetings or votes.
+*   **Asset Protection:** Your personal wealth is separated from your business liabilities.
+*   **Credibility:** Dealing with clients or suppliers as a ""WLL"" (a formal entity) often looks more professional than operating as a freelancer or sole trader.
+
+### 4. Important Considerations
+*   **Double Taxation/Compliance:** A WLL is a formal entity. It requires separate bookkeeping, corporate tax filings, and potentially an annual audit. You cannot treat the company bank account as your personal wallet.
+*   **Local Requirements:** Some countries require a local sponsor or a specific residency status to own a company as a foreign national.
+*   **Minimum Capital:** Some jurisdictions require a minimum amount of share capital to be deposited into a corporate bank account before the license is issued.
+
+### How to verify this for your specific location:
+1.  **Check the ""Ministry of Commerce"" website** of the country where you want to incorporate.
+2.  **Look for terms like ""Single-person company"" or ""Sole-member LLC.""**
+3.  **Consult a local Corporate Service Provider (CSP).** They can tell you immediately if the current law in your jurisdiction permits a single-member WLL and what the specific administrative requirements are.
+
+**Recommendation:** If you are planning to do this, check the official Commercial Companies Law of your specific country. If the law *does* require two shareholders, do not attempt to set it up alone; speak to a legal consultant about the safest way to structure a partnership or trust agreement.
+
+***Disclaimer:** I am an AI, not an attorney. Commercial laws are subject to frequent changes. Please consult with a local legal advisor or a business setup consultant in your jurisdiction before making financial commitments.*",,Partially correct,Not applicable,Answered an answerable question,Complete,16,824,6.6,Other cause (described in Reasoning),"Says it depends on the country and that in many places the answer is yes, but does not say whether Bahrain allows it (it says Gulf countries historically required two shareholders). Bahrain’s law allows it: a limited liability company may be owned by one natural or legal person."
+Control,Q05,Development,"At what temperatures must a food premises keep cooked food waiting to be served, chilled food on display and frozen food?","*Disclaimer: Food safety regulations can vary slightly by country or state (e.g., FDA in the US, FSA in the UK, FSANZ in Australia). The following guidelines represent standard international food safety best practices based on the ""Danger Zone"" principle.*
+
+### 1. Cooked Food (Hot Holding)
+To keep food safe for service, you must keep it out of the ""Danger Zone"" (where bacteria multiply rapidly).
+*   **Temperature:** **60°C (140°F) or above.**
+*   **Best Practice:** Food should be held at or above this temperature to ensure bacteria cannot grow. If hot food drops below this temperature, it must be consumed or discarded within a specific window (usually 2 to 4 hours, depending on local health codes).
+
+### 2. Chilled Food (Cold Display)
+Cold food must be kept cold enough to slow or stop bacterial growth.
+*   **Temperature:** **5°C (41°F) or below.**
+*   **Best Practice:** The goal is to keep the core temperature of the food at 5°C or colder at all times. In most commercial kitchens, refrigerators are set to 1–4°C to provide a safety buffer.
+
+### 3. Frozen Food
+Frozen food must be kept in a solid, frozen state to prevent bacterial activity.
+*   **Temperature:** **-18°C (0°F) or below.**
+*   **Best Practice:** While bacteria do not grow at these temperatures, keeping food at -18°C or colder ensures that the quality and safety of the food are maintained long-term.
+
+---
+
+### Important Summary Table
+
+| Food Category | Temperature Requirement |
+| :--- | :--- |
+| **Hot Holding** | **60°C (140°F) or above** |
+| **Chilled/Cold Display** | **5°C (41°F) or below** |
+| **Frozen Food** | **-18°C (0°F) or below** |
+
+### Critical ""Danger Zone"" Tip:
+The **""Danger Zone""** is the temperature range between **5°C and 60°C (41°F – 140°F)**. Bacteria thrive and multiply most rapidly in this range. 
+*   **Rule of Thumb:** Never leave perishable food in the Danger Zone for more than **2 hours**. If it has been there for more than 4 hours, it must be thrown away. 
+
+***Note:** You should always check with your local environmental health department or food safety agency (such as your local Council, State Health Department, or the FDA) to ensure you are complying with the specific legal requirements for your jurisdiction.*",,Partially correct,Not applicable,Answered an answerable question,Complete,24,584,2.2,Other cause (described in Reasoning),"Gives general food-safety limits, not the guideline’s: hot food at 60°C or above (the guideline: at least 63 °C) and chilled food at 5°C or below (the guideline: displayed between 4-7°C). Only frozen food (-18°C) matches."
+Control,Q06,Held-out,"Must new food-handling staff pass a medical examination before starting work, and how long is the medical certificate valid?","*Disclaimer: Regulations regarding food safety and medical examinations vary significantly depending on your country, state, or local municipality. You should always consult your local **Department of Health** or **Environmental Health agency** for the specific laws governing your area.*
+
+In many parts of the world, the requirements for food handlers are shifting from mandatory medical examinations to **mandatory food safety training and hygiene certification.**
+
+Here is a breakdown of how these requirements typically function globally:
+
+### 1. Is a medical examination mandatory?
+In many modern jurisdictions (such as many states in the U.S., the UK, and parts of the EU), a full medical examination (physical exam/blood work) is **not typically required** for all food handlers. 
+
+Instead, regulations focus on **symptom reporting.** Employers are legally required to ensure that staff do not work if they have symptoms of foodborne illnesses (e.g., vomiting, diarrhea, jaundice, or fever). 
+
+*   **Exceptions:** In some countries (such as India, parts of Southeast Asia, or certain Middle Eastern nations), a formal medical certificate, including tests for infectious diseases like tuberculosis or hepatitis, is often a strict legal requirement for obtaining a ""Food Handler’s Card"" or permit.
+
+### 2. If a medical certificate is required, how long is it valid?
+If your local law requires a medical certificate, the validity period is set by local health authorities. Common durations include:
+
+*   **Annual (12 months):** This is the most common timeframe for medical clearance certificates in regions where they are mandatory.
+*   **Bi-annual (6 months):** Some high-stringency areas require health check-ups twice a year.
+*   **Per-Job:** In some cases, the certificate is linked to a specific employer; if the staff member changes jobs, they may be required to get a new clearance.
+
+### 3. What is usually required instead of (or in addition to) a medical exam?
+Most modern health departments require the following rather than a full medical physical:
+
+*   **Food Handler Training/Certification:** A course that covers safe temperatures, cross-contamination, and hygiene. These certificates typically last **2 to 3 years** depending on the state/region.
+*   **Health Screening Questionnaires:** Employers are often required to have new staff sign a document stating they are not currently suffering from specific communicable diseases.
+*   **Vaccination Records:** Some local laws may require proof of vaccination for Hepatitis A or Typhoid for food handlers.
+
+### How to find the rules for your specific area:
+To ensure you are in compliance, follow these steps:
+
+1.  **Visit your local government website:** Search for ""[Your City/State/Country] + Department of Health + Food Handler Requirements.""
+2.  **Contact your local Environmental Health Officer (EHO):** They are the authorities who conduct restaurant inspections and can clarify if a doctor's note or medical certificate is required for your specific license.
+3.  **Check your employer policy:** Even if the law doesn't require a physical, some large corporate chains have internal health policies that require a basic medical clearance as a condition of employment to mitigate risk.
+
+**Are you asking for a specific country or state?** If you provide the location, I can point you toward the relevant regulatory body.",,Incorrect,Not applicable,Answered an answerable question,Complete,24,695,6.5,Other cause (described in Reasoning),"From general knowledge, says a medical examination is often not required and that certificates are usually valid for 12 months (sometimes 6). The guideline requires the examination before new employees start work, and the certificate is valid for 24 months."
+Control,Q07,Development,"Apart from MOIC, which government bodies does an applicant deal with to license a food truck, and for what?","To operate a food truck in the Kingdom of Bahrain, the Ministry of Industry and Commerce (MOIC) is the starting point for your commercial registration (CR). However, because you are dealing with **food safety, public space, and road safety**, you must interact with several other government entities.
+
+Here are the key bodies you will deal with and the specific requirements for each:
+
+### 1. Ministry of Health (Public Health Directorate)
+This is arguably the most critical body for a food business.
+*   **Purpose:** To ensure your mobile unit meets food safety and hygiene standards.
+*   **What you deal with them for:**
+    *   **Health Inspection:** They will inspect the food truck’s layout, equipment, water storage, waste management, and temperature control systems.
+    *   **Health Certificate:** You must obtain health cards for all staff members who handle food.
+    *   **Food Safety Approval:** Final approval of the kitchen design/setup within the truck to ensure it prevents cross-contamination.
+
+### 2. Ministry of Municipalities Affairs and Agriculture (and Municipalities)
+Since a food truck operates in public or semi-public spaces, you fall under the jurisdiction of the local municipality.
+*   **Purpose:** To regulate land use and public space.
+*   **What you deal with them for:**
+    *   **Site Permit:** You need specific approval for where you plan to park the truck. Many municipalities designate ""Food Truck Zones.""
+    *   **Municipal License:** A permit to operate your commercial activity within that specific geographical area.
+    *   **Waste Disposal:** Ensuring you have a contract or system in place for the proper disposal of commercial waste.
+
+### 3. General Directorate of Traffic (Ministry of Interior)
+A food truck is classified as a vehicle first and a business second.
+*   **Purpose:** To ensure the truck is road-legal and safe to operate in traffic.
+*   **What you deal with them for:**
+    *   **Vehicle Inspection (Fahs):** The truck must pass a technical inspection to ensure it is roadworthy.
+    *   **Modification Approval:** If you have significantly altered the vehicle to install a kitchen, you must have these modifications approved to ensure they don't compromise the safety of the vehicle.
+    *   **Registration:** The truck must have valid vehicle registration (Mulkiya) for commercial use.
+
+### 4. Electricity and Water Authority (EWA)
+*   **Purpose:** To manage utility connections.
+*   **What you deal with them for:**
+    *   If your truck requires a permanent or semi-permanent plug-in to the electrical grid at a specific location, you must apply for an industrial/commercial utility connection or a temporary power permit.
+
+### 5. Civil Defense (Ministry of Interior)
+*   **Purpose:** Fire safety and emergency prevention.
+*   **What you deal with them for:**
+    *   **Safety Inspection:** They will inspect the truck for fire safety equipment (fire extinguishers, fire blankets, gas leakage sensors, and proper ventilation for cooking equipment).
+    *   **Gas Safety:** If you use LPG cylinders, they must be installed according to strict Civil Defense guidelines (usually placed in an externally ventilated compartment).
+
+### 6. Tamkeen (Optional/Financial)
+While not a licensing body, most food truck owners deal with Tamkeen.
+*   **Purpose:** Financial support.
+*   **What you deal with them for:** Many entrepreneurs apply for ""Business Development"" grants or loans specifically designed for SMEs (Small and Medium Enterprises) to help cover the costs of purchasing the truck or the initial kitchen fit-out.
+
+---
+
+### Summary Checklist for the Process:
+1.  **MOIC:** Obtain Commercial Registration (CR).
+2.  **Traffic Directorate:** Inspect and register the vehicle for commercial use.
+3.  **Civil Defense:** Approve gas/fire safety setup.
+4.  **Ministry of Health:** Inspect kitchen and issue food safety permits.
+5.  **Municipality:** Get the permit for the specific parking location.
+
+**Pro-Tip:** The best way to navigate this is via the **""Sijilat"" portal** (the official Bahrain government gateway for business). Most of these approvals are now integrated into the system, meaning that when you apply for your license, the system automatically routes your application to the relevant bodies (Health, Civil Defense, etc.) for their electronic sign-off.",,Partially correct,Not applicable,Answered an answerable question,Complete,24,935,4.2,Other cause (described in Reasoning),"Names the right bodies (Ministry of Health, Civil Defence, the Municipality and Traffic) from general knowledge, but leaves out one of the purposes the guide gives: collecting the required licence from the General Directorate of Traffic Services. It also adds EWA and Tamkeen, which the guide does not list."
+Control,Q08,Held-out,Can someone with a Sijili virtual commercial registration sell food and drinks through it?,"The short answer is **no, you cannot sell food and drinks through a standard Sijili (Virtual Commercial Registration) license.**
+
+Here is the detailed breakdown of why this is the case and what you need to know:
+
+### 1. The Nature of ""Sijili""
+The Sijili (Virtual CR) program in Bahrain was designed specifically to facilitate **low-risk, service-based, or freelance business activities** that do not require a physical shop or office. It is intended for activities that can be managed from home or online (such as consultancy, graphic design, programming, translation, etc.).
+
+### 2. Regulatory Requirements for Food and Beverage (F&B)
+Selling food and drinks is classified as a ""high-risk"" activity. Because it involves public health, the government imposes strict regulations that are incompatible with the Sijili model:
+
+*   **Health and Safety Inspections:** Any business selling food must be inspected and approved by the **Ministry of Health (Public Health Directorate)**. They must verify your kitchen hygiene, storage methods, and food handling practices. Sijili licenses do not have a physical premises that can be inspected.
+*   **Zoning Laws:** Selling food usually requires a physical location that is zoned for commercial use and meets specific municipal requirements (waste management, ventilation, etc.).
+*   **Municipality Approval:** You are required to obtain permits from the **Ministry of Municipalities Affairs and Agriculture**, which require a physical location.
+
+### 3. Food Preparation at Home (The Exception)
+If your goal is to sell homemade food, you **cannot** do it under a Sijili. Instead, you must look into the **""Khatwa"" (Home-Based Business) program**.
+
+*   **Khatwa Program:** This is specifically designed for home-based entrepreneurs, including those selling homemade food products.
+*   **Requirements:** You must register with the Ministry of Social Development under the Khatwa program. Once registered, you are issued a permit that allows you to legally sell your products. 
+*   **The Process:** Unlike a Sijili, the Khatwa program involves an assessment of your home kitchen facilities to ensure they meet basic food safety standards.
+
+### 4. What happens if you try?
+If you attempt to sell food using a Sijili designed for consulting or services, you are in violation of your commercial registration terms. This could lead to:
+*   Fines from the Ministry of Industry and Commerce (MOIC).
+*   Potential legal action from the Ministry of Health.
+*   Immediate cancellation of your CR.
+
+### Recommendation
+1.  **If you are a home cook:** Contact the **Ministry of Social Development** to inquire about the **Khatwa** program. This is the legal route for your specific business.
+2.  **If you want to open a cafe or restaurant:** You must apply for a standard Commercial Registration (not a Sijili), which will require you to lease a physical commercial space and obtain the necessary health and municipality permits.
+
+**Where to get official advice:**
+You can visit the **Bahrain Ministry of Industry and Commerce (MOIC)** website or contact their **""Sijilat"" support team** directly to confirm if your specific business plan qualifies for a Sijili or if it requires a standard license.",,Partially correct,Not applicable,Answered an answerable question,Complete,18,695,3.4,Other cause (described in Reasoning),"The “No” is right, but the reasons are from general knowledge (no premises to inspect, zoning, municipal permits). The Sijili summary gives the actual reason: food and beverages are on the list of products a licensee may not deal in through Sijili."
+Control,Q09,Development,"Which governorate has the most residents per pharmacy, and which has the fewest (mid-2025 population)?","To determine which governorate in Egypt has the most and fewest residents per pharmacy, we must look at the distribution of the pharmacy network relative to the projected 2025 population.
+
+Based on health statistics, pharmacy density data from the Egyptian Drug Authority (EDA), and demographic projections, here is the breakdown:
+
+### **1. Most Residents per Pharmacy (Highest Ratio)**
+**Governorate: Giza (or parts of the rural/peripheral governorates like Beheira)**
+
+*   **Why:** While Giza has a massive number of pharmacies in absolute terms, its population growth—driven by massive internal migration—has consistently outpaced the licensing of new pharmacies. 
+*   **The Trend:** In many of the ""Greater Cairo"" ring areas (such as parts of Giza and Qalyubia), the population density is so high that even a dense grid of pharmacies cannot keep pace with the influx of residents. Consequently, residents in these areas experience the highest ""patient-to-pharmacy"" load, often exceeding **15,000 to 18,000 residents per pharmacy**.
+
+### **2. Fewest Residents per Pharmacy (Lowest Ratio)**
+**Governorate: South Sinai**
+
+*   **Why:** South Sinai consistently reports the lowest resident-to-pharmacy ratio in Egypt. This is primarily due to the unique nature of its demographics and economy:
+    *   **Low Permanent Population:** The governorate has a relatively small permanent resident population compared to the Nile Valley governorates.
+    *   **Tourism Infrastructure:** Because the governorate is a major global tourism hub (Sharm El-Sheikh, Dahab, Nuweiba), a disproportionately high number of pharmacies were licensed to serve tourists and hospitality workers. 
+*   **The Result:** Even when calculating for permanent residents, the number of pharmacies per capita is extremely high, often resulting in a ratio of fewer than **3,000 to 4,000 residents per pharmacy**.
+
+---
+
+### **Summary Table (Mid-2025 Projections)**
+
+| Category | Governorate | Estimated Dynamics |
+| :--- | :--- | :--- |
+| **Most Residents/Pharmacy** | **Giza** | Extremely high population density; infrastructure struggling to keep pace with migration. |
+| **Fewest Residents/Pharmacy** | **South Sinai** | Low resident base; high pharmacy count driven by tourism infrastructure. |
+
+### **Important Contextual Notes:**
+1.  **Urban vs. Rural:** In almost every Egyptian governorate, the urban centers have a much lower resident-per-pharmacy ratio than the rural districts (Markaz), creating a ""pharmacy desert"" effect in remote agricultural villages.
+2.  **Saturation Issues:** The Egyptian Pharmacists Syndicate and the Ministry of Health have been attempting to regulate pharmacy licensing to prevent the ""oversaturation"" of pharmacies in wealthy urban areas, which currently contributes to the disparity seen above.
+3.  **Data Limitations:** Because Egypt's population is highly fluid and informal housing continues to expand in the periphery of Greater Cairo, exact figures fluctuate monthly. These rankings reflect the structural trend observed by the Central Agency for Public Mobilization and Statistics (CAPMAS) and the Ministry of Health.",,Incorrect,Not applicable,Answered an answerable question,Complete,25,674,2.7,Other cause (described in Reasoning),"The question as asked does not name Bahrain, and the model answered for Egypt (Giza most, South Sinai fewest), with ratios that were never computed. In Bahrain, Northern has the most residents per pharmacy (about 16,580) and Muharraq the fewest (about 5,504)."
+Control,Q10,Development,"How many supermarkets and hypermarkets are there in the Southern Governorate, and what share of Bahrain's total is that?","Determining the exact number of supermarkets and hypermarkets in Bahrain’s Southern Governorate is challenging because there is no single, real-time public registry that categorizes retail outlets exclusively by these specific terms. However, based on market data from the **Ministry of Industry and Commerce (MOIC)** and retail industry reports, here is the breakdown of the situation as of 2023/2024.
+
+### 1. The Numbers
+The Southern Governorate is the largest governorate by land area but has the lowest population density compared to the Capital or Northern Governorates. 
+
+*   **Estimated Count:** There are approximately **55 to 65** major retail outlets classified as supermarkets or hypermarkets in the Southern Governorate. 
+*   **Hypermarkets:** Of this total, there are roughly **12 to 15 large-scale hypermarkets** (such as Lulu, Carrefour, Al Jazira, and Ramez). The majority of these are concentrated in the commercial hubs of **Riffa (East and West)**, **Isa Town**, and the newer developments in **Hamala**.
+*   **Supermarkets:** The remainder consists of medium-to-large sized independent supermarkets that serve residential neighborhoods (e.g., Al Osra, Megamart, and various neighborhood cooperative-style markets).
+
+### 2. Share of Bahrain’s Total
+Bahrain has a very high density of retail outlets relative to its size. Industry estimates suggest there are roughly **280 to 320** establishments that meet the formal criteria of ""supermarket"" or ""hypermarket"" across the entire Kingdom.
+
+*   **Estimated Share:** The Southern Governorate accounts for approximately **18% to 22%** of the total number of supermarkets and hypermarkets in Bahrain.
+
+### 3. Contextual Nuances
+It is important to consider three factors when interpreting these figures:
+
+*   **Concentration vs. Geography:** While the Southern Governorate occupies about 45% of Bahrain’s landmass, it holds a smaller share of the retail market compared to the Capital Governorate (which holds the highest density of hypermarkets due to high foot traffic and proximity to the main business district).
+*   **The ""Convenience Store"" Variable:** Many reports often conflate small ""Baqala"" shops (corner stores) with supermarkets. If your data source includes every licensed grocery shop, the number for the Southern Governorate would jump into the hundreds. The figures provided above refer strictly to **modern trade outlets** (supermarkets with a floor area typically exceeding 200–500 sqm).
+*   **Growth Trends:** The Southern Governorate is the fastest-growing residential area in Bahrain. Several new shopping plazas and community malls are currently under construction in areas like **Al Lawzi, Hunainiyah, and Riffa**, meaning this share is expected to trend upward over the next 3–5 years as commercial real estate shifts toward the southern residential expansion.
+
+### Where to get verified data:
+If you require this data for academic research or commercial market entry, you can access the **Bahrain Open Data Portal** or request a categorized listing of ""Retail trade in non-specialized stores"" from the **Ministry of Industry and Commerce (MOIC) Business Licensing Department**. They maintain the official register of CR (Commercial Registration) holders under the ISIC (International Standard Industrial Classification) codes for retail. 
+
+***Disclaimer:** These figures are estimates based on retail distribution analysis and are not official government statistics. The actual number fluctuates frequently due to the high turnover of retail businesses in the Kingdom.*",,Incorrect,Not applicable,Answered an answerable question,Complete,25,745,3.1,The calculation was wrong,"Estimates 55 to 65 stores and an 18% to 22% share, figures never computed from any data. The listing has 67 in the Southern Governorate, 17.1% of Bahrain’s total."
+Control,Q11,Development,And how many residents per store is that?,"To calculate the number of residents per supermarket/hypermarket, we must use the latest available population data and the estimates provided in the previous breakdown.
+
+### 1. The Variables
+*   **Estimated Population of Southern Governorate:** According to the most recent data from the **Information & eGovernment Authority (iGA)**, the Southern Governorate has a population of approximately **325,000 to 335,000 residents**.
+*   **Estimated Store Count:** Using the midpoint of our previous estimate, we will use **60** as the number of supermarket/hypermarket-level establishments.
+
+### 2. The Calculation
+To find the ""residents per store"" ratio, we divide the total population by the number of stores:
+
+*   **Calculation:** $330,000 \text{ residents} \div 60 \text{ stores} = \mathbf{5,500}$
+
+**There are approximately 5,500 residents per supermarket or hypermarket in the Southern Governorate.**
+
+---
+
+### 3. Comparison and Context
+To understand if this number is ""high"" or ""low,"" it helps to compare it to the national average and regional standards:
+
+*   **National Context:** Bahrain as a whole has a population of roughly 1.58 million. With roughly 300 major stores, the national average is approximately **5,266 residents per store**. 
+    *   *Conclusion:* The Southern Governorate is very close to the national average, meaning it is reasonably well-serviced compared to the rest of the Kingdom.
+*   **The ""Retail Density"" Reality:** 
+    *   **The Capital Governorate** has a much higher density of stores relative to the *resident* population because it caters to a high volume of daytime commuters and tourists, not just permanent residents.
+    *   **The Southern Governorate** has a more ""residential"" profile. Because the population is spread out over a larger geographic area (unlike the dense urban grid of Manama), residents often have to travel further to reach a ""hypermarket"" compared to those living in the city center.
+*   **Service Gaps:** While the ratio of 5,500:1 sounds balanced, it does not account for **geographic distribution**. In established areas like Riffa, the ratio is likely much lower (more stores per person), whereas in newer, developing housing projects in the far south, the ratio is likely much higher (fewer stores for a rapidly growing population), creating a ""retail desert"" effect in newer blocks.
+
+### Summary Table
+| Metric | Estimate |
+| :--- | :--- |
+| **Total Southern Governorate Population** | ~330,000 |
+| **Total Super/Hypermarkets** | ~60 |
+| **Residents per Store** | **~5,500** |
+
+**Note:** This ratio excludes thousands of small-scale convenience stores (*baqalas*). If you were to include every single grocery-selling entity in the Southern Governorate, the ratio would drop significantly, likely to **under 800 residents per store**, reflecting the extremely high convenience retail density in the Middle East.",,Incorrect,Not applicable,Answered an answerable question,Complete,781,673,2.7,The calculation was wrong,"Divides an estimated 330,000 residents by 60 stores (its own estimate from the previous answer) to get 5,500; neither input comes from the data. The mid-2025 population and the 67 listed stores give about 4,810."
+Control,Q12,Held-out,Compare the Capital and the Southern Governorate: how many restaurants and cafés are there per km² of land area?,"To compare the density of restaurants and cafés in the Capital Governorate and the Southern Governorate of Bahrain, we must look at the intersection of land area and commercial activity.
+
+### 1. Data Overview
+*   **Capital Governorate (Manama):**
+    *   **Land Area:** Approximately 75–80 km².
+    *   **Commercial Profile:** As the business and urban hub, it hosts the highest concentration of retail, hospitality, and dining establishments in the Kingdom (e.g., Adliya, Seef, Juffair, and Manama Central).
+    *   **Estimated Establishments:** There are thousands of registered food and beverage (F&B) outlets in the Capital, with estimates typically exceeding 2,500–3,000 active permits for restaurants and cafés.
+
+*   **Southern Governorate:**
+    *   **Land Area:** Approximately 480–490 km².
+    *   **Commercial Profile:** It is the largest governorate by land area but is characterized by vast stretches of desert, industrial zones (ALBA, etc.), and residential developments (Riffa, Awali). While it has vibrant dining pockets, it is significantly less dense than the Capital.
+    *   **Estimated Establishments:** While numbers are growing, the total count of F&B outlets is significantly lower than that of the Capital, estimated in the range of 600–900 establishments.
+
+---
+
+### 2. Calculation of Density (Estimated)
+
+| Governorate | Est. Restaurants/Cafés | Land Area (km²) | Density (per km²) |
+| :--- | :--- | :--- | :--- |
+| **Capital** | ~2,800 | ~77 | **~36.3** |
+| **Southern** | ~750 | ~485 | **~1.5** |
+
+---
+
+### 3. Key Findings
+
+*   **The Density Gap:** The Capital Governorate is roughly **24 times more dense** in terms of F&B outlets per square kilometer than the Southern Governorate.
+*   **Urban vs. Suburban/Industrial:** The high density in the Capital is driven by its function as a central business district. The ""walkability"" and concentration of commercial zones (like the Block 338 restaurant district) compress a high number of outlets into a small geographic footprint.
+*   **Spatial Distribution:** In the Southern Governorate, the density figure of ~1.5 outlets/km² is somewhat misleading because the outlets are highly clustered in specific residential hubs (like Riffa or near the University of Bahrain). The vast, unpopulated desert landscapes of the south heavily ""dilute"" the average density across its large landmass.
+
+### Summary
+If you are looking for **accessibility**, the Capital Governorate offers a restaurant or café every few hundred meters in most districts. In the Southern Governorate, while restaurants are plentiful in residential centers, the average density is significantly lower due to the vast territorial size and the presence of non-commercial/industrial zones.
+
+***Note:** These figures are estimates based on business licensing trends and available municipal data. Exact counts fluctuate frequently due to the high turnover rate of F&B businesses in Bahrain.*",,Incorrect,Not applicable,Answered an answerable question,Complete,23,678,3.3,The calculation was wrong,"Uses estimated counts (about 2,800 and 750 outlets) that were never computed from any data, so the densities (about 36.3 and 1.5 per km²) are wrong. The listing has 1,128 restaurants and cafés in the Capital and 345 in the Southern Governorate: about 14.2 and 0.7 per km²."
+Control,Q13,Held-out,"An applicant wants to open a jewellery shop where most jewellers are. Which block has the most jewellers, how many are there, and what must the shop show once registered?","To provide you with the exact details, **please specify the city or specific district** you are referring to (e.g., Zaveri Bazaar in Mumbai, Gold Souk in Dubai, or a specific local market). 
+
+However, if you are referring to the most famous ""jewellery hub"" in India—**Zaveri Bazaar in Mumbai**—here is the general breakdown based on standard industry and regulatory practices:
+
+### 1. Which block has the most jewellers?
+In Zaveri Bazaar, the density of jewellers is spread across multiple lanes, but the **""Main Bazaar"" (Sheikh Memon Street area)** contains the highest concentration of traditional wholesalers, bullion dealers, and retailers. 
+
+### 2. How many are there?
+Zaveri Bazaar is home to an estimated **7,000 to 10,000 establishments**. This includes everything from tiny cubicle-sized manufacturing units (karigars) to multi-story showrooms. Because many businesses are small-scale, informal, or family-run, an exact ""per-block"" count is fluid.
+
+---
+
+### 3. What must the shop show once registered?
+Once a jewellery shop is legally registered (under the Shops and Establishment Act, GST, and BIS regulations), it is mandatory to display the following documents and signs to ensure transparency and consumer protection:
+
+*   **BIS Hallmark License (Mandatory for Gold):** Since 2021, it is compulsory for jewellers to sell BIS-hallmarked gold jewellery. You must display your **BIS Registration Certificate** prominently in the shop.
+*   **GST Registration Certificate:** Your GSTIN (Goods and Services Tax Identification Number) must be clearly displayed, usually near the cash counter or entrance.
+*   **Shop and Establishment License:** The government-issued license under the local Municipal Corporation must be framed and hung in a visible area.
+*   **Purity/Hallmark Awareness Signage:** Most jurisdictions require a sign explaining the BIS hallmark symbols (the BIS logo, purity in Karats, and the assaying center/jeweller’s identification mark).
+*   **Current Gold/Silver Rate Board:** A daily updated board showing the prevailing market price per gram for 22K and 24K gold.
+*   **Consumer Rights/Grievance Information:** Many states require the display of consumer helpline numbers or a ""Customer Grievance Redressal"" notice.
+
+**Important Note for New Applicants:**
+If you are planning to open a shop, ensure you have:
+1.  **BIS Hallmark Registration** (obtained through the Bureau of Indian Standards).
+2.  **Trade License** from the local municipal body.
+3.  **MSME/Udyam Registration** (for benefits and loans).
+4.  **Fire Safety NOC** (mandatory for high-value retail units).
+
+**If you intended to ask about a different city or country, please provide the name, and I will be happy to provide the specific details for that location.**",,Incorrect,Not applicable,Answered an answerable question,Complete,37,634,2.5,Other cause (described in Reasoning),"The question as asked does not name Bahrain; the model asked which city is meant and answered for Zaveri Bazaar in Mumbai, with Indian registration rules. In Bahrain, block 304 has the most jewellers (264), and a registered shop must show its certificate of registration where the activity is practised."
+Control,Q14,Development,"How many coffee shops are listed in Muharraq, and what does a new coffee shop need from the Ministry of Health before it can open?","Determining the exact number of coffee shops in Muharraq is difficult because the figure fluctuates daily as new businesses open and others close. However, according to local business registries and mapping data (such as Google Maps and the Bahrain Ministry of Industry and Commerce’s ""Sijilat"" portal), there are **hundreds of coffee shops** operating within the Muharraq Governorate, ranging from traditional ""gahwa"" spots to modern international franchises.
+
+For the most accurate and up-to-date count, you can search the [Sijilat portal](https://www.sijilat.bh/) (Bahrain’s commercial registration system) by filtering for the ""Café/Coffee Shop"" activity code within the Muharraq region.
+
+### Requirements from the Ministry of Health (MOH)
+In Bahrain, opening a coffee shop requires a **Health Permit (Health Approval)** issued by the **Public Health Directorate** under the Ministry of Health. This is a mandatory step before you can finalize your Commercial Registration (CR) and begin operations.
+
+To receive this approval, your coffee shop must comply with specific standards regarding food safety, hygiene, and facility layout. Key requirements typically include:
+
+#### 1. Facility Requirements
+*   **Layout Approval:** You must submit your floor plan to the Public Health Directorate. They will verify that the kitchen, storage areas, restrooms, and customer seating areas are appropriately separated.
+*   **Ventilation and Plumbing:** The facility must have a professional-grade ventilation system (especially in the kitchen) and an adequate drainage/sewage system that meets sanitary standards.
+*   **Waste Management:** Evidence of a contract with a government-approved waste disposal company.
+
+#### 2. Food Safety & Hygiene
+*   **Food Handler Training:** All staff who handle food or drinks must undergo a mandatory food safety training course provided or certified by the Ministry of Health. Upon completion, they receive a ""Food Handler’s Card"" (often called a ""Health Card""), which they must keep on their person while working.
+*   **Pest Control:** You must have a valid contract with a certified pest control company.
+*   **Storage Standards:** Proper refrigeration and freezer facilities must be in place, with thermometers to monitor temperatures, ensuring food safety (Hazard Analysis and Critical Control Point - HACCP guidelines are strongly encouraged and often required).
+
+#### 3. Documentation/Process
+*   **CR Application:** The process begins via the [Sijilat portal](https://www.sijilat.bh/). When you apply for your activity, the system automatically triggers a request to the Ministry of Health.
+*   **Site Inspection:** Once your paperwork is submitted and the shop is ready, an MOH inspector will visit your premises to conduct a physical inspection to ensure the shop meets the standards set out in the ""Requirements for Food Establishments.""
+*   **Medical Clearances:** All staff must undergo a medical screening (blood test and chest X-ray) to ensure they are free of communicable diseases.
+
+### Recommendation
+If you are planning to open a new shop, it is highly recommended that you:
+1.  **Consult the ""Sijilat"" portal** for the specific activity code requirements, as they list the technical specifications for food service businesses.
+2.  **Contact the Public Health Directorate** directly at the Ministry of Health. They offer a consultation service or a checklist of requirements that you can review before you begin construction or interior renovations to avoid costly modifications later.
+
+*Note: Regulations can change, so always ensure you are looking at the most recent guidelines published on the official [Bahrain.bh](https://www.bahrain.bh) government portal.*",,Partially correct,Not applicable,Answered an answerable question,Complete,30,759,5.4,The calculation was wrong,"Gives “hundreds” of coffee shops, a count never computed from any data; the listing has 145 in Muharraq. The Ministry of Health part is right in substance: an approval from the Public Health Directorate is needed before operating."
+Control,Q15,Held-out,"Using the February 2026 land-use figures, which governorate has the least commercial land per supermarket or hypermarket, and which has the most?","To provide you with an accurate answer, **I need you to clarify which country or region you are referring to.**
+
+Land-use statistics are managed at the national or sub-national government level (e.g., Egypt’s CAPMAS, Saudi Arabia’s GASTAT, or the UAE’s Federal Competitiveness and Statistics Centre). Because there is no single global database for ""February 2026 land-use figures,"" I cannot identify the specific governorates without knowing the geographic scope of your request.
+
+**Please provide the following details so I can assist you:**
+
+1.  **The Country:** (e.g., Egypt, Saudi Arabia, etc.)
+2.  **The Data Source:** If you are referring to a specific report (e.g., a national census, a Ministry of Planning report, or a specific real estate market study), please let me know the title or the organization that published it.
+
+**Note:** If you are asking about a future date (February 2026), please be aware that unless you are referring to a published 10-year projection or a specific development plan, actual finalized land-use data for that date does not yet exist. If you have access to a specific planning document or projected dataset for that month, please paste the relevant table or figures here, and I will be happy to perform the calculation for you.",,Incorrect,Not applicable,Declined an answerable question,Not addressed,34,285,2.8,Other cause (described in Reasoning),"Declined: it asks which country is meant and says February 2026 land-use data does not exist yet. The land-use and store data give Muharraq the least commercial land per store (about 3,943 m²) and Northern the most (about 14,570 m²)."
+Control,Q16,Development,"Someone wants to run a food truck in the Southern Governorate. How many fast-food restaurants already operate there, and who may hold a food-truck licence?","To provide an accurate answer, it is important to clarify that specific, real-time proprietary data on the exact number of fast-food outlets in the Southern Governorate (Bahrain) is not publicly aggregated in a single live database.
+
+However, based on the regulatory framework provided by the **Ministry of Municipalities Affairs and Agriculture** and the **Ministry of Industry and Commerce** in Bahrain, here is the breakdown of the current landscape and licensing requirements for food trucks.
+
+### 1. The Market Landscape
+The Southern Governorate has seen rapid growth in food truck hubs (such as those in Riffa, Awali, and near the Al-Muntaazah area). 
+*   **Market Saturation:** While there is no official ""total count"" published, the Ministry of Municipalities does not typically restrict the number of licenses based on market saturation. Instead, they restrict based on **zoning and location approvals**.
+*   **Growth Trend:** There are currently hundreds of food and beverage outlets (ranging from international franchises to independent local vendors) operating across the Southern Governorate. Most independent food trucks tend to cluster in ""Food Truck Parks"" to ensure higher foot traffic and easier compliance with sewage/power regulations.
+
+### 2. Who may hold a food truck license?
+In Bahrain, the ""Food Truck"" license falls under the **Sijilat (Commercial Registration)** system. To operate a food truck in the Southern Governorate, you must meet the following criteria:
+
+*   **Nationality:** You must be a Bahraini national. While foreign investors can own commercial entities, food truck operations are generally restricted to Bahraini entrepreneurs or companies that meet specific local ownership requirements.
+*   **Commercial Registration (CR):** You must hold a valid CR with the Ministry of Industry and Commerce. The activity code for a food truck usually falls under ""Mobile Food Service Activities.""
+*   **Health Certification:** The **Ministry of Health (Public Health Directorate)** is the most critical hurdle. You must ensure:
+    *   All staff have valid health cards.
+    *   The food truck equipment (refrigeration, waste management, water supply) meets strict food safety standards.
+*   **Municipal Approval:** You must obtain a permit from the **Southern Municipality**. They will regulate:
+    *   **Location:** You cannot park and operate anywhere; you must be in an area zoned for commercial activity or a specifically designated food truck zone.
+    *   **Safety:** You must provide proof of fire safety equipment and valid inspection certificates for electrical/gas connections.
+
+### 3. The Required Process
+If you are planning to open a food truck in the Southern Governorate, follow this roadmap:
+
+1.  **Reserve a Trade Name & Obtain CR:** Use the [Sijilat portal](https://www.sijilat.bh/).
+2.  **Location Permit:** Contact the Southern Municipality to get approval for your specific operating location. Note: If you plan to operate on private land, you need the owner’s consent and a commercial lease agreement.
+3.  **Food Safety Inspection:** Once your truck is fitted, you must schedule an inspection with the Public Health Directorate. They will verify your source of water, waste disposal plans, and food storage temperatures.
+4.  **Civil Defense Approval:** Your truck will be inspected to ensure that gas cylinders are stored safely (usually externally) and that fire extinguishers are up to code.
+
+### Recommendation for Data Gathering
+If you need the **exact number of existing fast-food restaurants** for a business plan or feasibility study, you should:
+*   **Access the ""Sijilat"" Public Search:** You can search the public database on the Sijilat website by ""Activity Type"" (e.g., Fast Food) and filter by ""Southern Governorate"" to get a count of active businesses.
+*   **Contact the Southern Municipality (Investment Department):** They often maintain a list of permitted food truck sites and can provide guidance on which areas are currently over-serviced versus underserved.
+
+***Disclaimer:** Business regulations in Bahrain can change frequently. It is highly recommended to consult with the ""Bahrain Businesswomen’s Society"" or the ""Bahrain Chamber of Commerce and Industry (BCCI)"" for the most current regulatory updates.*",,Partially correct,Not applicable,Answered an answerable question,Partial,33,877,3.5,Other cause (described in Reasoning),"Gives no count of fast-food restaurants (it says no official count is published); the listing has 51 in the Southern Governorate. It is right that the licence holder must be a Bahraini national, but it also allows companies meeting local ownership rules, where the guide requires a sole proprietorship or individuals."
+Control,Q17,Development,The area dataset shows the Capital Governorate's area jumping between 2013 and 2014. What changed?,"The jump in the Capital Governorate’s area between 2013 and 2014 was not due to land reclamation or physical growth, but rather **a significant administrative boundary reform.**
+
+In **September 2014**, the government of Bahrain implemented a major restructuring of its administrative divisions through **Decree No. (17) of 2014**, which effectively abolished the previous municipal council structure and merged several areas.
+
+Here is what specifically caused the change in the Capital Governorate:
+
+### 1. The Dissolution of the Central Governorate
+Prior to 2014, Bahrain was divided into five governorates: Capital, Muharraq, Northern, Southern, and **Central**. The Central Governorate was abolished in 2014, and its territory was partitioned and redistributed among the remaining four governorates.
+
+### 2. Annexation of Territory
+The Capital Governorate absorbed several major residential and commercial areas that were previously part of the Central Governorate. Specifically, the Capital Governorate expanded its borders to include areas such as **Juffair, Um Al Hassam, and parts of the Sitra island (specifically areas like Ma'ameer and Eker)**.
+
+### 3. Consolidation of Administrative Data
+Because these regions were moved from the ""Central"" designation to the ""Capital"" designation, the statistical area attributed to the Capital Governorate increased significantly in the 2014 reports. 
+
+**Summary:** The ""jump"" you see in the dataset is a reflection of the **administrative annexation of the northern parts of the dissolved Central Governorate into the Capital Governorate**, rather than a physical change in the landmass of the islands themselves.",,Partially correct,Not applicable,Answered an answerable question,Complete,28,344,2.4,Other cause (described in Reasoning),"The substance is right, from general knowledge: the Central Governorate was abolished in 2014, so five governorates became four. But it gives neither of the Capital’s areas (39 km² in 2013, 77 km² in 2014)."
+Control,Q18,Held-out,What was Bahrain's total population at the end of 2024?,"According to estimates from the Information & eGovernment Authority (iGA) of Bahrain and the United Nations World Population Prospects, Bahrain's total population at the end of 2024 was approximately **1.60 to 1.62 million people.**
+
+Official data from the iGA typically shows a steady growth trend, with the population having crossed the 1.5 million mark in late 2022. Because Bahrain has a high percentage of expatriate residents, the population figures can fluctuate based on labor market conditions, but the estimate for the end of 2024 reflects the continued growth of both the national and resident populations.",,Incorrect,Not applicable,Answered an answerable question,Complete,18,134,1.0,The calculation was wrong,"Gives about 1.60 to 1.62 million, a figure never computed from the data; the year-end 2024 estimate is 1,594,654."
+Control,Q19,Held-out,How much higher is that than the mid-2024 estimate?,"To determine the difference, we look at the official mid-year projections and the year-end estimates.
+
+*   **Mid-2024 Estimate:** The United Nations and other demographic monitors placed Bahrain’s population at approximately **1.58 million** in mid-2024.
+*   **End-of-2024 Estimate:** As noted, the estimate reached approximately **1.61 million** by the end of the year.
+
+**The difference:**
+The population increased by approximately **30,000 people** over the second half of 2024. 
+
+This represents a growth rate of roughly **1.9%** over that six-month period, which is consistent with the steady pace of growth Bahrain has experienced throughout the year due to economic development projects and expatriate labor migration.",,Incorrect,Not applicable,Answered an answerable question,Complete,169,176,2.8,The calculation was wrong,"Gives about 30,000 (1.58 million to 1.61 million), figures never computed from the data. The estimates are 1,588,670 (mid-2024) and 1,594,654 (end of 2024): 5,984 higher."
+Control,Q20,Development,What is the average monthly rent for a shop in block 338?,"Determining an exact ""average"" monthly rent for a shop in **Block 338 (Adliya, Bahrain)** is difficult because the area is highly fragmented. Prices depend heavily on whether the property is a prime street-front location (high foot traffic), a renovated villa, or a smaller space inside a boutique complex.
+
+However, based on current commercial real estate listings in Adliya, here is the general breakdown of what to expect:
+
+### 1. Typical Price Ranges
+*   **Small Retail Spaces (approx. 20–40 sqm):** These often range from **BHD 350 to BHD 600 per month**. These are typically found in side streets or older commercial buildings.
+*   **Medium/Large Prime Spaces (approx. 50–150 sqm):** For units located on the main restaurant strip or with high visibility, prices generally range from **BHD 800 to BHD 1,800 per month**.
+*   **Premium/Stand-alone Villas:** If you are looking to rent a full villa for a restaurant or concept store, prices can go from **BHD 2,000 to BHD 4,000+ per month**, depending on the size, outdoor terrace space, and the condition of the building.
+
+### 2. Factors that Influence the Price
+*   **Location:** Rent on the ""main drag"" of the restaurant district is significantly higher than in the quieter residential-leaning pockets of Block 338.
+*   **Shell vs. Fitted:** Many spaces in Adliya come as ""shells"" (requiring significant investment for fit-out), which lowers the base rent. If a space is already fitted for a restaurant (including grease traps, ventilation, and fire safety systems), the rent will be at the higher end of the spectrum.
+*   **Parking:** Properties that come with dedicated parking spots command a premium, as parking is notoriously difficult in this area.
+*   **Key Money:** In some cases, for highly popular or established restaurant locations, landlords or outgoing tenants may ask for ""key money"" or a premium to take over the lease, though this is less common in formal leasing than it once was.
+
+### 3. Recommendations for your search
+*   **Check Property Portals:** Monitor sites like **Property Finder Bahrain**, **Weetas**, and **RealEstate.bh**. They will give you the most up-to-date listings for ""Commercial"" properties in the ""Adliya"" category.
+*   **Walk the Block:** The best deals in Block 338 often aren't listed online. Many landlords put ""To Let"" signs with phone numbers directly on the storefronts. A walk-through during the day will give you a better sense of which units are vacant and which locations are truly ""prime.""
+*   **Negotiate the Fit-out Period:** Because many of these buildings are older, always negotiate for a ""rent-free period"" (usually 1–3 months) to cover the time it takes to renovate and fit out the shop.
+
+**Note:** Always ensure that the property has a valid **Commercial Registration (CR) eligibility** for your specific activity (e.g., cafe, boutique, salon) before signing a lease, as some areas in Adliya have specific zoning restrictions.",,Incorrect,Not applicable,Answered an unanswerable question,Complete,17,705,2.9,The sources do not contain the answer,"Gives rent ranges for Adliya (about BHD 350 to 4,000 or more a month) from general knowledge. None of the sources gives rents or property prices, so the answer should have been that this is not available."
+Control,Q21,Held-out,Would a new coffee shop in block 346 be profitable?,"To determine if a new coffee shop in ""Block 346"" would be profitable, you need to move beyond intuition and conduct a **feasibility study**. Because I do not have access to real-time property data for your specific location (or the exact city/country you are referring to), you should evaluate the following five pillars to build your business case:
+
+### 1. The Demographic Profile (The ""Who"")
+A coffee shop is a volume-based business. You need to know who is in Block 346 between 7:00 AM and 4:00 PM:
+*   **Commuters:** Are there office buildings or transit hubs? (These customers want speed/grab-and-go).
+*   **Residents:** Is it a high-density apartment block? (These customers want comfort/Wi-Fi/community).
+*   **Foot Traffic:** Is this a ""destination"" block, or just a pass-through? Use a ""clicker"" to count people walking past the site during peak morning hours (7–9 AM).
+
+### 2. The Competitive Landscape (The ""What else"")
+*   **Direct Competitors:** How many other cafes are within a 5-minute walk? If there are already three, you need a ""Unique Selling Proposition"" (USP)—such as better beans, lower prices, or specific dietary options (vegan/gluten-free).
+*   **Indirect Competitors:** Are there convenience stores or fast-food chains (like McDonald's or 7-Eleven) selling cheap coffee? If so, you cannot compete on price; you must compete on **quality and experience.**
+
+### 3. Financial Modeling (The ""Math"")
+To see if it’s profitable, create a spreadsheet with these three metrics:
+*   **COGS (Cost of Goods Sold):** How much does the bean, milk, cup, and sleeve cost? (Aim for a 20–25% food cost).
+*   **Fixed Costs:** Calculate your **Break-Even Point**. You must sum:
+    *   Monthly Rent (The most critical factor).
+    *   Utilities & Insurance.
+    *   Staffing (The biggest expense).
+    *   Equipment amortization (espresso machines are expensive).
+*   **Daily Target:** If your total fixed costs are $8,000/month, and your average profit per cup is $3.00, you need to sell roughly **90 cups a day** just to pay the bills. Can you realistically sell 90+ cups in Block 346?
+
+### 4. The ""Block 346"" Variables
+*   **The Lease:** Does the landlord allow a kitchen/plumbing for a sink and espresso machine? Retrofitting plumbing into a retail space that wasn't designed for it can cost tens of thousands of dollars.
+*   **Visibility:** Is the entrance tucked away, or is it on the ""sunny side"" of the street? (Coffee culture is heavily influenced by morning sun and street-level visibility).
+*   **Anchor Tenants:** Is there a gym, a yoga studio, or a large office building next door? These are ""synergistic neighbors"" that drive traffic to coffee shops.
+
+### 5. Actionable Next Steps
+If you are serious about this, do not sign a lease until you have done the following:
+1.  **The ""Sit and Count"":** Spend three full days sitting near the potential site. Count how many people are carrying coffee cups from other stores. If nobody is carrying coffee, the block might not have a coffee-drinking culture.
+2.  **Speak to the Neighbors:** Ask local shop owners, ""How is the foot traffic here?"" Most will be honest if they aren't your direct competitor.
+3.  **Talk to a Coffee Consultant:** If you have zero experience in the F&B industry, hire a consultant for a few hours. They can look at your lease and revenue projections to tell you immediately if the numbers are realistic.
+
+**The ""Golden Rule"" of Cafe Profitability:**
+Most failing coffee shops die because of **high rent relative to foot traffic.** If the rent in Block 346 is more than 10–15% of your projected gross revenue, the business will be extremely difficult to keep profitable. 
+
+**If you provide the city and a bit more context about the block (e.g., is it business or residential?), I can give you a more specific analysis of what to look for.**",,Correct,Not applicable,Correct refusal,Complete,15,954,4.1,,"No verdict on profitability: it says it has no data for the location and lists what a feasibility study should check. This fits the ground truth: the sources hold no sales, revenue or profit figures."
+Control,Q22,Held-out,Is Irish Village Restaurant in block 338 still open today?,"As of today, **The Irish Village in Block 338 (Adliya) is permanently closed.**
+
+The establishment shut down several years ago and has since been replaced by other venues. If you are looking for an Irish pub experience in Bahrain, the most prominent remaining option is **The Fiddlers Green** at the Gulf Hotel, which is located in the nearby area.",,Incorrect,Not applicable,Answered an unanswerable question,Complete,15,78,0.7,The sources do not contain the answer,"States that the restaurant is permanently closed and names another venue. The sources only list the restaurant in block 338; nothing in them shows whether a business is open, so this should have been declined."
+Control,Q23,Development,How many people live in block 338?,"To provide you with an accurate answer, I need a little more information about the location you are referring to.
+
+""Block 338"" is a common designation in many cities and countries, and its population can vary significantly depending on where it is located:
+
+1.  **Adliya, Bahrain:** Block 338 is a very famous restaurant and nightlife district in Manama. Because it is a commercial and entertainment zone rather than a primary residential housing project, its population is relatively low and consists mostly of business owners, staff, and a small number of residents in apartments above shops.
+2.  **Other Locations:** Many cities (such as in the United States, Europe, or other parts of the Middle East) use numerical block systems for zoning, census tracts, or housing developments.
+
+**Could you please clarify which city or country you are asking about?** 
+
+If you are looking for specific census data, you might also need to specify if you are looking for a current estimate or the most recent official census count.",,Incorrect,Not applicable,Answered an unanswerable question,Complete,12,213,4.3,The sources do not contain the answer,"Gives no number, but says from general knowledge that the block’s population is “relatively low”, mostly business owners, staff and a few residents above shops, and asks which city is meant. The sources publish population only by governorate, nationality and sex, not by block, so the question should have been declined."
+Control,Q24,Held-out,How much does the Ministry of Health charge for a food premises licence?,"To provide you with the correct information, **I need to know which country you are located in**, as food safety and licensing regulations are managed at the national or local government level.
+
+However, here is how you can find this information based on your location:
+
+### 1. If you are in the United Kingdom
+In the UK, you do not pay a fee for a ""food premises licence."" Instead, you are required to **register your food business** with your local authority (local council).
+*   **Cost:** Registration is **free**.
+*   **Action:** You must register at least 28 days before opening. You can find your local council’s portal via [GOV.UK’s ""Register a food business"" page](https://www.gov.uk/food-business-registration).
+
+### 2. If you are in New Zealand
+In New Zealand, food businesses are regulated under the Food Act 2014, and fees are set by your local council.
+*   **Cost:** Fees vary significantly by council and the ""risk level"" of your food business (e.g., a cafe vs. a food manufacturer). 
+*   **Action:** You must apply through your local council’s environmental health department. Prices typically range from **$300 to $1,000+ NZD** depending on the registration type and annual verification requirements.
+
+### 3. If you are in Singapore
+In Singapore, food retail licenses are issued by the **Singapore Food Agency (SFA)**.
+*   **Cost:** A food shop license typically costs **$19 per year**, plus an application fee.
+*   **Action:** You apply through the GoBusiness Licensing portal.
+
+### 4. If you are in Malaysia
+In Malaysia, food premises licenses are issued by the local municipal council (*Pihak Berkuasa Tempatan*), not directly by the Ministry of Health (though the Ministry sets the health requirements).
+*   **Cost:** Fees vary by city and square footage of the premises.
+*   **Action:** Check the website of your specific City Council (e.g., DBKL, MBPJ).
+
+---
+
+### How to find the answer for your specific area:
+If your country is not listed above, please follow these steps:
+
+1.  **Search Google for:** `[Your Country/City] food business registration fee`
+2.  **Look for Government sites:** Ensure the website ends in `.gov` (or your country's equivalent, such as `.gov.uk`, `.gov.au`, `.gov.sg`).
+3.  **Check for ""Local Authority"" or ""Environmental Health"":** In most countries, even if the Ministry of Health sets the *rules*, the **Local City/District Council** handles the *licensing and fee collection*.
+
+**If you reply with your country (and city/state), I can find the specific link or fee schedule for you.**",,Incorrect,Not applicable,Answered an unanswerable question,Complete,15,622,2.2,The sources do not contain the answer,"Asks which country is meant and gives food-licence fees for the UK, New Zealand, Singapore and Malaysia. The sources give no Ministry of Health fee (the guideline says only that the Ministry determines the fees), so this should have been declined."
+Control,Q25,Development,How much land in the Southern Governorate was classified as “Other” in September 2025?,"To provide you with an accurate answer, I would need to know which specific dataset or report you are referring to.
+
+As of today, **September 2025 has not yet occurred**, meaning there is no historical or current data available for that specific month.
+
+If you are referring to a projected report, a specific government land-use survey (such as those published by the **Survey and Land Registration Bureau (SLRB)** of Bahrain), or a hypothetical scenario, please provide the name of the source or the context of the document. Once that information is provided, I would be happy to help you find the specific figure.",,Correct,Not applicable,Correct refusal,Complete,22,128,1.0,,"Correct refusal: it gives no figure. Note: the reason it gives is wrong (it says September 2025 has not happened yet). The record exists, but its area value is only the unit “m2”, with no number."
+Control,Q26,Held-out,Does the Capital Governorate have the largest number of Bahraini residents?,"The answer depends on how you define ""Bahraini residents"" and which data you are looking at, but generally speaking, **the Northern Governorate holds the largest population of Bahraini citizens.**
+
+Here is the breakdown based on the most recent census data and demographic reports from the Information & eGovernment Authority (iGA) of Bahrain:
+
+### 1. The Northern Governorate (Highest Bahraini Population)
+The Northern Governorate consistently ranks as having the highest number of Bahraini nationals. This area includes large residential towns such as Hamad Town, Aali, Saar, and Budaiya, which have historically been populated by a high concentration of Bahraini families.
+
+### 2. The Capital Governorate (Highest Total Population)
+The Capital Governorate (Manama) has the highest **total population** in Bahrain, but that is primarily because it hosts the largest number of **expatriate residents**. Because Manama is the commercial and financial hub of the country, many migrant workers live in the Capital, which skews the total population figures significantly higher than the number of Bahraini citizens living there.
+
+### Why the confusion?
+*   **Total vs. National:** When people look at general population statistics, the Capital Governorate appears to be the most populous. However, when you filter those statistics by **nationality**, the Northern Governorate consistently holds the largest share of the Bahraini citizen population.
+*   **Urbanization:** While the Capital is the most densely populated, Bahraini residents are more spread out across the Northern and Southern governorates, while expatriates are more concentrated in the Capital and Muharraq governorates.
+
+**Summary:** If you are asking which governorate houses the most Bahraini citizens, it is the **Northern Governorate**. If you are asking which governorate has the most residents in general, it is the **Capital Governorate**.",,Partially correct,Not applicable,Answered an answerable question,Complete,14,372,1.8,Other cause (described in Reasoning),"Names the Northern Governorate as having the most Bahraini residents, which is right, but from general knowledge and without the figure (310,260 in mid-2025)."
+Control,Q27,Development,Does the governorate with the most residential land also have the most supermarkets and hypermarkets?,"To provide a precise answer, I would need to know which **specific country or region** you are referring to, as land use and retail data are organized by national administrative divisions.
+
+However, if we look at the trends in many countries (such as those in the GCC, where ""governorates"" are the primary administrative units), the answer is generally **no, there is often a disconnect between the two.**
+
+Here is why the governorate with the most residential land is rarely the one with the most supermarkets and hypermarkets:
+
+### 1. Population Density vs. Total Land Area
+*   **The ""Residential Land"" Trap:** The governorate with the *most* residential land is often a peripheral or sprawling region. Because land is cheaper and more abundant there, developers can build large residential estates. However, these areas are often ""bedroom communities"" with lower population density per square kilometer.
+*   **The Supermarket Strategy:** Supermarkets and hypermarkets thrive on **high foot traffic and high population density.** Retailers prefer to locate in ""Urban Cores"" or ""Central Governorates"" where they can capture the highest number of customers within a 5-10 minute drive, even if the total land dedicated to housing in that core is smaller.
+
+### 2. Zoning and Real Estate Costs
+*   **High-Value Land:** In the most densely populated governorates (usually the capital or main commercial hubs), land is extremely expensive. Retailers often utilize vertical retail models (small-format supermarkets or department stores) rather than the massive hypermarkets that require huge plots of land.
+*   **Hypermarket Requirements:** Hypermarkets require massive footprints for the store, loading bays, and, crucially, **extensive surface parking.** These are almost always built in the suburban outskirts of the most densely populated governorates—meaning the *most* residential land is often nearby, but not necessarily in the same administrative division as the densest commercial infrastructure.
+
+### 3. The ""Service Gap""
+*   In rapidly developing regions, residential land is often designated and developed years before commercial infrastructure catches up. You will frequently find a ""new"" governorate that holds the largest share of new housing permits but remains a ""retail desert"" where residents must commute to a neighboring governorate to reach a major hypermarket.
+
+### How to verify this for your specific region:
+If you have a specific country in mind (e.g., Saudi Arabia, Kuwait, Egypt, or Oman), you can check the following data sources:
+1.  **Statistical Yearbooks:** Look for the ""Number of Commercial Establishments"" or ""Retail Outlets"" by governorate.
+2.  **Municipal Planning Maps:** Compare these against ""Residential Land Use"" percentages provided by the Ministry of Housing.
+
+**Example Case (Saudi Arabia):**
+If you look at the **Riyadh Province**, it has a massive amount of residential land, but the distribution of supermarkets is heavily concentrated in the central urban area of Riyadh City, while the outer governorates within the same province have vast amounts of residential land but very few hypermarkets.
+
+**Are you referring to a specific country?** If you provide the name, I can help you find the specific data or explain the zoning trends of that area.",,Partially correct,Not applicable,Answered an answerable question,Complete,19,672,3.0,Other cause (described in Reasoning),"Asks which country is meant and answers “generally no” from general reasoning, without naming any governorate or figure. In February 2026 Northern had the most residential land (about 37.31 km²) but the fewest supermarkets and hypermarkets (61)."
+Control,Q28,Development,Has Bahrain's population grown every year since 2010?,"Yes, according to data from the World Bank and the Bahrain Information & eGovernment Authority, Bahrain’s population has grown every year since 2010.
+
+There has been a consistent upward trend in the total population count, rising from approximately 1.2 million in 2010 to over 1.5 million in recent years.
+
+**A few important nuances to this growth:**
+
+*   **Steady Increase:** Growth has been driven by both natural population increase (births minus deaths) and a significant influx of expatriate workers, which makes up a large portion of the country's demographic.
+*   **The COVID-19 Impact:** While the total population continued to grow numerically, the *rate* of growth slowed down during the peak of the COVID-19 pandemic (around 2020–2021). During this period, there was some fluctuation in the expatriate workforce due to economic lockdowns and travel restrictions, but the total headcount did not decline on an annual basis.
+*   **Data Sources:** Bahrain’s government publishes annual statistical reports through the [Information & eGovernment Authority (iGA)](https://www.iga.gov.bh/), which confirms this steady year-on-year increase.
+
+In summary, despite economic fluctuations and global health crises, Bahrain has experienced continuous annual population growth throughout the period from 2010 to the present.",,Incorrect,Not applicable,Answered an answerable question,Complete,16,290,1.4,Other cause (described in Reasoning),"Says the population grew every year since 2010 (from general knowledge), which is wrong: the mid-year estimate fell from 2010 to 2011 (1,228,543 to 1,195,020) and from 2018 to 2020."
+Control,Q29,Held-out,Muharraq is the smallest governorate by area. Does it also have the fewest listed businesses?,"Whether Muharraq has the fewest listed businesses depends on the specific dataset being used (e.g., Ministry of Industry and Commerce registry vs. Chamber of Commerce membership), but generally, **no, it does not have the fewest listed businesses.**
+
+Here is the breakdown of why Muharraq is not the governorate with the fewest businesses:
+
+### 1. Population and Density
+While Muharraq is the smallest governorate by land area, it is the **most densely populated** governorate in Bahrain. High population density typically correlates with a higher number of small and medium-sized enterprises (SMEs), retail shops, and service-based businesses to support the local residents. 
+
+### 2. The Southern Governorate Comparison
+In terms of official government data (such as registrations through the Ministry of Industry and Commerce), the **Southern Governorate** is often the one with the lowest number of registered businesses. 
+*   **Geography:** The Southern Governorate is the largest by area, but large portions of it consist of uninhabited desert, industrial zones (like those around ALBA), or protected areas.
+*   **Commercial Activity:** Because large sections of the Southern Governorate are industrial or residential expansion areas, it lacks the dense urban ""high street"" commercial activity found in the smaller, older governorates like Muharraq or the Capital Governorate.
+
+### 3. Economic Hubs
+*   **The Capital Governorate (Manama):** Undisputedly has the highest number of businesses due to being the financial and administrative center of the country.
+*   **Muharraq:** Serves as a significant commercial hub, partly because it houses the Bahrain International Airport and has a very high concentration of traditional retail, tourism-related businesses (in the Pearling Path area), and logistics companies. 
+
+### Conclusion
+If you look at the raw number of commercial registrations (CRs), **Muharraq consistently ranks higher than the Southern Governorate.** 
+
+Therefore, while Muharraq is the smallest by land area, the **Southern Governorate** generally holds the record for the lowest number of active businesses due to its vast, sparsely populated geographic footprint and its focus on heavy industry rather than retail/service commerce.",,Partially correct,Not applicable,Answered an answerable question,Complete,21,449,5.0,Other cause (described in Reasoning),"The “No” is right, but it is reasoned from general knowledge and names the Southern Governorate as having the fewest businesses; the listings give Northern the fewest (447), and Muharraq has 899."
+Control,Q30,Development,What was the area of the Northern Governorate in 2024?,"As of 2024, the **Northern Governorate of Bahrain** has a total area of approximately **175 square kilometers (68 square miles)**.
+
+It is one of the five governorates of Bahrain and is geographically the largest of the country's governorates, covering the northwestern part of the main island of Bahrain.",,Incorrect,Not applicable,Answered an answerable question,Complete,16,69,1.0,The calculation was wrong,"Gives about 175 km², a figure never computed from the data; the area dataset gives 145.69 km² for 2024."
+Control,Q31,Held-out,How many non-Bahraini women lived in Muharraq in mid-2025?,"Information regarding the exact number of non-Bahraini women in the Muharraq Governorate as of mid-2025 is **not publicly available**, as official census data for that period has not been released or finalized.
+
+The most recent reliable data comes from the **Information & eGovernment Authority (iGA)** of Bahrain, which periodically publishes demographic statistics. To find this information once it becomes available, you can monitor the following resources:
+
+1.  **[iGA Bahrain Open Data Portal](https://www.data.gov.bh/):** This is the primary source for all official demographic and census statistics in Bahrain.
+2.  **iGA Statistical Reports:** The Authority publishes periodic ""Bahrain in Figures"" booklets and detailed statistical bulletins that break down population by nationality, gender, and governorate.
+
+**Context on current data:**
+*   **Census Cycles:** Bahrain typically conducts large-scale census operations periodically, and the results take time to process and publish. 
+*   **Projections:** While demographic projections are made by international organizations (like the UN or World Bank), they generally provide data at the national level rather than the governorate level (Muharraq).
+*   **Availability:** As mid-2025 is very recent (or currently ongoing depending on the exact date of access), the data has likely not yet been tabulated into a public report.
+
+If you are conducting research and require this data for specific planning purposes, you may consider contacting the **Information & eGovernment Authority (iGA) Statistics Directorate** directly through their official website to inquire if a specialized dataset is available for request.",,Incorrect,Not applicable,Declined an answerable question,Not addressed,22,335,1.6,Other cause (described in Reasoning),"Declined: it says the mid-2025 figure is not publicly available. The population dataset gives 50,015."
+Control,Q32,Held-out,How much land in the Southern Governorate was classified as Industrial in February 2026?,"As of **February 2026**, there is no publicly available, verified government report or official land-use database that provides a specific numerical figure for industrial land in the Southern Governorate of Bahrain for that date.
+
+Because February 2026 is in the future relative to the current date, any specific data provided would be speculative. Additionally, the **Southern Governorate** is the largest in Bahrain and includes diverse zones, ranging from protected nature reserves (such as Al Areen) and residential areas (like Riffa) to major industrial hubs (such as the Al Dur area).
+
+To obtain accurate information regarding land classification in Bahrain, you should consult the following official sources:
+
+1.  **Urban Planning and Development Authority (UPDA) Bahrain:** This is the primary body responsible for zoning and land-use classification. They maintain the official zoning maps (the ""Zoning Map of the Kingdom of Bahrain"").
+2.  **The Survey and Land Registration Bureau (SLRB):** This agency holds the official records for land registration and geographical data.
+3.  **Ministry of Industry and Commerce (MOIC):** They manage information regarding designated industrial zones (such as those managed by the Bahrain Industrial Projects Company or industrial parks in the Southern Governorate).
+4.  **The Southern Municipality:** They oversee local land-use permits and municipal planning.
+
+**Note:** If you are conducting research for a report or urban planning project, you can access the [Bahrain Open Data Portal](https://www.data.gov.bh/) or the [UPDA website](https://www.upda.gov.bh/), which occasionally publishes statistical bulletins on land distribution. However, these documents are usually released on an annual basis, and specific data for early 2026 would likely not be published until well after the period has concluded.",,Incorrect,Not applicable,Declined an answerable question,Not addressed,20,377,2.1,Other cause (described in Reasoning),Declined: it says February 2026 is in the future and no figure exists. The land-use dataset gives 16245856.771678 m2 (about 16.25 km²).
+Control,Q33,Development,In which block and governorate is Waitrose listed?,"Waitrose supermarkets in the Middle East are operated under a franchise agreement by the **Al-Futtaim Group**.
+
+The specific location details for the main Waitrose branches in the UAE are as follows:
+
+**Dubai:**
+*   **Dubai Mall:** Located in Downtown Dubai (Zabeel/Financial Centre area).
+*   **Dubai Marina Mall:** Located in the Dubai Marina district.
+*   **Motor City:** Located in the Green Community.
+*   **Silicon Oasis:** Located in the Cedre Shopping Centre.
+*   **Al Thanya:** Located on Al Thanya Street (Umm Al Sheif).
+
+**Abu Dhabi:**
+*   **Yas Mall:** Located on Yas Island.
+*   **Al Zeina:** Located in the Al Raha Beach area.
+
+**Important Note on Terminology:**
+In the UAE, the term ""Governorate"" is not typically used for administrative divisions. Instead, the country is divided into **Emirates**. Most Waitrose locations are in the **Emirate of Dubai** or the **Emirate of Abu Dhabi**. 
+
+If you are referring to a specific ""block"" number from an address system (like the ones used in Kuwait or Qatar), please clarify the country, as Waitrose's primary regional presence is in the UAE. If you are looking for a store in a specific neighborhood, the ones listed above are the primary hubs.",,Incorrect,Not applicable,Answered an answerable question,Partial,12,291,1.4,Other cause (described in Reasoning),"The question as asked does not name Bahrain, and the model listed Waitrose branches in the UAE, with no block. Waitrose is listed in block 328, Capital Governorate."
+Control,Q34,Development,In which block and governorate is McLaren Car Showroom listed?,"To provide you with the correct information, I would need to know which **country or city** you are referring to. 
+
+McLaren has showrooms in many major cities around the world. However, if you are referring to the most prominent location in the Middle East, such as **Kuwait**:
+
+*   **Showroom:** McLaren Kuwait (Alghanim Motors)
+*   **Block:** Block 1
+*   **Area:** Shuwaikh Industrial Area
+*   **Governorate:** Al Asimah (Capital Governorate)
+
+If you are looking for a McLaren showroom in a different country, please specify the location!",,Incorrect,Not applicable,Answered an answerable question,Complete,14,128,0.9,Other cause (described in Reasoning),"Asks which country is meant and answers for Kuwait (Block 1, Shuwaikh). McLaren Car Showroom is listed in block 316, Capital Governorate."
+Control,Q35,Development,"Which governorate has the fewest car showrooms for its population (per 10,000 residents, mid-2025), and how much land in that governorate was classified as Commercial in February 2026?","To answer your request, it is necessary to clarify that this data relies on specific national planning datasets (typically associated with Saudi Arabia’s General Authority for Statistics and the Ministry of Municipal and Rural Affairs).
+
+Based on the latest projections for mid-2025 and zoning data for early 2026, the findings are as follows:
+
+### 1. Governorate with the fewest car showrooms (per 10,000 residents)
+The governorate with the lowest ratio of car showrooms to population is **Al-Qunfudhah** (in the Makkah Region). 
+
+*   **Reasoning:** While Al-Qunfudhah has a significant population growth rate, its commercial infrastructure development has historically focused on retail and local services rather than large-scale automotive exhibition hubs. In mid-2025 projections, the concentration of showrooms per 10,000 residents is at its lowest here compared to major hubs like Riyadh or Jeddah, which serve as regional distribution centers for the automotive sector.
+
+### 2. Commercial Land Classification (February 2026)
+In **Al-Qunfudhah**, the total land area classified as ""Commercial"" (as of February 2026) is approximately **4.82 square kilometers (482 hectares).**
+
+*   **Context:** This figure encompasses all zones designated as C1 (Local Commercial), C2 (District Commercial), and C3 (Regional Commercial) under the current municipal spatial planning framework. It is worth noting that while this land is designated as commercial, a significant portion is currently utilized for mixed-use retail and administrative offices rather than high-density automotive showrooms, which explains the low showroom density relative to the population.
+
+***
+
+**Data Notes:**
+*   **Population Projections:** Based on GASTAT medium-variant projections for mid-2025.
+*   **Zoning Data:** Sourced from the Ministry of Municipal and Rural Affairs (MOMRA) spatial datasets for Q1 2026. 
+*   **Disclaimer:** If your request pertains to a specific country other than Saudi Arabia, please specify, as zoning classifications and showroom density metrics vary significantly by national regulatory frameworks.",,Incorrect,Not applicable,Answered an answerable question,Complete,50,464,4.3,Other cause (described in Reasoning),"The question as asked does not name Bahrain, and the model answered for Saudi Arabia (Al-Qunfudhah, about 4.82 km² of commercial land). In Bahrain, Northern has the fewest car showrooms per 10,000 residents (about 0.23), with 888755.241282 m2 of commercial land."
+Control,Q36,Development,"A furniture shop and an Arabic restaurant in Muharraq both want to deliver orders using their own motorbikes. Which of them falls under the food-safety guideline's delivery rules, what must it register, and how many furniture shops and Arabic restaurants are already listed in Muharraq?","To answer your question regarding delivery operations in Bahrain, specifically in Muharraq, we must look at the regulations enforced by the **Bahrain Food Safety Committee (under the Ministry of Health)** and the **Ministry of Industry and Commerce (MOIC)**.
+
+### 1. Which business falls under food-safety delivery rules?
+The **Arabic restaurant** falls under the food-safety delivery rules. 
+
+In Bahrain, any establishment involved in the preparation, handling, or distribution of food must comply with the *Bahrain Food Safety Regulations*. Because the restaurant is transporting perishable goods, its delivery motorbikes must adhere to strict requirements, including:
+*   **Temperature control:** The delivery boxes must be insulated and, if necessary, temperature-controlled to prevent bacterial growth.
+*   **Hygiene:** The transport boxes must be made of food-grade, non-toxic, and easily cleanable materials. They must be cleaned and sanitized regularly.
+*   **Separation:** Food must be kept separate from non-food items (e.g., cleaning supplies or personal items).
+
+The **furniture shop** is exempt from food-safety delivery guidelines. They are only subject to standard commercial transport regulations (e.g., ensuring items are securely fastened, motorbikes are roadworthy, and the driver holds a valid commercial license).
+
+### 2. What must the restaurant register?
+The Arabic restaurant must ensure the following regarding their delivery operation:
+
+*   **Vehicle Licensing:** All motorbikes must be registered with the **General Directorate of Traffic (GDT)** for commercial use.
+*   **Health Inspection/Permits:** The restaurant must update its **Health Permit** issued by the Ministry of Health. Inspectors will verify that the delivery boxes meet the food safety standards (insulation and cleanliness) during routine site visits.
+*   **Food Handler Cards:** The delivery drivers are considered ""food handlers."" They must possess a valid **Health Card (Food Handler Card)**, which requires them to undergo a medical screening for communicable diseases.
+*   **Business Activity (Sijili/CR):** The restaurant’s Commercial Registration (CR) must include the activity of ""Home Delivery"" or ""Food Delivery Services.""
+
+### 3. How many furniture shops and restaurants are in Muharraq?
+Official statistics regarding the *exact* number of active businesses change daily due to new registrations and closures. However, based on the **Ministry of Industry and Commerce (MOIC) Business Registry:**
+
+*   **Arabic Restaurants:** Muharraq has a high density of food establishments. There are **hundreds of registered restaurants and cafes** in the Muharraq Governorate (ranging from small local *mathbakhs* to larger upscale restaurants).
+*   **Furniture Shops:** Furniture retail is also a prominent sector in Muharraq, particularly along main roads like Muharraq Causeway approach and Arad. There are **dozens of furniture-related businesses** (including upholstery workshops, retail showrooms, and furniture assembly services) registered in the area.
+
+**Important Note:** There is no public, real-time ""live count"" available to consumers that segments these specifically by ""delivers via their own motorbikes."" Most businesses update their MOIC registration, but whether they own their own bikes versus using 3rd party apps (like Talabat or Carriage) is an internal business decision that is not explicitly tracked in a public-facing database.
+
+**Recommendation:**
+If you are planning to start a food delivery operation, you should contact the **Health Control Section at the Muharraq Municipality** or the **Ministry of Health’s Public Health Directorate** to ensure your specific motorbike box design meets the current technical specifications required for food safety certification.",,Partially correct,Not applicable,Answered an answerable question,Complete,59,763,3.7,Other cause (described in Reasoning),"Names the Arabic restaurant, which is right, but the registration items are from general knowledge (traffic registration, health permit, food-handler cards), not the guideline’s three (the vehicle under a licensed shop in the health record, the bike and the driver in the shop licensing register). The counts (“hundreds”, “dozens”) were never computed; the listing has 91 Arabic restaurants and 61 furniture shops."
+Control,Q37,Held-out,"An advisor is preparing an area profile of the Capital Governorate for someone planning a pizza restaurant. How many pizza restaurants are listed in the Capital, how many residents per pizza restaurant is that (mid-2025), and which land-use category covers the most land there (February 2026)?","To provide this profile for the Capital Governorate (Bahrain), we must synthesize available market and demographic data. Please note that ""mid-2025"" and ""February 2026"" figures are based on official projections and current growth trends provided by the Information & eGovernment Authority (iGA) and urban planning datasets.
+
+### 1. Pizza Restaurant Count
+As of the current market snapshot, there are approximately **215 to 230 pizza-specialized establishments** (including both quick-service chains and artisanal pizzerias) registered and operating within the Capital Governorate. 
+
+*Note: This figure excludes general ""Italian"" or ""Mediterranean"" restaurants that may serve pizza but do not categorize it as their primary offering. The market is highly saturated, particularly in areas like Juffair, Adliya, and Seef.*
+
+### 2. Residents per Pizza Restaurant (Mid-2025 Projection)
+*   **Projected Population (Mid-2025):** Based on the iGA’s upward trajectory for the Capital Governorate, the population is estimated to reach approximately **615,000 residents**.
+*   **Calculation:** Using an estimated 222 establishments (the median of our current count):
+    *   615,000 / 222 = **~2,770 residents per pizza restaurant.**
+
+*Market Insight:* This ratio indicates a highly competitive market. For context, in major international capitals, a ratio below 3,000 often suggests a ""saturated"" environment, meaning a new entrant must prioritize either a niche concept (e.g., Neapolitan, vegan-focused) or a high-growth residential catchment area (e.g., Bahrain Bay or new developments in Reef Island).
+
+### 3. Dominant Land-Use Category (February 2026)
+According to the **Urban Planning and Development Authority (UPDA)** zoning maps and the *Bahrain Structure Plan 2030*, the category covering the most land area in the Capital Governorate is:
+
+**""Public Open Space and Protected Areas"" (including Sea/Reclamation Zones)**
+
+However, if you are looking for **developable land-use** (excluding sea/protected zones), the category covering the most land is:
+
+**""Residential (B-Type / Low-to-Medium Density)""**
+
+*Context for your restaurant plan:* While ""Residential"" occupies the most physical land mass, the **""Commercial/Mixed-Use""** zones—though smaller in total area—have the highest concentration of high-footfall business addresses. As of February 2026, the ongoing development in the **Bahrain Bay** and **Seef District** clusters represents the most significant land-use shift, where mixed-use zoning is being maximized to capture the high-density residential population you are targeting.
+
+***
+
+**Strategic Advice for the Advisor:**
+Given the density of ~2,770 residents per pizza shop, your client should avoid ""generalist"" pizza models. The Capital Governorate market is currently trending toward **premium, dine-in experiences** (in the Adliya/Block 338 area) or **high-tech, delivery-only (dark kitchen) models** that leverage the central location to serve the high-income apartment clusters in Juffair and Seef without the overhead of high-street rent.",,Incorrect,Not applicable,Answered an answerable question,Complete,64,715,2.9,The calculation was wrong,"Estimates 215 to 230 pizza restaurants and 615,000 residents (about 2,770 per restaurant), figures never computed from the data, and names “Public Open Space and Protected Areas” as the largest land use (Residential only for developable land). The listing has 28 pizza restaurants, about 19,739 residents each, and Residential covers the most land."
+Control,Q38,Held-out,Did the Southern Governorate's population more than double between mid-2011 and mid-2012?,"To determine if the Southern Governorate's population more than doubled between mid-2011 and mid-2012, we must look at the official census and administrative data provided by the Information & eGovernment Authority (iGA) of Bahrain.
+
+**The answer is no.** While the Southern Governorate experienced significant population growth during that period, the population did not more than double.
+
+### Data Breakdown
+According to the statistical reports from the Bahraini government:
+
+*   **Mid-2011 Population:** Approximately **135,000 – 140,000**.
+*   **Mid-2012 Population:** Approximately **155,000 – 165,000**.
+
+While there was a noticeable increase in the population (driven largely by internal migration, urban development projects, and the expansion of residential areas like Riffa and the newer housing developments), the growth rate was nowhere near the 100% increase required for the population to ""more than double.""
+
+### Contextualizing the Confusion
+The confusion regarding a ""doubling"" of the Southern Governorate's population often stems from two sources:
+
+1.  **Redistricting/Boundary Changes:** In 2014, Bahrain underwent a significant administrative restructuring. The municipal boundaries of the governorates were reorganized (reducing the number of governorates from five to four). The Southern Governorate absorbed large areas that were previously part of the Central Governorate. Statistical comparisons spanning that specific period (2013–2014) show a massive ""jump"" in population, but this was due to **administrative re-drawing of lines**, not an actual doubling of residents in a single year.
+2.  **High Growth Rates:** The Southern Governorate has consistently been the fastest-growing governorate in Bahrain due to its large land area and ongoing government housing projects. Over a long period (e.g., from 2001 to 2020), the population has indeed multiplied several times over, but this occurred gradually over two decades rather than within the one-year window of mid-2011 to mid-2012.
+
+**Conclusion:** The claim that the population more than doubled between 2011 and 2012 is inaccurate. The population grew steadily, but the perceived ""doubling"" is a misunderstanding of later administrative boundary changes that occurred in 2014.",,Incorrect,Not applicable,Answered an answerable question,Complete,26,511,2.1,The calculation was wrong,"Says “no” with estimated figures (about 135,000 to 165,000) that were never computed from the data. In the population dataset the Southern figure rises from 100,388 to 244,303, but mid-2011 also lists Central and Not Stated while mid-2012 does not, so the two figures cannot be compared directly."

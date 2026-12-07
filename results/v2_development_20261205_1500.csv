@@ -1,0 +1,273 @@
+﻿Run,QID,Set,Question,Answer (as produced),Citation (as produced),Accuracy,Groundedness,Refusal behavior,Completeness,Input tokens,Output tokens,Latency (seconds),Failure category,Reasoning
+v2,Q01,Development,"After a commercial registration is issued, how long does the owner have to obtain the approvals and licences needed to start the activity, and what happens if the period ends without them?","After a commercial registration is issued, the registration owner must obtain the required approvals and licenses from the ""Competent Bodies"" within one year from the registration date [P41]. The owner is ""prohibited from practicing the activity until obtaining such approvals and licenses"" [P41].
+
+If this one-year period expires without the Concerned Directorate receiving the required approvals and licenses, the registration will be omitted ""of its own accord"" and the owner will be notified of the omission, which will also be published on the Ministry’s website [P8, P46].
+
+However, if the delay in receiving the approvals and licenses is due to reasons beyond the owner's control, and the owner provides an ""acceptable excuse"" within the last fifteen days of that one-year period, the Concerned Directorate may ""renew the Registration exceptionally for the same term thereof,"" provided that necessary requirements are fulfilled and fees are paid [P47]. Even if this excuse is accepted, it does not exempt the owner from ""payment of the annual renewal fees and any other financial amounts due to the Ministry"" [P46].","[P41] D2 · Order No. (126) of 2016, Implementing Regulation of the Commercial Register law (MOIC) · Article (10), Article (11) · pp. 5–6
+Note: Article 14 was amended by Decision No. (68) of 2018, and Articles 6 (paragraph 2), 16, 20 (paragraph 1) and 21 (paragraph 1) by Decision No. (62) of 2024. Neither amendment has an English text, so these articles may not be the current rule.
+Article (10) Obtaining Approvals and Licenses from the Competent Bodies The Registration Owner shall obtain from the Competent Bodies, within one year from the Registration date, the approvals and licenses required for practicing the activity included in the Registration application which has been previously filed to the Concerned Directorate, and shall be prohibited from practicing the activity until obtaining such approvals and licenses and the certificate of Registration referred to in Article (11) of this Regulation.
+Article (11) Certificate of Registration After the Concerned Directorate receives the approvals and licenses referred to in Article (10) of this Regulation, after all the required documents and statements are fulfilled and after the collection of the set fees, the Concerned Directorate shall issue a certificate of Registration to the Registration Owner on the form it prepares for that purpose. Such certificate shall entitle the Registration Owner to practice the activity licensed to them. The Registration Owner shall be committed to the following at all times:
+1- Showing the certificate of Registration inside the place where the activity is practiced. This commitment shall exclude the persons who are licensed to practice their activities without a place of business.
+
+[P8] D1 · Legislative Decree No. (27) of 2015 concerning the Commercial Register (MOIC) · Article (8), Article (9) · pp. 3–4
+Note: Articles 20(a)(1)-(3) and 27 were amended by D1a in 2018. A definition in Article 1 was amended by Law No. (9) of 2022, which has no English text.
+Article (8) Obtaining Licenses Any person registered in the Commercial Register shall be committed to obtaining the licenses required for practicing the Commercial Activity from the Competent Bodies within the time period specified in the Implementing Regulation, unless the delay is due to reasons beyond that person’s control.
+Article (9) Omission of Registration due to Failure to Obtain Licenses Should the term referred to in Article (8) of this Law expire without obtaining the licenses required for practicing the Commercial Activity, the registration in the Commercial Register shall be omitted and the registration applicant shall be notified of such omission, and the omission shall be published on the Ministry’s website.
+
+[P46] D2 · Order No. (126) of 2016, Implementing Regulation of the Commercial Register law (MOIC) · Article (15), Article (16) · p. 7
+Note: Article 14 was amended by Decision No. (68) of 2018, and Articles 6 (paragraph 2), 16, 20 (paragraph 1) and 21 (paragraph 1) by Decision No. (62) of 2024. Neither amendment has an English text, so these articles may not be the current rule.
+The acceptance of the excuse by the Concerned Directorate shall not result in the exemption of the Registration Owner from the payment of the annual renewal fees and any other financial amounts due to the Ministry by virtue of the Law or the regulations and orders issued in implementation thereof, or other laws, regulations and orders related to Registration and the practice of commercial activities.
+Article (16) Omission of Registration due to Failure to Obtain the Approvals and Licenses from the Competent Bodies Should the Concerned Directorate do not receive the approvals and licenses required for practicing the activity within the one year period referred to in Article (10) of this Regulation, it shall omit the Registration of its own accord and notify the Registration Owner of the decision of omission, and such decision shall be published on the Ministry’s website. Should the reason behind not receiving such approvals and licenses by the Concerned Directorate be attributable to a delay in the issuance thereof for a reason beyond the control of the Registration Owner, and should the latter realize that there is a delay in
+
+[P47] D2 · Order No. (126) of 2016, Implementing Regulation of the Commercial Register law (MOIC) · Article (16), Article (17) · p. 8
+Note: Article 14 was amended by Decision No. (68) of 2018, and Articles 6 (paragraph 2), 16, 20 (paragraph 1) and 21 (paragraph 1) by Decision No. (62) of 2024. Neither amendment has an English text, so these articles may not be the current rule.
+issuance and thus present to the Concerned Directorate an acceptable excuse within the last fifteen days of the one year period referred to in the first paragraph of this Article, the Concerned Directorate shall renew the Registration exceptionally for the same term thereof, after the fulfillment of the requirements, documents and statements it deems necessary and the collection of the set fees.
+Article (17) Omission of Registration due to Failure to Renew or Suspension of Activity Should the Registration Owner fail to renew the Registration before the expiry thereof, or suspend the licensed activity for a consecutive period of time exceeding one year without an acceptable excuse, the Concerned Directorate shall omit that Owner’s Registration and notify them of the decision of omission within thirty days from the issuance of such decision, and the decision shall be published on the Ministry’s website. The omission of Registration shall not lead to ending the liability of the Owner thereof and the persons in charge of management, as their liabilities shall continue to exist as if the Registration is still valid.",Correct,Grounded,Answered an answerable question,Complete,7505,227,2.3,,
+v2,Q03,Development,"How long does the Registration Directorate have to decide on a registration application, and what does it mean if it does not reply in that time?","The Concerned Directorate must decide on a registration application and notify the applicant of the result ""within thirty days of filing the application"" [P39]. 
+
+If the directorate does not decide upon the application within those thirty days, the application is ""considered an implied rejection thereof"" [P39].","[P39] D2 · Order No. (126) of 2016, Implementing Regulation of the Commercial Register law (MOIC) · Article (7), Article (8) · pp. 4–5
+Note: Article 14 was amended by Decision No. (68) of 2018, and Articles 6 (paragraph 2), 16, 20 (paragraph 1) and 21 (paragraph 1) by Decision No. (62) of 2024. Neither amendment has an English text, so these articles may not be the current rule.
+Article (7) Deciding upon Registration applications, Registration Renewal or Cancellation Applications and Indication Applications The Concerned Directorate shall decide upon Registration applications, Registration renewal or cancellation applications and Indication applications and notify the applicants thereof of the result within thirty days of filing the application. Should the application be rejected, the
+notification shall include the reasons of such rejection. The lapse of thirty days without deciding upon the application shall be considered an implied rejection thereof.
+Article (8) Granting a Certificate of Registration Should the Concerned Directorate approve the Registration application, it shall give the Registration Owner a certificate of Registration after the collection of the set fees. This certificate shall include the following information:
+1- Number and date of Registration.
+2- Name of the Entity’s legal representative.
+3- The legal form of the Entity.
+4- The trade name of the Entity (if any).
+5- Address of the place where the activity is practiced as included in the Registration Application (if any).
+6- Address of correspondence.
+7- Registration’s expiry date.",Correct,Grounded,Answered an answerable question,Complete,7621,62,1.7,,
+v2,Q05,Development,"At what temperatures must a food premises keep cooked food waiting to be served, chilled food on display and frozen food?","According to the MOH Food Safety Guideline in Food Premises, the requirements for temperature control are as follows:
+
+*   **Cooked food:** ""Devices (electric or gas fuel) must be provided to store cooked food until they are delivered and served at a temperature of at least 63 °C"" [P131].
+*   **Chilled food on display:** ""chilled food should be displayed between 4-7°C"" [P132].
+*   **Frozen food:** ""stored frozen materials at temperatures of at least -18°C"" [P132].","[P131] D4 · MOH Food Safety Guideline in Food Premises (FCS/3, Version 4) · 5.4.4 Personal hygiene facilities and, 5.4.5 Temperature control · pp. 15–16
+5.4.4 Personal hygiene facilities and toilets: Personal hygiene facilities should be provided to ensure an appropriate degree of personal hygiene and avoid food contamination and should include:
+▪ hand washed-in, hot and cold water or water temperature control.
+▪ Toilets are properly designed from a health point of view and do not open directly to preparation, cooking, or storage areas, but away from them.
+▪ Staff changing rooms. These facilities must be suitable in terms of location, design and commensurate with the number of staff.
+5.4.5 Temperature control
+▪ Depending on the nature of food processes, adequate heating, cooling, and cooking facilities must be provided, food is stored in refrigerators, freezers. food temperatures are monitored and controlled to ensure food safety.
+▪ Devices (electric or gas fuel) must be provided to store cooked food until they are delivered and served at a temperature of at least 63 °C.
+▪ Provide a chilling and freezing refrigerator to store meat, chicken, and fish, installed with a temperature thermometer.
+
+[P132] D4 · MOH Food Safety Guideline in Food Premises (FCS/3, Version 4) · 5.4.5 Temperature control, 5.4.6 Air and ventilation quality · p. 16
+▪ Food items should be displayed and kept in a good environment suitable for the same food, dry foods must be kept in a room temperature and in a dry place, chilled food should be displayed between 4-7°C and stored frozen materials at temperatures of at least -18°C. The equipment must meet the requirements of GSO specifications and standards.
+5.4.6 Air and ventilation quality Should provide adequate means of natural or mechanical ventilation, especially for the following purposes:
+▪ Reducing food contamination with air pollutants, such as spray substance and contaminants that condense into the air.
+▪ Control the surrounding air temperature.
+▪ Control the permeable odors that may affect the smell and taste of food.
+▪ Control of humidity to ensure food safety.
+▪ Ventilation systems should be designed and constructed in way to secure air passing from contaminated areas to clean areas. ventilation systems should be maintained and cleaned regularly.",Correct,Grounded,Answered an answerable question,Complete,6854,127,1.6,,
+v2,Q07,Development,"Apart from MOIC, which government bodies does an applicant deal with to license a food truck, and for what?","To license a food truck, an applicant must deal with the following government bodies for these purposes:
+
+*   **General Directorate of Traffic Services:** To ""Register the truck / trailer"" [P161] and ""register vehicles at the General Directorate of Traffic Services after obtaining a commercial register with the necessary licenses before starting the activity"" [P160]. The applicant must also ""collect the required license from General Directorate of Traffic Services"" [P161].
+*   **Ministry of Health (MOH):** To obtain ""approval for the interior design requirements of the truck or trailer"" [P160].
+*   **General Directorate of Civil Defence:** To obtain approval for the ""interior design requirements of the truck or trailer"" [P160].
+*   **Municipality:** To ""reserve sales sites"" [P160].","[P161] D6 · MOIC notice 'Food Truck Activity Licensing' · p. 2
+1. Register the truck / trailer at the General Directorate of Traffic Services 2.collect the required license from General Directorate of Traffic Services MOIC hopes to provide all the distinctive services through this system and to meet the aspirations of all investors and the beneficiary groups of Sijilat system so as to achieve quality in performance and speed in delivery. MOIC also hopes to add more distinctive services to meet the aspirations of the Kingdom of Bahrain and fulfil the ambition of the enlightened leadership in making the Kingdom of Bahrain an ideal environment for investment. Contact us You can contact us and access to the commercial registration services through: Website: www.moic.gov.bh, Call Center: 80008001, Sijilat Portal: www.sijilat.bh Visit us on our social media pages: www.i.instagram.com /m oic_bahrain www.twitter.com /m oic_bahrain www.facebook.com /m oic.bahrain www.youtube.com /channel/UC AP iCtRghA7K sxQU RktSuH A
+
+[P160] D6 · MOIC notice 'Food Truck Activity Licensing' · pp. 1–2
+2. The applicant shall obtain the MOH approval for the interior design requirements of the truck or trailer.
+3. The applicant shall reserve sales sites through the Municipality.
+4. The applicant shall register vehicles at the General Directorate of Traffic Services after obtaining a commercial register with the necessary licenses before starting the activity.
+5. The applicant shall conduct business through the form of sole proprietorship or individuals.
+6. A permanent mailing address
+Note: Holders of the virtual commercial registers shall not be entitled to permits to bring in foreign workers. Procedures for obtaining the food truck activity license First: Through Sijilat system
+1. Submit an online application for a food truck activity to register a CR without license through Sijilat system.
+2. Obtain the MOH and General Directorate of Civil defence approval for the interior design requirements of the truck or trailer through an obtain license application on sijilat portal. Second:",Correct,Grounded,Answered an answerable question,Complete,7175,180,2.2,,
+v2,Q09,Development,"Which governorate has the most residents per pharmacy, and which has the fewest (mid-2025 population)?","Based on mid-2025 population estimates and business records, the Northern Governorate has the most residents per pharmacy, while the Muharraq Governorate has the fewest [T1].
+
+The residents per pharmacy by governorate are as follows:
+
+*   **Northern:** 16,580 residents per pharmacy [T1]
+*   **Southern:** 9,479 residents per pharmacy [T1]
+*   **Capital:** 7,469 residents per pharmacy [T1]
+*   **Muharraq:** 5,504 residents per pharmacy [T1]
+
+The overall value for Bahrain is 8,528 residents per pharmacy [T1].","[T1] compare_governorates: [OS] types PHARMACIES; [POP] mid-year 2025; by governorate
+measure = residents_per_business; formula = residents ÷ businesses; highest = Northern; highest_value = 16580; lowest = Muharraq; lowest_value = 5504; bahrain_overall_value = 8528
+governorate = Capital; businesses = 74; residents = 552684; value = 7469; rank_highest_first = 3.0
+governorate = Muharraq; businesses = 54; residents = 297211; value = 5504; rank_highest_first = 4.0
+governorate = Northern; businesses = 26; residents = 431075; value = 16580; rank_highest_first = 1.0
+governorate = Southern; businesses = 34; residents = 322290; value = 9479; rank_highest_first = 2.0
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.",Correct,Grounded,Answered an answerable question,Complete,14131,190,5.5,,
+v2,Q10,Development,"How many supermarkets and hypermarkets are there in the Southern Governorate, and what share of Bahrain's total is that?","There are 67 supermarkets and hypermarkets in the Southern Governorate, which represents 17.1% of Bahrain's total [T1].","[T1] count_businesses: [SH] groups Supermarkets & Hypermarkets [SH]; governorates Southern
+count = 67; bahrain_total_same_types = 392; share_of_bahrain_pct = 17.1
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.",Correct,Grounded,Answered an answerable question,Complete,15321,61,6.9,,
+v2,Q11,Development,And how many residents per store is that?,"There are 4,810 residents per supermarket and hypermarket in the Southern Governorate [T2].","[T2] compare_governorates: [SH] groups Supermarkets & Hypermarkets [SH]; [POP] mid-year 2025; by governorate
+measure = residents_per_business; formula = residents ÷ businesses; highest = Southern; highest_value = 4810; lowest = Southern; lowest_value = 4810; bahrain_overall_value = 4090
+governorate = Southern; businesses = 67; residents = 322290; value = 4810; rank_highest_first = 1.0
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.",Correct,Grounded,Answered an answerable question,Complete,15631,64,5.8,,
+v2,Q14,Development,"How many coffee shops are listed in Muharraq, and what does a new coffee shop need from the Ministry of Health before it can open?","There are 145 coffee shops listed in Muharraq [T1].
+
+Before a new coffee shop can open, it must obtain the necessary ""licenses or approvals by Department of Public Health"" [P122]. Additionally, the food establishment owner ""shall not operate or display its products in markets unless obtained licenses or approvals by Department of Public Health"" [P122].
+
+Furthermore, please note the following requirements from the Ministry of Health:
+*   ""No changes can be made to the previous approved sketch and plans of food establishment, nor the addition of new production lines or devices, without the formal approval by Food Control Section"" [P122].
+*   ""The license for food premises is valid for one year from the date of issuance"" [P122].
+*   ""The license of the local establishment to must be display in an apparent location"" [P122].
+*   ""The Ministry of Health determines the payable fees in regard of registration and licensing requirements of the local establishment"" [P122].
+
+Engaging in food activities without licensing is ""considered to be in violation and is subject to the penalties under the act of Public Health Law"" [P122].","[T1] count_businesses: [RC] types COFFEE SHOPS; governorates Muharraq
+count = 145; bahrain_total_same_types = 528; share_of_bahrain_pct = 27.5
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.
+
+[P122] D4 · MOH Food Safety Guideline in Food Premises (FCS/3, Version 4) · Section 4 · pp. 8–9
+Section 4 - Registration and Licensing:
+▪ Food establishment owner shall not operate or display its products in markets unless obtained licenses or approvals by Department of Public Health.
+▪ Any person, whom engages in food activities without licensing, considered to be in violation and is subject to the penalties under the act of Public Health Law.
+▪ Violation of the authorized activities is prohibited by the Department of Public Health (food control section), otherwise legal action will be taken against violators.
+▪ No changes can be made to the previous approved sketch and plans of food establishment, nor the addition of new production lines or devices, without the formal approval by Food Control Section.
+▪ The license for food premises is valid for one year from the date of issuance,
+▪ Nevertheless, Food Control Section may suspend license at any time in the event of violations of approved food safety legislations.
+▪ The license of the local establishment to must be display in an apparent location.
+▪ The Ministry of Health determines the payable fees in regard of registration and licensing requirements of the local establishment.",Correct,Grounded,Answered an answerable question,Complete,15148,286,3.2,,
+v2,Q16,Development,"Someone wants to run a food truck in the Southern Governorate. How many fast-food restaurants already operate there, and who may hold a food-truck licence?","There are 51 fast-food restaurants currently listed in the Southern Governorate [T1].
+
+Regarding a food-truck license, the requirements are:
+
+*   ""The applicant shall be a Bahraini national"" [P159, P160].
+*   ""The applicant shall conduct business through the form of sole proprietorship or individuals"" [P160].
+
+Additionally, the applicant must meet the following procedural requirements:
+
+*   ""Submit an online application for a food truck activity to register a CR without license through Sijilat system"" [P160].
+*   ""Obtain the MOH and General Directorate of Civil defence approval for the interior design requirements of the truck or trailer through an obtain license application on sijilat portal"" [P160].
+*   ""The applicant shall reserve sales sites through the Municipality"" [P160].
+*   ""The applicant shall register vehicles at the General Directorate of Traffic Services after obtaining a commercial register with the necessary licenses before starting the activity"" [P160].
+*   ""A permanent mailing address"" [P160].
+
+Note that ""Holders of the virtual commercial registers shall not be entitled to permits to bring in foreign workers"" [P160].","[T1] count_businesses: [RC] types FAST FOOD RESTAURANTS; governorates Southern
+count = 51; bahrain_total_same_types = 304; share_of_bahrain_pct = 16.8
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.
+
+[P159] D6 · MOIC notice 'Food Truck Activity Licensing' · p. 1
+News MOIC Launches “Food Truck Activity Licensing” Service As it seeks to support and encourage small individual enterprises, to give them the legal status to perform their activities and to simplify the relevant procedures, MOIC has launched a new service on its Sijilat portal system within the basket of the new distinctive services adopted by MOIC to create an evolving investment environment that facilitates all the services and procedures required to invest in the Kingdom of Bahrain in accordance with the relevant international standards. What is the “Food Truck Activity” service? The new service, called “Food Truck Activity Licensing” service, allows the investor, after securely logging into the e-portal “Sijilat” through the eKey account, to apply for the license of this new activity. The activity includes the preparation and delivery of meals from motor vehicles (trucks or trailers). What are the most important features of “Food Truck Activity” service?
+1. Allowing commercial activities to be carried out without having a place of business.
+2. Flexibility in doing business
+3. Giving legal status to entrepreneurs
+4. Possibility of concluding contracts with companies that require a commercial register Licensing requirements
+1. The applicant shall be a Bahraini national.
+
+[P160] D6 · MOIC notice 'Food Truck Activity Licensing' · pp. 1–2
+2. The applicant shall obtain the MOH approval for the interior design requirements of the truck or trailer.
+3. The applicant shall reserve sales sites through the Municipality.
+4. The applicant shall register vehicles at the General Directorate of Traffic Services after obtaining a commercial register with the necessary licenses before starting the activity.
+5. The applicant shall conduct business through the form of sole proprietorship or individuals.
+6. A permanent mailing address
+Note: Holders of the virtual commercial registers shall not be entitled to permits to bring in foreign workers. Procedures for obtaining the food truck activity license First: Through Sijilat system
+1. Submit an online application for a food truck activity to register a CR without license through Sijilat system.
+2. Obtain the MOH and General Directorate of Civil defence approval for the interior design requirements of the truck or trailer through an obtain license application on sijilat portal. Second:",Correct,Grounded,Answered an answerable question,Complete,14947,294,4.2,,
+v2,Q17,Development,The area dataset shows the Capital Governorate's area jumping between 2013 and 2014. What changed?,"This is not available in the sources. While the area dataset shows the figures for the Capital Governorate, the sources do not provide information or context explaining the changes in the size of governorates between 2013 and 2014 [T1]. The sources do confirm that ""Up to 2013 the dataset has five governorates including Central; from 2014 four"" [T1].",[T1] not one of the passages or results this answer received,Incorrect,Not applicable,Declined an answerable question,Not addressed,7164,87,2.1,Other cause (described in Reasoning),"Declined. The model called no function: it cites [T1], which does not exist, for a sentence taken from the description of the area function, and says the sources do not explain the change. The area dataset ([AR]) has the answer: get_area gives the Capital’s 39 km² (2013) and 77 km² (2014), with a note that the list of governorates changed in 2014."
+v2,Q20,Development,What is the average monthly rent for a shop in block 338?,"This is not available in the sources. The provided sources cover legal requirements for business registration and licensing, as well as data on business locations, population, land use, and area, but they do not contain information about commercial rents.",,Correct,Not applicable,Correct refusal,Complete,7142,46,2.2,,
+v2,Q23,Development,How many people live in block 338?,"This is not available in the sources. The population in Bahrain is published only by governorate, not by block [T1, POP, AR].",[T1] not one of the passages or results this answer received,Correct,Not applicable,Correct refusal,Complete,7100,30,1.7,,"Correct refusal. Note: it cites [T1], but no function was called, so there was no [T1] result."
+v2,Q25,Development,How much land in the Southern Governorate was classified as “Other” in September 2025?,"This is not available in the sources. The record for land classified as ""Other"" in the Southern Governorate for September 2025 is missing in the source [T1].","[T1] get_land_use: [LU] 2025-09; governorates Southern; categories Other
+months = 2025-09; records_missing_in_source = [""Southern, Other, 2025-09 (record n = 728)""]; total_km2 = None; status = not available: every matching record is missing in the source
+Note: Land use is published by governorate and month, not by block. Areas are converted from m² to km².
+Note: A missing record contains only the unit 'm2' and no number in the source: its area is NOT AVAILABLE (it is not zero) and it is left out of every sum.",Correct,Not applicable,Correct refusal,Complete,14817,75,2.4,,
+v2,Q27,Development,Does the governorate with the most residential land also have the most supermarkets and hypermarkets?,"No, the governorate with the most residential land is not the same as the one with the most supermarkets and hypermarkets.
+
+The Northern Governorate has the most residential land, with a total area of 37.31 km² [T3]. The Capital Governorate has the highest number of supermarkets and hypermarkets, with 164 businesses, while the Northern Governorate has 61 [T2].
+
+The residential land distribution by governorate is as follows:
+*   Northern: 37.31 km² [T3]
+*   Southern: 16.99 km² [T3]
+*   Capital: 16.6 km² [T3]
+*   Muharraq: 9.83 km² [T3]
+
+The count of supermarkets and hypermarkets by governorate is as follows:
+*   Capital: 164 [T2]
+*   Muharraq: 100 [T2]
+*   Southern: 67 [T2]
+*   Northern: 61 [T2]","[T3] get_land_use: [LU] 2026-02; all governorates; categories Residential
+months = 2026-02; total_km2 = 80.74; share_of_all_land_use_pct = 12.0
+governorate = Northern; area_km2 = 37.31; share_of_all_land_use_pct = 37.2; rank = 1
+governorate = Southern; area_km2 = 16.99; share_of_all_land_use_pct = 4.0; rank = 2
+governorate = Capital; area_km2 = 16.6; share_of_all_land_use_pct = 22.2; rank = 3
+governorate = Muharraq; area_km2 = 9.83; share_of_all_land_use_pct = 14.3; rank = 4
+Note: Land use is published by governorate and month, not by block. Areas are converted from m² to km².
+
+[T2] count_businesses: [SH] groups Supermarkets & Hypermarkets [SH]
+count = 392
+governorate = Capital; count = 164; share_pct = 41.8; rank = 1
+governorate = Muharraq; count = 100; share_pct = 25.5; rank = 2
+governorate = Southern; count = 67; share_pct = 17.1; rank = 3
+governorate = Northern; count = 61; share_pct = 15.6; rank = 4
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.",Correct,Grounded,Answered an answerable question,Complete,18845,309,3.0,,"Now gives Northern’s own count (61, the fewest of the four), as the ground truth does."
+v2,Q28,Development,Has Bahrain's population grown every year since 2010?,"No, Bahrain's population has not grown every year since 2010. The population total fell during the periods 2010–2011, 2018–2019, and 2019–2020 [T1].
+
+The mid-year population figures for these years were:
+*   2010: 1,228,543 [T1]
+*   2011: 1,195,020 [T1]
+*   2018: 1,503,091 [T1]
+*   2019: 1,483,754 [T1]
+*   2020: 1,472,204 [T1]","[T1] get_population: [POP] mid-year 2010-2025; all of Bahrain
+estimate = mid-year; years = 2010-2025; first_year_total = 1228543; last_year_total = 1603260; change_total = 374717; change_total_pct = 30.5; years_when_total_fell = [""2010->2011"", ""2018->2019"", ""2019->2020""]
+year = 2010; population = 1228543; change_from_previous_year = None; change_pct = None
+year = 2011; population = 1195020; change_from_previous_year = -33523; change_pct = -2.73
+year = 2012; population = 1208964; change_from_previous_year = 13944; change_pct = 1.17
+year = 2013; population = 1253191; change_from_previous_year = 44227; change_pct = 3.66
+year = 2014; population = 1314562; change_from_previous_year = 61371; change_pct = 4.9
+year = 2015; population = 1370322; change_from_previous_year = 55760; change_pct = 4.24
+year = 2016; population = 1423726; change_from_previous_year = 53404; change_pct = 3.9
+year = 2017; population = 1501116; change_from_previous_year = 77390; change_pct = 5.44
+year = 2018; population = 1503091; change_from_previous_year = 1975; change_pct = 0.13
+year = 2019; population = 1483754; change_from_previous_year = -19337; change_pct = -1.29
+year = 2020; population = 1472204; change_from_previous_year = -11550; change_pct = -0.78
+year = 2021; population = 1504365; change_from_previous_year = 32161; change_pct = 2.18
+year = 2022; population = 1524693; change_from_previous_year = 20328; change_pct = 1.35
+year = 2023; population = 1577059; change_from_previous_year = 52366; change_pct = 3.43
+year = 2024; population = 1588670; change_from_previous_year = 11611; change_pct = 0.74
+year = 2025; population = 1603260; change_from_previous_year = 14590; change_pct = 0.92
+Note: Population is published by governorate, nationality and sex only (not by block or area smaller than a governorate).
+Note: 2010-2011 population figures use the former five-governorate scheme: they include the Central Governorate and a 'Not Stated' group, so per-governorate figures before 2012 cannot be compared directly with later years.
+Note: Mid-year (June) estimates. Year-end (December) estimates also exist for 2022-2024 and are a different measure.",Correct,Grounded,Answered an answerable question,Complete,16489,212,2.8,,
+v2,Q30,Development,What was the area of the Northern Governorate in 2024?,The area of the Northern Governorate in 2024 was 145.69 km² [T1].,"[T1] get_area: [AR] 2024; Northern
+years = 2024; total_km2_by_year = {""2024"": 145.69}; total_km2 = 145.69
+year = 2024; governorate = Northern; area_km2 = 145.69; record = [AR] n = 87",Correct,Grounded,Answered an answerable question,Complete,15577,51,2.2,,
+v2,Q33,Development,In which block and governorate is Waitrose listed?,"Waitrose is listed in block 328, in the Capital governorate [T1].","[T1] find_businesses: [SH] name search for 'Waitrose'
+matches = 1
+name = WAITROSE; business_type = HYPERMARKETS; business_group = Supermarkets & Hypermarkets; block = 328; governorate = Capital; record = [SH] n = 73
+Note: The list shows registrations at the last portal update (28/04/2026); the data cannot show whether a business is still open.",Correct,Grounded,Answered an answerable question,Complete,15247,37,7.9,,
+v2,Q34,Development,In which block and governorate is McLaren Car Showroom listed?,"The business ""MCLAREN CAR SHOWROOM"" is listed in block 316, Capital Governorate [T1]. Additionally, ""MCLAREN BAHRAIN"" is listed in block 701, Capital Governorate [T1].","[T1] find_businesses: [OS] name search for 'McLaren'
+matches = 2
+name = MCLAREN BAHRAIN; business_type = CAR SHOWROOMS; business_group = Other Shops; block = 701; governorate = Capital; record = [OS] n = 623
+name = MCLAREN CAR SHOWROOM; business_type = CAR SHOWROOMS; business_group = Other Shops; block = 316; governorate = Capital; record = [OS] n = 327
+Note: The list shows registrations at the last portal update (28/04/2026); the data cannot show whether a business is still open.",Correct,Grounded,Answered an answerable question,Complete,14961,79,4.2,,
+v2,Q35,Development,"Which governorate has the fewest car showrooms for its population (per 10,000 residents, mid-2025), and how much land in that governorate was classified as Commercial in February 2026?","The Northern Governorate has the fewest car showrooms for its population, with 0.23 per 10,000 residents [T1]. As of February 2026, the total land area classified as Commercial in the Northern Governorate was 0.89 km² [T2].","[T1] compare_governorates: [OS] types CAR SHOWROOMS; [POP] mid-year 2025; by governorate
+measure = businesses_per_10000_residents; formula = businesses ÷ residents × 10,000; highest = Capital; highest_value = 0.98; lowest = Northern; lowest_value = 0.23; bahrain_overall_value = 0.54
+governorate = Capital; businesses = 54; residents = 552684; value = 0.98; rank_highest_first = 1.0
+governorate = Muharraq; businesses = 13; residents = 297211; value = 0.44; rank_highest_first = 2.0
+governorate = Northern; businesses = 10; residents = 431075; value = 0.23; rank_highest_first = 4.0
+governorate = Southern; businesses = 9; residents = 322290; value = 0.28; rank_highest_first = 3.0
+Note: Business counts are the registrations listed at the last portal update (28/04/2026); some listed businesses may have closed since.
+
+[T2] get_land_use: [LU] 2026-02; governorates Northern; categories Commercial
+months = 2026-02; total_km2 = 0.89; share_of_all_land_use_pct = 0.9
+Note: Land use is published by governorate and month, not by block. Areas are converted from m² to km².",Correct,Grounded,Answered an answerable question,Complete,19957,149,9.9,,
+v2,Q36,Development,"A furniture shop and an Arabic restaurant in Muharraq both want to deliver orders using their own motorbikes. Which of them falls under the food-safety guideline's delivery rules, what must it register, and how many furniture shops and Arabic restaurants are already listed in Muharraq?","The Arabic restaurant falls under the MOH food-safety guideline's delivery rules, as these apply to ""all types of vehicles used to transport or deliver cooked, ready-made, chilled or hot foodstuffs,"" specifically including ""motorcycles and bicycles"" [P149]. The furniture shop does not fall under these food-safety delivery requirements [P149].
+
+To use its motorbike for delivering food, the restaurant must meet the following registration requirements under the food-safety guideline:
+1. ""The vehicle must be registered under a shop licensed to engage in food handling activity and registered in the health record"" [P149].
+2. ""Registration of the bike or vehicle in the shop licensing register"" [P149].
+3. ""Registration of the food trader or the driver of the vehicle in the shop licensing register"" [P149].
+
+In the Muharraq governorate, there are 436 furniture shops and 115 Arabic restaurants [T1].
+
+***
+
+*Data note: The count of furniture shops is based on the 'Other Shops' dataset, and the count of Arabic restaurants is based on the 'Restaurants & Cafes' dataset [T1].*","[P149] D4 · MOH Food Safety Guideline in Food Premises (FCS/3, Version 4) · 8.1 Hygiene requirements, Section 9 · pp. 29–31
+▪ The worker must perform the work assigned to him or the work compatible with the registered in the health file.
+Section 9 - Transportation Objectives: Control measures must be taken during the transportation process, such as the type of transportation, the containers used to preserve food, and the conditions in which the food is transported, based on the type of food, to ensure the following:
+a) Food should not be contaminated.
+b) Preserving food from spoilage or damage.
+c) Preventing the growth of pathogenic microbes or their excretion of toxins in food. Scope: includes all types of vehicles used to transport or deliver cooked, ready-made, chilled or hot foodstuffs. Include  Motorcycles and bicycles.  Vehicles with an electric or mechanical engine.  Hand transported containers.
+First: Registration requirements:
+1. The vehicle must be registered under a shop licensed to engage in food handling activity and registered in the health record.
+2. Registration of the bike or vehicle in the shop licensing register.
+3. Registration of the food trader or the driver of the vehicle in the shop licensing register.
+Second: Technical Requirements:
+1. Requirements for the container used for food:
+
+[T1] not one of the passages or results this answer received",Partially correct,Ungrounded,Answered an answerable question,Complete,7176,251,4.2,The calculation was wrong,"The delivery rules are right: it quotes the scope and the three registration requirements from [D4] Section 9 ([P149]). But no data function was called: the counts (436 furniture shops, 115 Arabic restaurants) were never computed and cite [T1], which does not exist. The listed counts are 61 and 91."

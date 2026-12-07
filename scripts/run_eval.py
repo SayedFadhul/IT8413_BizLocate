@@ -4,14 +4,17 @@ Examples (from the repository folder):
     python scripts/run_eval.py --run control  --test-set "<path to G3 - Test Set and Results.xlsx>"
     python scripts/run_eval.py --run baseline --test-set "..."
     python scripts/run_eval.py --run v1       --test-set "..." --questions Q09,Q10,Q11
-    python scripts/run_eval.py --run v2       --test-set "..."
+    python scripts/run_eval.py --run v2       --test-set "..."     (v3 and v4 the same way)
 
 Only DEVELOPMENT questions are run. The held-out questions are reserved for the final evaluation
 (brief 7.1); running them needs --final and typing FINAL EVALUATION when asked.
 The test-set path can also be set once in the environment variable BIZLOCATE_TEST_SET.
 
-Output: results/<run>_<set>_<date>.csv (columns as in the results spreadsheet: paste the Response,
-token, latency and date columns into the run's sheet, then score each answer) and logs/eval_*.jsonl.
+Output:
+  results/<run>_<set>_<date>.csv          the Results sheet's columns (scoring columns left empty)
+  results/<run>_<set>_<date>_details.csv  calls, embedding tokens, waits, cost, passages sent, function calls
+  logs/eval_<run>_<set>_<date>.jsonl      the full records
+To put a run into the workbook's Results sheet: python scripts/fill_results.py results/<run>_<set>_<date>.csv
 """
 from __future__ import annotations
 
@@ -24,7 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import get_api_key, get_settings  # noqa: E402
 from app.data_prep import load_all  # noqa: E402
-from app.evaluation import RUNS, Runner, baseline_sources, load_test_set, qid_number, run_questions, with_parents  # noqa: E402
+from app.evaluation import (RUNS, TOOL_RUNS, Runner, baseline_sources, load_test_set, qid_number,  # noqa: E402
+                            run_questions, with_parents)
 from app.gemini import Gemini  # noqa: E402
 
 
@@ -42,7 +46,8 @@ def main() -> int:
         print("Give the test-set spreadsheet with --test-set (or set BIZLOCATE_TEST_SET).")
         return 1
     if args.final:
-        typed = input("The held-out questions must only be run once, in the final evaluation, after v2 is fixed.\n"
+        typed = input("The held-out questions must only be run once, in the final evaluation, after the last "
+                      "version is fixed.\n"
                       "Type FINAL EVALUATION to continue: ")
         if typed.strip() != "FINAL EVALUATION":
             print("Stopped. No question was run.")
@@ -63,19 +68,23 @@ def main() -> int:
         print("No questions to run.")
         return 1
 
-    version = args.run if args.run in ("v1", "v2") else "v1"
-    settings = get_settings(version)
+    version = args.run if args.run in TOOL_RUNS else "v1"
+    try:
+        settings = get_settings(version)
+    except ValueError as err:
+        print(err)
+        return 1
     gemini = Gemini(key, settings)
     ds = load_all()
     assistant = sources = None
-    if args.run in ("v1", "v2"):
+    if args.run in TOOL_RUNS:
         from app.assistant import Assistant
         from app.data_tools import DataTools
         from app.retrieval import load_index
         index = load_index(settings)
         if index is None:
             print("The document index is missing. Run: python scripts/build_index.py" +
-                  (" --version v2" if version == "v2" else ""))
+                  (f" --version {version}" if version != "v1" else ""))
             return 1
         assistant = Assistant(gemini, settings, tools=DataTools(ds), index=index)
     elif args.run == "baseline":
@@ -86,8 +95,11 @@ def main() -> int:
     print(f"Run {args.run}: {len(questions)} question(s) "
           f"({', '.join(sorted({q.set for q in questions}))}), model {settings.model}, pause {pause:g} s")
     runner = Runner(args.run, gemini, settings, ds, assistant=assistant, sources_text=sources)
-    csv_path, log_path = run_questions(runner, questions, pause)
-    print(f"\nSaved {csv_path}\nFull records: {log_path}")
+    csv_path, details_path, log_path, failed = run_questions(runner, questions, pause)
+    print(f"\nResults: {csv_path}\nDetails: {details_path}\nFull records: {log_path}")
+    if failed:
+        print(f"\nNo answer for {', '.join(failed)}. Run them again with --questions {','.join(failed)}, then fill "
+              f"only those rows from the new file: fill_results.py --questions {','.join(failed)} <new file>")
     return 0
 
 
