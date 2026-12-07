@@ -120,3 +120,16 @@ def test_wrong_input_returns_an_error_for_the_model(tools):
 def test_declarations_cover_every_function(tools):
     names = {d.name for d in tools.declarations()}
     assert names == set(tools.functions)
+
+
+def test_v4_area_description_leaves_the_change_to_the_result(tools):
+    def area(declarations):
+        return next(d.description for d in declarations if d.name == "get_area")
+    assert area(tools.declarations()) == area(tools.declarations(True))               # v1 to v3
+    assert "five governorates" in area(tools.declarations(True))
+    v4 = area(tools.declarations(False))
+    assert "five governorates" not in v4 and "Central" not in v4 and "cannot be compared" in v4
+    rest = [d for d in tools.declarations(False) if d.name != "get_area"]
+    assert rest == [d for d in tools.declarations(True) if d.name != "get_area"]   # nothing else changes
+    out = tools.call("get_area", {"year_from": 2013, "year_to": 2014, "governorates": ["Capital"]})
+    assert any("five governorates" in n and "cannot be compared" in n for n in out["notes"])

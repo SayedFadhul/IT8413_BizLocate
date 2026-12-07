@@ -36,6 +36,11 @@ CENTRAL_NOTE = ("2010-2011 population figures use the former five-governorate sc
 AREA_BOUNDARY_NOTE = ("Up to 2013 the area dataset lists five governorates (including Central); from 2014 it lists "
                       "four, after the governorate boundaries changed. Areas before and after 2014 cannot be compared "
                       "directly.")
+# The get_area description: v1 to v3 state the 2014 change in it; v4 only says the result has the note
+# (Settings.area_note_in_description).
+AREA_DESCRIPTION = "Area of each governorate in km² by year (2007-2024), with totals."
+AREA_DESCRIPTION_CHANGE = "Up to 2013 the dataset has five governorates including Central; from 2014 four."
+AREA_DESCRIPTION_RESULT_NOTE = "The result says when figures for different years cannot be compared directly."
 
 
 # ---------------------------------------------------------------------------- small helpers
@@ -538,7 +543,9 @@ class DataTools:
         return {"result": result, "rows": [], "source": source, "notes": notes}
 
     # ----------------------------------------------------------------- declarations for the model
-    def declarations(self) -> list[types.FunctionDeclaration]:
+    def declarations(self, area_note_in_description: bool = True) -> list[types.FunctionDeclaration]:
+        """The functions the model may call. With area_note_in_description off (v4), the get_area description
+        does not state the 2014 change of governorates; the note in the function's result still does."""
         gov = {"type": "array", "items": {"type": "string", "enum": GOVERNORATES},
                "description": "Governorates to include. Leave out for all of Bahrain."}
         btypes = {"type": "array", "items": {"type": "string", "enum": self.business_types},
@@ -594,8 +601,8 @@ class DataTools:
                                  "enum": ["governorate", "category", "period"]}}}}),
             types.FunctionDeclaration(
                 name="get_area",
-                description=("Area of each governorate in km² by year (2007-2024), with totals. Up to 2013 the "
-                             "dataset has five governorates including Central; from 2014 four."),
+                description=AREA_DESCRIPTION + " " + (AREA_DESCRIPTION_CHANGE if area_note_in_description
+                                                      else AREA_DESCRIPTION_RESULT_NOTE),
                 parameters_json_schema={"type": "object", "properties": {
                     "governorates": {"type": "array", "items": {"type": "string", "enum": GOVERNORATES + ["Central"]}},
                     "year": {"type": "integer"}, "year_from": {"type": "integer"}, "year_to": {"type": "integer"}}}),
