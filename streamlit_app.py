@@ -20,7 +20,7 @@ import importlib.util
 
 import streamlit as st
 
-from app.config import DATA_EXTRACTED, describe_change, get_api_key, get_settings, ready_versions
+from app.config import DATA_EXTRACTED, VERSIONS, get_api_key, get_settings, ready_versions, version_changes
 from app.ui_style import apply_style, footer, page_header, sidebar_brand
 
 st.set_page_config(page_title="BizLocate BH", page_icon=":material/location_on:", layout="wide")
@@ -56,14 +56,42 @@ def get_data():
 
 ds = get_data() if has("data") else None
 
+# What each version changes, in plain words for the sidebar. The setting names are the ones in "Settings in use".
+SETTING_NAMES = {"check_rule": "Check rule in the prompt", "thinking_level": "Thinking",
+                 "area_note_in_description": "Area change note in the function description"}
+VERSION_LINE = {
+    "v1": "v1 is the starting version.",
+    "v2": "v2 = v1 + the check rule in the prompt.",
+    "v3": "v3 = v2 + thinking set to low.",
+    "v4": "v4 = v3 with the area note taken out of the function description.",
+}
+VERSION_WHY = {
+    "v2": "in v1 the model had the right passage or result but did not fully use it.",
+    "v3": "in v2 the model answered, or said it could not answer, without calling the function it needed.",
+    "v4": "in v3 the model quoted this note and said it could not answer, without calling the function.",
+}
+
+
+def on_off(value) -> str:
+    return ("on" if value else "off") if isinstance(value, bool) else str(value)
+
+
+def plain_change(version: str) -> str:
+    """The setting a version changes from the version before it, e.g. "Thinking: default → low"."""
+    change, _ = version_changes()[version]
+    before = get_settings(VERSIONS[VERSIONS.index(version) - 1]).as_dict()
+    return "; ".join(f"{SETTING_NAMES.get(k, k)}: {on_off(before[k])} → {on_off(new)}" for k, new in change.items())
+
+
 # ------------------------------------------------------------------ sidebar: settings in use (F10)
 with st.sidebar:
     sidebar_brand()
     versions = ready_versions()
     version = st.segmented_control("Version", versions, default="v1", key="version",
-                                   help="Each version = the one before it with exactly one setting changed "
-                                        "(brief 7.5).") or "v1"
+                                   help="Each version is the one before it with one setting changed.") or "v1"
     settings = get_settings(version)
+    line = VERSION_LINE.get(version) or f"{version}: {plain_change(version)}"
+    st.caption(f":material/info: {line}")
     with st.expander("Settings in use", expanded=False, icon=":material/tune:"):
         st.markdown(
             f"**Model:** `{settings.model}`  \n"
@@ -78,8 +106,10 @@ with st.sidebar:
             f"**Generation calls per question (max):** {settings.max_generation_calls}  \n"
             f"**Follow-up memory:** {settings.history_turns} previous questions"
         )
-    for v in versions[1:]:
-        st.caption(f"**Changed in {v}:** {describe_change(v)}")
+    with st.expander("What changed in each version", expanded=False, icon=":material/history:"):
+        for v in versions[1:]:
+            st.markdown(f"**{v}** · {plain_change(v)}")
+            st.caption(f"Why: {VERSION_WHY.get(v) or version_changes()[v][1]}")
 
     key = get_api_key()
     if not key:
