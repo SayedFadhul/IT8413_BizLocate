@@ -3,9 +3,10 @@
 Run:  streamlit run streamlit_app.py
 
 Page layout
-  Sidebar ........ settings in use (F10: model, settings, the change of each version), API key, filters (F2)
+  Sidebar ........ the account signed in (when sign-in is on), settings in use (F10: model, settings, the change
+                   of each version), API key, filters (F2)
   Dashboard ...... summary figures and charts for the current filters (F3)
-  Ask ............ questions over the data and documents, with citations (F4-F8)
+  Ask ............ questions over the data and documents, with citations (F4-F8); sign-in or sign-up when it is on
   Report ......... downloadable report for the current filters, as HTML or PDF (F9)
   Query log ...... every question asked, with answer, citations, time and tokens (F10)
   Data & sources . datasets, preparation steps, sources and licence (F1)
@@ -33,9 +34,10 @@ FEATURES = {
     "dashboard": (("app.filters", "app.dashboard", "app.ui_dashboard"), "The filters and dashboard (F2–F3)"),
     "report": (("app.report", "app.report_pdf", "app.ui_report", "app.filters", "app.dashboard"),
                "The report download (F9), which also uses the filters and dashboard,"),
-    "ask": (("app.assistant", "app.ui_ask", "app.data_tools", "app.documents", "app.retrieval", "app.query_log"),
-            "Question answering (F4–F8)"),
+    "ask": (("app.assistant", "app.ui_ask", "app.data_tools", "app.documents", "app.retrieval", "app.query_log",
+             "app.storage", "app.ui_account"), "Question answering (F4–F8)"),
     "log": (("app.query_log", "app.ui_log"), "The query log (F10)"),
+    "account": (("app.storage", "app.ui_account", "app.query_log"), "Accounts and the saved history"),
 }
 
 
@@ -86,6 +88,9 @@ def plain_change(version: str) -> str:
 # ------------------------------------------------------------------ sidebar: settings in use (F10)
 with st.sidebar:
     sidebar_brand()
+    if has("account"):
+        from app import ui_account
+        ui_account.sidebar_account(ui_account.login_settings())   # shows nothing when sign-in is off
     versions = ready_versions()
     version = st.segmented_control("Version", versions, default="v1", key="version",
                                    help="Each version is the one before it with one setting changed.") or "v1"

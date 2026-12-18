@@ -6,6 +6,8 @@ A conversation: each question is answered by app/assistant.py and shown with
     passage in full, cited ones first, so each claim can be checked (F5),
   - tokens, response time and cost (F10), and a clear label when the question is declined (F7).
 Earlier questions stay in the conversation, so a question can refer to them (F8).
+Every question is written to the log file (F10) and saved in the database under the account that asked it
+(app/ui_account.py). When sign-in is on (online), only a signed-in account can ask, within its daily limit.
 """
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ import uuid
 import pandas as pd
 import streamlit as st
 
-from app import query_log
+from app import query_log, ui_account
 from app.assistant import REFUSAL, Answer, Assistant
 from app.config import APP_RETRY_PAUSES, Settings
 from app.data_prep import Datasets
@@ -109,6 +111,13 @@ def render_answer(a: Answer, number: int) -> None:
 
 
 def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
+    login = ui_account.login_settings()
+    user = ui_account.current_user()
+    if login.required and user is None:
+        ui_account.sign_in_panel(login)
+        return
+    ui_account.show_save_error()
+    left = ui_account.questions_left(user, login)        # None = no daily limit
     st.session_state.setdefault("answers", [])
     st.session_state.setdefault("session_id", uuid.uuid4().hex[:8])
     answers: list[Answer] = st.session_state["answers"]
@@ -135,14 +144,15 @@ def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
     with top[1]:
         if st.button("New conversation", icon=":material/add_comment:", width="stretch", disabled=not answers):
             st.session_state["answers"] = []
+            st.session_state["session_id"] = uuid.uuid4().hex[:8]     # each conversation keeps its own id
             st.rerun()
 
     if not api_key:
         st.info("Add a Gemini API key (sidebar or .env file) to ask questions.", icon=":material/key:")
         return
 
-    examples = st.empty()          # shown only before the first question
-    if not answers:
+    examples = st.empty()          # shown only before the first question (and while questions are left today)
+    if not answers and left != 0:
         with examples.container(), card("ask_intro"):
             card_title("tips_and_updates", "What you can ask",
                        sub="Where businesses are, what an area is like (residents, land use, area), and which "
@@ -155,8 +165,12 @@ def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
                     st.session_state["pending_question"] = ex
 
     conversation = st.container()
-    typed = st.chat_input("Ask a question about businesses, areas or licensing rules")
+    typed = st.chat_input("Ask a question about businesses, areas or licensing rules", disabled=left == 0)
     question = typed or st.session_state.pop("pending_question", None)
+    if left == 0:
+        question = None
+        st.info(f"{ui_account.limit_reason(user, login)} You can ask again after midnight (Bahrain time). "
+                "Your questions and answers are on the Query log page.", icon=":material/hourglass_bottom:")
 
     if question:
         examples.empty()
@@ -170,7 +184,11 @@ def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
                 ans = assistant.ask(question, answers)
             notice.empty()
         answers.append(ans)
-        query_log.append(ans.log_record(session_id=st.session_state["session_id"], run="app"))
+        record = ans.log_record(session_id=st.session_state["session_id"], run="app")
+        if user is not None:
+            record["user"] = user.username
+        query_log.append(record)                 # the log file (F10)
+        ui_account.save(record, user)            # the database (kept when the app restarts)
         st.rerun()                  # draw the page again with the new answer (and 'New conversation' enabled)
 
     with conversation:

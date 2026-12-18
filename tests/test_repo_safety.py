@@ -7,16 +7,18 @@ import re
 from app.config import DOCS_DIR, DOCS_MANIFEST, OCR_DIR, ROOT
 
 KEY_PATTERN = re.compile(r"AIza[0-9A-Za-z_\-]{30,}")  # shape of a Google API key
+DB_LINK_PATTERN = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^\s:/@\"']+:[^\s@\"']+@")   # a database link with its password
 
 
 def test_no_api_key_in_repo():
     for path in ROOT.rglob("*"):
         if any(part in {".git", ".venv", "venv", "documents", "logs", "__pycache__"} for part in path.parts):
             continue
-        if path.name == ".env" or not path.is_file() or path.stat().st_size > 2_000_000:
-            continue
+        if path.name in {".env", "secrets.toml"} or not path.is_file() or path.stat().st_size > 2_000_000:
+            continue                                          # .env and secrets.toml are git-ignored (next test)
         text = path.read_text(encoding="utf-8", errors="ignore")
         assert not KEY_PATTERN.search(text), f"possible API key in {path}"
+        assert not DB_LINK_PATTERN.search(text), f"possible database password in {path}"
 
 
 def test_gitignore_protects_secrets_and_logs():
