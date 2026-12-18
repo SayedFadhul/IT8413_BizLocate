@@ -1,6 +1,7 @@
 """The app starts without errors (a feature is shown only when all its files are present), the
 'Reset filters' button selects everything again, and the sidebar says what each version changes.
-With sign-in on: questions need an account and the daily limit stops questions.
+With sign-in on: questions need an account, the daily limit stops questions, and the Query log shows each
+account only its own questions (the group sees all of them and the analysis).
 Runs the Streamlit script headless with a made-up API key, so the tests also pass on a computer without a key;
 no request is ever sent. Every test uses its own new database file, never the app's own."""
 from pathlib import Path
@@ -143,6 +144,30 @@ def test_daily_limit_stops_questions(db):
     assert at.chat_input[0].proto.disabled
     assert any("reached your daily limit (1 questions)" in i.value for i in at.info)
     assert any("Questions left today: 0 of 1" in c.value for c in at.sidebar.caption)
+
+
+def test_query_log_shows_each_account_only_its_own_questions(db):
+    person = storage.create_user(db, "Person A", "long-enough-1")
+    group = storage.create_user(db, "Group Person", "long-enough-2", "group")
+    storage.save_question(db, _record("question from A"), person)
+    storage.save_question(db, _record("question from the group"), group)
+
+    def log_table(at):
+        return next(d.value for d in at.dataframe if "question" in d.value.columns)
+
+    def has_analysis(at):
+        return any("Questions per day" in m.label for m in at.metric)
+
+    at = _app(login=True, user=person)
+    at.run()
+    _no_error(at)
+    assert log_table(at)["question"].tolist() == ["question from A"] and not has_analysis(at)
+
+    at = _app(login=True, user=group)
+    at.run()
+    _no_error(at)
+    assert sorted(log_table(at)["question"]) == ["question from A", "question from the group"]
+    assert has_analysis(at)
 
 
 def test_a_question_is_saved_under_the_account_that_asked(db, monkeypatch):

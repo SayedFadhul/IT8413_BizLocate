@@ -39,11 +39,11 @@ The documents and their search index come with the code (in `documents/`), so th
 
 ## Using the app
 
-- **Sidebar:** the version (v1, v2, ...), the settings in use and what each version changed (F10), and the filters (F2): governorates, then Businesses, Population and Land use sections; *Reset filters* selects everything again.
+- **Sidebar:** the account signed in (online), the version (v1, v2, ...), the settings in use and what each version changed (F10), and the filters (F2): governorates, then Businesses, Population and Land use sections; *Reset filters* selects everything again.
 - **Dashboard:** summary figures, charts and a map for the filters (F3).
-- **Ask:** questions about the data, the documents or both. Answers cite figures as `[T1]` and passages as `[P12]`, and *Sources* shows them in full. Follow-up questions work. When the sources cannot answer, the reply starts with “This is not available in the sources.” (F4–F8)
-- **Report:** downloads an HTML report for the filters (F9).
-- **Query log:** every question with its answer, citations, time, tokens and cost (F10).
+- **Ask:** questions about the data, the documents or both. Answers cite figures as `[T1]` and passages as `[P12]`, and *Sources* shows them in full. Follow-up questions work. When the sources cannot answer, the reply starts with “This is not available in the sources.” (F4–F8) Online, asking needs an account: sign in, or create one on this page.
+- **Report:** downloads the report for the filters as a PDF (A4) or an HTML file, with the same content, and the figures as CSV (F9).
+- **Query log:** every question with its answer, citations, time, tokens and cost (F10), grouped into conversations. Online, each account sees only its own questions; the group accounts see all of them and the analysis of the saved record (questions per day, what they needed, response time, cost).
 - **Data & sources:** the datasets, every preparation step and the sources (F1).
 
 ## How it answers a question
@@ -69,7 +69,28 @@ Each run saves `results/<run>_development_<date>.csv` in the columns of the work
 
 ## Online version
 
-The online app runs on Streamlit Community Cloud from the `main` branch (Python 3.12), and every push updates it. Its **Secrets** on share.streamlit.io hold only the key: `GEMINI_API_KEY = "your-key"`. The online query log resets when the app restarts, so evaluation runs are done on a computer.
+The online app runs on Streamlit Community Cloud from the `main` branch (Python 3.12), and every push updates it. Online, asking questions needs an account, and every question is saved in a free PostgreSQL database (Neon), so the history is kept when the app restarts (the app's own log file is wiped on each restart). Each account sees only its own questions; the group accounts (the three members and the tutor) see every question, have no daily limit and see the analysis. Anyone can create an account on the Ask page, with 10 questions a day each and 120 a day for all these accounts together, so the free key's daily request limit is not used up (both can be changed in `[login]`: `daily_limit`, `all_users_daily_limit`). Passwords are stored only as a scrypt hash, and an account is locked for 15 minutes after 5 wrong passwords. Every question is still written to the log file too (F10).
+
+The app's **Secrets** on share.streamlit.io hold the key, the database link (it contains the database password) and the sign-in switch. They are never put in the repository:
+
+```toml
+GEMINI_API_KEY = "your-key"
+
+[database]
+url = "<the connection string from Neon>"
+
+[login]
+required = true
+```
+
+To make or change accounts, put the same `[database]` lines in `.streamlit/secrets.toml` on your computer (git ignores this file) and run, for example:
+
+```
+python scripts/manage_users.py add "Your Name" --group
+python scripts/manage_users.py list
+```
+
+The script asks for the password twice and never shows it; give each person their password in private. `python scripts/manage_users.py --help` lists the other commands (new password, role, delete). On a computer without these settings there is no sign-in, and questions are saved in `logs/bizlocate.db` (git-ignored). Evaluation runs are done on a computer.
 
 ## Data and documents
 
@@ -83,11 +104,11 @@ Details: [data/sources.csv](data/sources.csv) (every source with its licence or 
 | Path | What it is |
 |---|---|
 | `streamlit_app.py` | the app |
-| `app/` | the code, one file per feature: `data_prep` (F1), `filters` (F2), `dashboard` (F3), `data_tools` (F4), `documents` and `retrieval` (F5), `assistant` (F6–F8), `report` (F9), `query_log` (F10), plus `config` (all settings), `gemini` (the API client), and `palette` and `ui_style` (colours and look; the theme is in `.streamlit/config.toml`) |
+| `app/` | the code, one file per feature: `data_prep` (F1), `filters` (F2), `dashboard` (F3), `data_tools` (F4), `documents` and `retrieval` (F5), `assistant` (F6–F8), `report` and `report_pdf` (F9), `query_log` (F10), `storage`, `ui_account` and `log_analysis` (accounts, the saved questions and their analysis), plus `config` (all settings), `gemini` (the API client), and `palette` and `ui_style` (colours and look; the theme is in `.streamlit/config.toml`) |
 | `data/` | the six datasets, unchanged, with `sources.csv` and the documents' checksums |
 | `documents/` | the 8 official PDFs, unchanged, the OCR text of the two scans and the search index |
-| `scripts/` | check the documents against the publishers, rebuild the index, run evaluations and put them into the results workbook |
+| `scripts/` | check the documents against the publishers, rebuild the index, run evaluations and put them into the results workbook, make accounts for the online version |
 | `results/` | evaluation outputs |
 | `tests/` | tests (no API key needed) |
 
-**Rules we follow:** no API key is ever committed, and the held-out questions are never used before the final evaluation.
+**Rules we follow:** no API key or database password is ever committed, and the held-out questions are never used before the final evaluation.

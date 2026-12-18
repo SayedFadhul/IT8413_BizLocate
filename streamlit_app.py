@@ -8,7 +8,8 @@ Page layout
   Dashboard ...... summary figures and charts for the current filters (F3)
   Ask ............ questions over the data and documents, with citations (F4-F8); sign-in or sign-up when it is on
   Report ......... downloadable report for the current filters, as HTML or PDF (F9)
-  Query log ...... every question asked, with answer, citations, time and tokens (F10)
+  Query log ...... every question asked, with answer, citations, time and tokens (F10), the conversations and,
+                   for the group, the analysis of the saved record
   Data & sources . datasets, preparation steps, sources and licence (F1)
 
 Each feature lives in its own files. The page shows a feature only when all the files it needs
@@ -36,7 +37,8 @@ FEATURES = {
                "The report download (F9), which also uses the filters and dashboard,"),
     "ask": (("app.assistant", "app.ui_ask", "app.data_tools", "app.documents", "app.retrieval", "app.query_log",
              "app.storage", "app.ui_account"), "Question answering (F4–F8)"),
-    "log": (("app.query_log", "app.ui_log"), "The query log (F10)"),
+    "log": (("app.query_log", "app.ui_log", "app.storage", "app.ui_account", "app.log_analysis"),
+            "The query log (F10)"),
     "account": (("app.storage", "app.ui_account", "app.query_log"), "Accounts and the saved history"),
 }
 
