@@ -6,7 +6,7 @@ Page layout
   Sidebar ........ settings in use (F10: model, settings, the change of each version), API key, filters (F2)
   Dashboard ...... summary figures and charts for the current filters (F3)
   Ask ............ questions over the data and documents, with citations (F4-F8)
-  Report ......... downloadable report for the current filters (F9)
+  Report ......... downloadable report for the current filters, as HTML or PDF (F9)
   Query log ...... every question asked, with answer, citations, time and tokens (F10)
   Data & sources . datasets, preparation steps, sources and licence (F1)
 
@@ -31,7 +31,7 @@ DATA_DATE = DATA_EXTRACTED.split(" (")[0]          # e.g. "17/10/2026"
 FEATURES = {
     "data": (("app.data_prep", "app.ui_data"), "Data loading and preparation (F1)"),
     "dashboard": (("app.filters", "app.dashboard", "app.ui_dashboard"), "The filters and dashboard (F2–F3)"),
-    "report": (("app.report", "app.ui_report", "app.filters", "app.dashboard"),
+    "report": (("app.report", "app.report_pdf", "app.ui_report", "app.filters", "app.dashboard"),
                "The report download (F9), which also uses the filters and dashboard,"),
     "ask": (("app.assistant", "app.ui_ask", "app.data_tools", "app.documents", "app.retrieval", "app.query_log"),
             "Question answering (F4–F8)"),

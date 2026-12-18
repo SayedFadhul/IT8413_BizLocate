@@ -9,4 +9,5 @@ python-dotenv==1.2.4     # reads GEMINI_API_KEY from the local .env file
 pypdf==7.1.1             # reads the text of the document PDFs
 matplotlib==3.11.2       # charts inside the downloadable report
 openpyxl==3.1.5          # reads the test-set spreadsheet in evaluation runs
+reportlab==5.1.3         # the PDF report
 pytest==9.2.0            # tests
