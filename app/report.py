@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import html
 import io
+import re
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -267,6 +268,23 @@ def build_report(ds: Datasets, sel: Selection, options: FilterOptions, settings:
     return report_html(report_content(ds, sel, options, settings, answers=answers, chunks=chunks))
 
 
+def answer_markup(text: str) -> str:
+    """An answer's Markdown (bullets, **bold**, *italics*, headings) as the simple tags that both the HTML file and
+    the PDF understand: <b>, <i> and '•' bullets. Every other character is escaped and the line breaks are kept."""
+    lines = []
+    for line in html.escape(text or "", quote=False).split("\n"):
+        heading = re.match(r"^\s*#{1,6}\s+(.*)$", line)
+        bullet = re.match(r"^(\s*)[*+-]\s+(.*)$", line)
+        if heading:
+            line = f"**{heading.group(1)}**"
+        elif bullet:
+            line = "\u00a0" * len(bullet.group(1)) + "• " + bullet.group(2)
+        line = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<b>\1</b>", line)
+        line = re.sub(r"(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])", r"<i>\1</i>", line)
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def report_html(c: ReportContent) -> str:
     esc = html.escape
     kpis = "".join(f'<div class="kpi"><div class="l">{esc(label)}</div><div class="v">{esc(value)}</div></div>'
@@ -299,7 +317,8 @@ portal update; some businesses may have closed since. Population is published by
     if not answered:
         parts.append("<p class='muted'>No questions were asked in this session.</p>")
     for i, a in enumerate(answered, start=1):
-        parts.append(f"<div class='card'><h3>Q{i}. {esc(a.question)}</h3><div class='answer'>{esc(a.text)}</div>")
+        parts.append(f"<div class='card'><h3>Q{i}. {esc(a.question)}</h3>"
+                     f"<div class='answer' dir='auto'>{answer_markup(a.text)}</div>")    # dir: Arabic reads right to left
         for res in a.tool_results:
             if res.get("id") in a.cited:
                 parts.append(f"<p class='muted'>[{esc(res['id'])}] computed by <code>{esc(str(res.get('function')))}</code>: "

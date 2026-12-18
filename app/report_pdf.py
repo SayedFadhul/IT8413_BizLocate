@@ -32,7 +32,7 @@ from app.config import DATA_EXTRACTED, LISTINGS_UPDATED, Settings
 from app.data_prep import Datasets
 from app.filters import FilterOptions, Selection
 from app.palette import CORAL, CREAM, INK_MUTED, NAVY
-from app.report import ATTRIBUTION, FIGURES_NOTE, LICENCE, LIMITS, ReportContent, report_content
+from app.report import ATTRIBUTION, FIGURES_NOTE, LICENCE, LIMITS, ReportContent, answer_markup, report_content
 
 FONT, BOLD, MONO = "DejaVuSans", "DejaVuSans-Bold", "DejaVuSansMono"
 CHART_DPI = 200                     # sharper charts for print (the HTML file uses 130)
@@ -83,9 +83,8 @@ def _styles() -> dict[str, ParagraphStyle]:
     }
 
 
-def _text(value) -> str:
-    """Plain text for a paragraph: markup characters escaped, line breaks kept, control characters dropped and
-    private-use symbols from the documents' fonts shown as a bullet."""
+def _plain(value) -> str:
+    """The text with control characters dropped and private-use symbols from the documents' fonts as a bullet."""
     out = []
     for ch in str(value):
         code = ord(ch)
@@ -95,7 +94,21 @@ def _text(value) -> str:
             out.append(" ")
         elif code >= 32 or ch == "\n":
             out.append(ch)
-    return html.escape("".join(out), quote=False).replace("\n", "<br/>")
+    return "".join(out)
+
+
+def _text(value) -> str:
+    """Plain text for a paragraph: markup characters escaped and line breaks kept."""
+    return html.escape(_plain(value), quote=False).replace("\n", "<br/>")
+
+
+def _answer(text: str, style: ParagraphStyle) -> Paragraph:
+    """An answer with its bullets, bold and italics (report.answer_markup); as plain text if the model's Markdown
+    cannot be read (for example overlapping ** and *)."""
+    try:
+        return Paragraph(answer_markup(_plain(text)).replace("\n", "<br/>"), style)
+    except ValueError:
+        return Paragraph(_text(text), style)
 
 
 def _cell(value) -> str:
@@ -246,7 +259,7 @@ def report_pdf(c: ReportContent) -> bytes:
     if not c.answers:
         story.append(Paragraph("No questions were asked in this session.", s["muted"]))
     for i, a in enumerate(c.answers, start=1):
-        story += [Paragraph(f"Q{i}. {_text(a.question)}", s["h3"]), Paragraph(_text(a.text), s["answer"])]
+        story += [Paragraph(f"Q{i}. {_text(a.question)}", s["h3"]), _answer(a.text, s["answer"])]
         for res in a.tool_results:
             if res.get("id") in a.cited:
                 story.append(Paragraph(f"[{_text(res['id'])}] computed by <font name=\"{MONO}\">"

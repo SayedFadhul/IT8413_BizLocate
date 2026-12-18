@@ -48,6 +48,25 @@ def test_pdf_has_the_same_content_as_the_html_report(ds):
     assert "Bahrain Open Government Data License" in text and f"Page 1 of {len(reader.pages)}" in text
 
 
+def test_answers_show_bullets_bold_and_italics_not_markdown_signs(ds):
+    """The model writes Markdown; both files show bullets, bold and italics instead of * and ** signs, and an
+    answer whose Markdown cannot be read is printed as plain text instead of stopping the PDF."""
+    md = SimpleNamespace(question="Staff health?", error=None, cited=[], tool_results=[], passages=[],
+                         text="Rules:\n*   **Medical check:** before work [P1].\n*Note: listed only.*")
+    odd = SimpleNamespace(question="Odd?", error=None, cited=[], tool_results=[], passages=[],
+                          text="*a **b* c** and <tag> & more")
+    options = filter_options(ds)
+    sel = default_selection(options)
+    settings = get_settings("v4")
+    text, _ = _text(build_pdf(ds, sel, options, settings, answers=[md, odd]))
+    answers = text.split("Q1. Staff health?")[1].split("6 Licensing passages")[0]
+    assert "• Medical check: before work [P1]." in answers and "Note: listed only." in answers
+    assert "**" not in answers.split("Q2. Odd?")[0] and "and <tag> & more" in answers
+    html = build_report(ds, sel, options, settings, answers=[md, odd])
+    assert "• <b>Medical check:</b> before work [P1]." in html and "<i>Note: listed only.</i>" in html
+    assert "&lt;tag&gt; &amp; more" in html
+
+
 def test_pdf_for_an_empty_selection(ds):
     options = filter_options(ds)
     sel = default_selection(options)
