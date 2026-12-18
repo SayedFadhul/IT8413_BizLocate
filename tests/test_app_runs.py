@@ -1,7 +1,7 @@
 """The app starts without errors (a feature is shown only when all its files are present), the
 'Reset filters' button selects everything again, and the sidebar says what each version changes.
-With sign-in on: questions need an account, the daily limit stops questions, and the Query log shows each
-account only its own questions (the group sees all of them and the analysis).
+With sign-in on: questions need an account, the daily limit stops questions, a question not in English is stopped,
+and the Query log shows each account only its own questions (the group sees all of them and the analysis).
 Runs the Streamlit script headless with a made-up API key, so the tests also pass on a computer without a key;
 no request is ever sent. Every test uses its own new database file, never the app's own."""
 from pathlib import Path
@@ -197,6 +197,36 @@ def test_a_question_is_saved_under_the_account_that_asked(db, monkeypatch):
     at.chat_input[0].set_value("And in the Capital?").run()
     _no_error(at)
     assert len(storage.question_rows(db, user)) == 2 and at.chat_input[0].proto.disabled
+
+
+def test_a_question_not_in_english_is_stopped(db, monkeypatch):
+    """It gets a short message: the model is never called, and nothing is saved or counted."""
+    asked = []
+
+    class MadeUpAssistant:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def ask(self, question, history):
+            asked.append(question)
+            return Answer(question=question, text="There are 61 shops [T1].", cited=["T1"], model="gemini-test",
+                          tool_results=[{"id": "T1", "function": "count_businesses", "source": "test", "result": {}}],
+                          version="v4", latency_s=1.0, timestamp="2026-12-17T22:00:00")
+
+    monkeypatch.setattr(ui_ask, "Gemini", lambda *args, **kwargs: None)
+    monkeypatch.setattr(ui_ask, "Assistant", MadeUpAssistant)
+    monkeypatch.setattr(query_log, "append", lambda record, *args: None)
+    user = storage.create_user(db, "Test Person", "long-enough-1")
+    at = _app(login=True, user=user, daily_limit=2)
+    at.run()
+    at.chat_input[0].set_value("كم عدد المحلات في المحرق؟").run()
+    _no_error(at)
+    assert any(w.value == ui_ask.NOT_ENGLISH for w in at.warning)
+    assert asked == [] and storage.question_rows(db, user) == []
+    assert any("Questions left today: 2 of 2" in c.value for c in at.sidebar.caption)
+    at.chat_input[0].set_value("How many shops are in Muharraq?").run()       # English still works
+    _no_error(at)
+    assert asked == ["How many shops are in Muharraq?"] and len(storage.question_rows(db, user)) == 1
 
 
 def test_cap_for_all_visitors_together(db):

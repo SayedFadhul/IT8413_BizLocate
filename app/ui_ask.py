@@ -8,9 +8,13 @@ A conversation: each question is answered by app/assistant.py and shown with
 Earlier questions stay in the conversation, so a question can refer to them (F8).
 Every question is written to the log file (F10) and saved in the database under the account that asked it
 (app/ui_account.py). When sign-in is on (online), only a signed-in account can ask, within its daily limit.
+Questions must be in English, like the documents, the data and the test set: any other question is stopped with
+a short message before the model is called, so it is not answered, logged or counted (is_english).
 """
 from __future__ import annotations
 
+import re
+import unicodedata
 import uuid
 
 import pandas as pd
@@ -52,6 +56,42 @@ def _index_for(settings: Settings):
 
 def _md(text: str) -> str:
     return text.replace("$", r"\$")      # '$' would start a formula in Streamlit markdown
+
+
+# Common short words of English, and of the languages most often typed in Latin letters in Bahrain (Tagalog,
+# Indonesian/Malay, French, Spanish, Portuguese, Italian, German). A word in both lists counts as English.
+ENGLISH_WORDS = frozenset("""
+a an the of and or but is are was were be been being am how what which who whom whose where when why
+many much does did do can could should would will must might may have has had need needs want wants
+i me you your my we our us they their them it its he she his her this that these those there here
+any all some more most less least fewer than then also only just very not no with without for from
+about into onto at in on to by as per between among each every other please tell show list give
+find compare count open start run get allowed required rules rule law laws business businesses shop shops
+licence license governorate governorates residents people
+""".split())
+OTHER_WORDS = frozenset("""
+ang ng mga sa ay ilan ano saan paano bakit kailangan mayroon ba ko ako kami namin nasa po
+yang dan di ke dari untuk dengan ini itu berapa apa bagaimana ada adalah saya bisa boleh jumlah banyak
+le la les de des du et est sont une pour dans avec sur au aux il elle y à combien quel quelle quels quelles où
+comment pourquoi ce cette ces qui que quoi ne pas ont faut peut je nous vous
+el los las del en es son un una para por con qué cuántos cuántas cuál dónde cómo hay se su sus lo mi
+o os da das dos em um uma com quantos quantas onde é são há existem
+gli di della e è che quanti quante dove sono ci
+der die das den dem und ist ein eine für mit von zu im wie viele wo gibt ich kann
+""".split()) - ENGLISH_WORDS
+NOT_ENGLISH = "BizLocate BH answers questions in English only. Please write your question in English."
+
+
+def is_english(question: str) -> bool:
+    """False for a question that is not in English: it has letters from another alphabet (Arabic, Urdu, Hindi,
+    Malayalam, Russian, Chinese ...), or it has at least 2 common words of another language and more of them than
+    common English words (Tagalog, Indonesian, French, Spanish ...). Place names such as "Al Seef" are not counted."""
+    if any(ch.isalpha() and not unicodedata.name(ch, "").startswith("LATIN") for ch in question):
+        return False
+    words = re.findall(r"[^\W\d_]+", question.lower())
+    english = sum(w in ENGLISH_WORDS for w in words)
+    other = sum(w in OTHER_WORDS for w in words)
+    return not (other >= 2 and other > english)
 
 
 CITED = ":green-badge[:material/check: cited]"
@@ -165,12 +205,15 @@ def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
                     st.session_state["pending_question"] = ex
 
     conversation = st.container()
-    typed = st.chat_input("Ask a question about businesses, areas or licensing rules", disabled=left == 0)
+    typed = st.chat_input("Ask a question in English about businesses, areas or licensing rules", disabled=left == 0)
     question = typed or st.session_state.pop("pending_question", None)
     if left == 0:
         question = None
         st.info(f"{ui_account.limit_reason(user, login)} You can ask again after midnight (Bahrain time). "
                 "Your questions and answers are on the Query log page.", icon=":material/hourglass_bottom:")
+    if question and not is_english(question):
+        question = None                          # not sent to the model, not logged, not counted
+        st.warning(NOT_ENGLISH, icon=":material/translate:")
 
     if question:
         examples.empty()
