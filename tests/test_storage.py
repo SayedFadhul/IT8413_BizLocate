@@ -115,6 +115,17 @@ def test_database_link_is_never_shown_with_its_password():
     assert url.startswith("postgresql+psycopg://")
     engine = create_engine(url)
     assert "SECRET123" not in storage.where(engine) and "ep-test.neon.tech" in storage.where(engine)
+    assert storage.where(engine, server=False) == "online PostgreSQL database"    # the app's pages: no server name
+    assert not storage.is_local(engine)
+
+
+def test_text_is_saved_in_a_form_the_online_database_accepts(db):
+    """PostgreSQL refuses the NUL character and text longer than a short column; SQLite accepts both."""
+    assert storage.is_local(db)
+    storage.save_question(db, _record("bad\x00character", version="baseline-2", model="m" * 61, error="e\x00"), None)
+    row = storage.question_rows(db)[0]
+    assert (row["question"], row["version"], len(row["model"]), row["error"]) == ("badcharacter", "baseline", 60, "e")
+    assert row["record"]["question"] == "bad\x00character"           # the full record keeps the question as asked
 
 
 def test_manage_users_script(tmp_path, monkeypatch, capsys):

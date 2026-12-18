@@ -122,12 +122,18 @@ def connect(url: str | None = None) -> Engine:
     return engine
 
 
-def where(engine: Engine) -> str:
-    """Where the records are kept, without the password in the link (for the screen and the report)."""
+def where(engine: Engine, server: bool = True) -> str:
+    """Where the records are kept, never with the password in the link. The app's pages leave out the server's
+    name (server=False); scripts/manage_users.py shows it."""
     u = engine.url
     if u.get_backend_name() == "sqlite":
         return f"SQLite file {Path(u.database or '').name}"
-    return f"PostgreSQL database on {u.host}"
+    return f"PostgreSQL database on {u.host}" if server else "online PostgreSQL database"
+
+
+def is_local(engine: Engine) -> bool:
+    """True for the SQLite file on this computer, False for the online database."""
+    return engine.url.get_backend_name() == "sqlite"
 
 
 # ---------------------------------------------------------------------------- time
@@ -284,14 +290,23 @@ def list_users(engine: Engine) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------- questions (the log in the database)
+def _clean(value, size: int | None = None) -> str | None:
+    """Text the database can keep: PostgreSQL refuses the NUL character, and a short column refuses longer text."""
+    if value is None:
+        return None
+    text = str(value).replace("\x00", "")
+    return text[:size] if size else text
+
+
 def _question_values(record: dict, user: User | None, asked_at: datetime | None) -> dict:
     return dict(asked_at=iso(asked_at or now_utc()), user_id=user.id if user else None,
-                username=user.username if user else None, session_id=str(record.get("session_id", ""))[:16],
-                version=record.get("version"), model=record.get("model"), question=record.get("question") or "",
-                answer=record.get("answer"), refused=bool(record.get("refused")), follow_up=bool(record.get("follow_up")),
+                username=user.username if user else None, session_id=_clean(record.get("session_id"), 16),
+                version=_clean(record.get("version"), 8), model=_clean(record.get("model"), 60),
+                question=_clean(record.get("question")) or "", answer=_clean(record.get("answer")),
+                refused=bool(record.get("refused")), follow_up=bool(record.get("follow_up")),
                 latency_s=record.get("latency_s"), input_tokens=record.get("input_tokens"),
-                output_tokens=record.get("output_tokens"), cost_usd=record.get("cost_usd"), error=record.get("error"),
-                record=json.dumps(record, ensure_ascii=False))
+                output_tokens=record.get("output_tokens"), cost_usd=record.get("cost_usd"),
+                error=_clean(record.get("error")), record=json.dumps(record, ensure_ascii=False))   # JSON escapes NUL
 
 
 def save_question(engine: Engine, record: dict, user: User | None = None, asked_at: datetime | None = None) -> None:

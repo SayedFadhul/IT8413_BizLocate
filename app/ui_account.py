@@ -73,7 +73,8 @@ def database_url() -> str | None:
 @st.cache_resource(show_spinner="Opening the database...")
 def _engine(url: str | None):
     engine = storage.connect(url)
-    storage.import_log_file(engine, query_log.read())   # questions asked before the database existed, once
+    if storage.is_local(engine):    # once, the questions asked on this computer before its database file existed
+        storage.import_log_file(engine, query_log.read())   # (never copied into the online database)
     return engine
 
 
