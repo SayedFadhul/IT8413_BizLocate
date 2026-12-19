@@ -110,9 +110,10 @@ def _png(fig, dpi: int = 130) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-def _figure():
-    """A chart on the card colour, the same quiet style as the app's charts."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.3))
+def _figure(height: float = 3.3):
+    """A chart on the card colour, the same quiet style as the app's charts (a chart with a legend above it is
+    drawn a little shorter, so the three charts keep the same total height)."""
+    fig, ax = plt.subplots(figsize=(6.4, height))
     fig.patch.set_facecolor(CARD)
     ax.set_facecolor(CARD)
     return fig, ax
@@ -129,8 +130,23 @@ def _style(ax, ylabel: str) -> None:
     ax.set_axisbelow(True)
 
 
-def _legend(ax, **kw) -> None:
-    ax.legend(frameon=False, fontsize=8, labelcolor=NAVY, **kw)
+def _legend(ax, ncol: int = 4) -> None:
+    """Above the plot, so it never covers a bar or a line."""
+    ax.legend(frameon=False, fontsize=8, labelcolor=NAVY, ncol=ncol, loc="lower left", bbox_to_anchor=(0, 1.0),
+              borderaxespad=0.2)
+
+
+def _bar_room(ax, n: int, slots: int = 4) -> None:
+    """With fewer bars than slots, keep each bar narrow instead of stretching it across the chart."""
+    if 0 < n < slots:
+        pad = (slots - n) / 2
+        ax.set_xlim(-0.5 - pad, n - 0.5 + pad)
+    ax.margins(y=0.12)
+
+
+def number(v) -> str:
+    """Up to 2 decimals, without trailing zeros (489.6 stays 489.6, not 489.60)."""
+    return f"{v:,.2f}".rstrip("0").rstrip(".")
 
 
 def charts(b_f, p_f, dpi: int = 130) -> list[tuple[str, str]]:
@@ -138,7 +154,7 @@ def charts(b_f, p_f, dpi: int = 130) -> list[tuple[str, str]]:
     out = []
     t = dash.businesses_by_governorate(b_f)
     if not t.empty:
-        fig, ax = _figure()
+        fig, ax = _figure(3.0)
         bottom = pd.Series(0, index=t.index)
         for col in t.columns:
             ax.bar(t.index, t[col], bottom=bottom, color=GROUP_COLOURS.get(col, OTHER_GREY), label=col,
@@ -147,6 +163,7 @@ def charts(b_f, p_f, dpi: int = 130) -> list[tuple[str, str]]:
         for x, v in zip(t.index, bottom):
             ax.text(x, v, f"{int(v):,}", ha="center", va="bottom", fontsize=8, color=NAVY)
         _style(ax, "Businesses")
+        _bar_room(ax, len(t.index))
         _legend(ax)
         out.append(("Businesses by governorate (comparison)", _png(fig, dpi)))
     r = dash.residents_per_business(b_f, p_f)
@@ -158,10 +175,11 @@ def charts(b_f, p_f, dpi: int = 130) -> list[tuple[str, str]]:
             if pd.notna(v):
                 ax.text(x, v, f"{v:,.0f}", ha="center", va="bottom", fontsize=8, color=NAVY)
         _style(ax, f"Residents per business ({int(r['year'].iloc[0])})")
+        _bar_room(ax, len(r))
         out.append(("Residents per business (comparison)", _png(fig, dpi)))
     pt = dash.population_trend(p_f)
     if not pt.empty:
-        fig, ax = _figure()
+        fig, ax = _figure(3.0)
         for g in pt.columns:
             ax.plot(pt.index, pt[g], marker="o", markersize=4, linewidth=2, color=GOV_COLOURS.get(g, OTHER_GREY), label=g)
         _style(ax, "Residents (mid-year estimates)")
@@ -186,7 +204,7 @@ def key_passages(chunks, groups: list[str], k: int = 2) -> list[tuple[str, objec
 def _table(df: pd.DataFrame) -> str:
     # rename_axis: a named column index (e.g. 'dataset') would add an extra empty first column to the HTML table
     return df.rename_axis(columns=None).to_html(index=False, border=0, classes="t",
-                                                float_format=lambda v: f"{v:,.2f}", na_rep="–")
+                                                float_format=number, na_rep="–")
 
 
 FIGURES_NOTE = ("All figures are computed in code from the published datasets. Business listings are registrations at "

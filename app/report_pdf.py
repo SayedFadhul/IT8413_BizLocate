@@ -32,7 +32,7 @@ from app.config import DATA_EXTRACTED, LISTINGS_UPDATED, Settings
 from app.data_prep import Datasets
 from app.filters import FilterOptions, Selection
 from app.palette import CORAL, CREAM, INK_MUTED, NAVY
-from app.report import ATTRIBUTION, FIGURES_NOTE, LICENCE, LIMITS, ReportContent, answer_markup, report_content
+from app.report import ATTRIBUTION, FIGURES_NOTE, LICENCE, LIMITS, ReportContent, answer_markup, number, report_content
 
 FONT, BOLD, MONO = "DejaVuSans", "DejaVuSans-Bold", "DejaVuSansMono"
 CHART_DPI = 200                     # sharper charts for print (the HTML file uses 130)
@@ -115,7 +115,7 @@ def _cell(value) -> str:
     """The same number format as the HTML tables."""
     if pd.isna(value):
         return "–"
-    return f"{value:,.2f}" if isinstance(value, float) else str(value)
+    return number(value) if isinstance(value, float) else str(value)
 
 
 def _table(df: pd.DataFrame, width: float, s: dict) -> Table:
