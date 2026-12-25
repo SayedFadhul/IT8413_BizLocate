@@ -199,7 +199,7 @@ def test_no_backup_model_in_evaluation_runs(tools, index):
     assert a.model == "model-main" and a.fallback_from == ""
 
 
-def test_log_record_has_the_fields_the_brief_asks_for(tools, index):
+def test_log_record_has_every_field_the_log_shows(tools, index):
     fake = FakeGemini([text_response("A licence is needed [P1].")])
     a = Assistant(fake, get_settings("v1"), tools=tools, index=index).ask("Licence?")
     rec = a.log_record(session_id="s1")

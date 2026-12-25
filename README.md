@@ -72,6 +72,7 @@ Accounts are made with `python scripts/manage_users.py`, which reads the same `[
 ## Online version
 
 - Runs on Streamlit Community Cloud from the `main` branch; every push updates it.
+- It sleeps when nobody uses it. Press **Yes, get this app back up!** and wait about a minute.
 - Asking needs an account. Anyone can create one on the Ask page, with **10 questions a day**, and **120 a day** for all these accounts together.
 - Every question is saved in a free PostgreSQL database (Neon), so the history is kept when the app restarts. Each account sees only its own questions; the group accounts see all of them and the analysis.
 - Passwords are stored only as a scrypt hash, and 5 wrong passwords lock an account for 15 minutes.
@@ -89,7 +90,7 @@ The tutor's account for the [online app](https://bizlocate-bh.streamlit.app) (si
 1. It finds the 8 document passages closest to the question (`gemini-embedding-2`).
 2. The model (`gemini-3.1-flash-lite`) calls 7 functions that compute figures from the datasets; it never calculates a number itself.
 3. It answers only from those figures and passages, with a citation after each sentence, and the citations are checked.
-4. When Google is busy, it waits and tries again, then the backup model (`gemini-3.5-flash-lite`) answers and the answer says so.
+4. When Google is busy or gives no answer in 15 seconds, it tries again, then the backup model (`gemini-3.5-flash-lite`) answers and the answer says so.
 
 All settings are in `app/config.py` and shown in the sidebar, with what each version changes.
 

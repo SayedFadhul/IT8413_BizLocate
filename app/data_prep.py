@@ -3,11 +3,11 @@
 Loads the six data.gov.bh exports in data/raw and returns tidy DataFrames that share
 the common dimension `governorate` (Capital, Muharraq, Northern, Southern).
 
-The brief asks that preparation is done in code and documented, covering missing values,
-measurement units and category labels. Every decision is:
+Preparation is done in code and documented. It covers missing values, measurement units
+and category labels. Every decision is:
   1. commented where it happens, and
   2. recorded in a PrepLog (step, dataset, what was done, rows affected),
-     which the app shows on the "Data status" page and the report can cite.
+     which the app shows on the "Data & sources" page and the report can cite.
 
 Nothing here calls the model. All figures the app shows are computed from these tables.
 """

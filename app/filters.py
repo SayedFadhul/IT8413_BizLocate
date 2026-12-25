@@ -1,7 +1,7 @@
 """F2 - Filters (lead: Mohamed Alradhi).
 
 The sidebar builds one `Selection`. Every chart, summary figure and the report use the
-same Selection, so every analytical display responds to the active filters (brief F2).
+same Selection, so every analytical display responds to the active filters (F2).
 
 Dimensions that can be filtered:
   - governorate (shared by all six datasets)

@@ -121,8 +121,8 @@ with st.sidebar:
     key = get_api_key()
     if not key:
         key = st.text_input("Gemini API key", type="password", key="api_key_input",
-                            help="Used only in this browser session; never saved. Or put it in a .env file (README, step 4).")
-    st.caption(":material/key: API key: found" if key else ":material/key_off: API key: missing (README, step 4)")
+                            help="Used only in this browser session; never saved. Or put it in a .env file (see the README).")
+    st.caption(":material/key: API key: found" if key else ":material/key_off: API key: missing (see the README)")
     st.divider()
 
 

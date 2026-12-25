@@ -8,7 +8,7 @@ everything it needs. This script checks them, and fetches any file that is missi
 
 A CHANGED file means the publisher has updated it since our check. The tool still works,
 but the group must re-read it and re-run the ground-truth checks before trusting answers
-based on it (licence clause 2 and the tutor's request to keep every answer current).
+based on it (licence clause 2, and to keep every answer current).
 
 Two files (D1a, D3a) are scans with no text layer. The tool reads their text from
 documents/ocr/ (one "<file> (OCR).txt" per scan, with "=== PAGE n ===" markers):

@@ -3,7 +3,7 @@
 Tool use (function calling): the model never computes a figure itself. It chooses one of
 the functions below and its arguments; our code runs the function over the prepared data
 (app/data_prep.py) and returns the computed figures; the model then writes the explanation
-around those figures and cites the result id, e.g. [T2] (the brief, F4).
+around those figures and cites the result id, e.g. [T2].
 
 Every result is a plain dict with:
   function   which function ran, and `arguments` it ran with
@@ -489,7 +489,7 @@ class DataTools:
 
     # ----------------------------------------------------------------- 7. area profile
     def area_profile(self, governorate, business_types=None, business_groups=None) -> dict:
-        """A summary of one governorate: businesses, residents, land use and area (the brief's 'area profile')."""
+        """A summary of one governorate: businesses, residents, land use and area (the area profile)."""
         self._check([governorate], GOVERNORATES, "governorate")
         b = self.ds.businesses
         here = b[b["governorate"] == governorate]

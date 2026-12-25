@@ -6,8 +6,8 @@ Examples (from the repository folder):
     python scripts/run_eval.py --run v1       --test-set "..." --questions Q09,Q10,Q11
     python scripts/run_eval.py --run v2       --test-set "..."     (v3 and v4 the same way)
 
-Only DEVELOPMENT questions are run. The held-out questions are reserved for the final evaluation
-(brief 7.1); running them needs --final and typing FINAL EVALUATION when asked.
+Only DEVELOPMENT questions are run. The held-out questions are reserved for the final evaluation;
+running them needs --final and typing FINAL EVALUATION when asked.
 The test-set path can also be set once in the environment variable BIZLOCATE_TEST_SET.
 
 Output:
@@ -54,7 +54,7 @@ def main() -> int:
             return 1
     key = get_api_key()
     if not key:
-        print("No GEMINI_API_KEY found. Create a .env file first (README, step 4).")
+        print("No GEMINI_API_KEY found. Create a .env file first (see the README).")
         return 1
 
     questions = load_test_set(Path(args.test_set), allow_held_out=args.final)

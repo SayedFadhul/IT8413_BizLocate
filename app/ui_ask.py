@@ -22,7 +22,7 @@ import streamlit as st
 
 from app import query_log, ui_account
 from app.assistant import REFUSAL, Answer, Assistant
-from app.config import APP_RETRY_PAUSES, Settings
+from app.config import APP_REQUEST_TIMEOUT, APP_RETRY_PAUSES, Settings
 from app.data_prep import Datasets
 from app.gemini import Gemini, failure_tag
 from app.retrieval import build_index, index_path, load_index
@@ -103,7 +103,7 @@ def render_answer(a: Answer, number: int) -> None:
         st.markdown(_md(a.question))
     with st.chat_message("assistant", avatar=":material/travel_explore:"):
         if a.error:
-            if "(503)" in a.error or "(429)" in a.error:
+            if any(code in a.error for code in ("(429)", "(503)", "(504)")):
                 st.error("Google's servers are busy right now, so there is no answer. "
                          "Wait a minute and ask again.", icon=":material/cloud_off:")
                 st.caption(f"Details: {a.error}")
@@ -219,7 +219,7 @@ def render_ask(ds: Datasets, settings: Settings, api_key: str | None) -> None:
         examples.empty()
         with conversation:
             notice = st.empty()          # shows each retry, so a slow answer is never a mystery
-            gemini = Gemini(api_key, settings, retry_pauses=APP_RETRY_PAUSES,
+            gemini = Gemini(api_key, settings, retry_pauses=APP_RETRY_PAUSES, timeout=APP_REQUEST_TIMEOUT,
                             on_wait=lambda msg: notice.info(msg, icon=":material/hourglass_top:"))
             assistant = Assistant(gemini, settings, tools=get_tools(ds), index=index,
                                   fallback_model=settings.fallback_model)

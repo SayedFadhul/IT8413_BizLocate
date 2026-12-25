@@ -58,7 +58,7 @@ Rules:
 - If the Note of a passage you use says that the article you rely on was amended or is out of date, say so in your answer.
 - Write short, plain English: the direct answer first, then the details."""
 
-# v2 (brief 7.5): one extra rule, added when Settings.check_rule is on. In v1 the right passage or function result
+# v2: one extra rule, added when Settings.check_rule is on. In v1 the right passage or function result
 # was given to the model, but a condition of a rule or the asked place's own figure was left out of the answer.
 CHECK_RULE = ("- Before you answer, check the passages and function results again for facts the question needs that "
               "your answer would leave out. Quote a rule together with every condition or exception that comes with it "

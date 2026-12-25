@@ -3,10 +3,9 @@
 Every setting the app uses is defined here, so the sidebar (F10) can show it and
 every evaluation run can save it next to its results.
 
-Versions (brief, Sections 7.2 and 7.5): v2 must be identical to v1 except for ONE setting,
-chosen after the v1 failure analysis; a further intervention makes v3 from v2 (and v4 from v3)
-in the same way. Each change is written in V2_CHANGE, V3_CHANGE and V4_CHANGE below, so the
-app and the query log always show which setting differs.
+Versions: v2 is identical to v1 except for ONE setting, chosen after the v1 failure analysis;
+v3 is made from v2, and v4 from v3, in the same way. Each change is written in V2_CHANGE,
+V3_CHANGE and V4_CHANGE below, so the app and the query log always show which setting differs.
 
 The API key is NEVER stored in this file or anywhere in the repository: it is read
 from the environment (a local .env file, which Git ignores) or from Streamlit secrets.
@@ -33,7 +32,7 @@ GOVERNORATES = ["Capital", "Muharraq", "Northern", "Southern"]
 DATA_EXTRACTED = "17/10/2026 (area dataset refreshed 16/11/2026)"
 LISTINGS_UPDATED = "28/04/2026"        # last portal update of the three business-location datasets
 
-# Prices used for the cost metric (spreadsheet 'Settings' sheet, read 18/11/2026), US$ per 1M tokens.
+# Prices used for the cost metric (also in the workbook's Summary sheet; read 18/11/2026), US$ per 1M tokens.
 PRICE_INPUT_PER_M = 0.25
 PRICE_OUTPUT_PER_M = 1.50              # thinking tokens are billed as output tokens
 PRICE_EMBED_PER_M = 0.15
@@ -48,9 +47,13 @@ MODEL_PRICES_PER_M = {
 GENERATION_REQUESTS_PER_MINUTE = 14    # limit is 15; one request kept spare
 EMBEDDING_REQUESTS_PER_MINUTE = 90     # limit is 100
 
-# When Google is busy (503) or a limit is hit (429), a request is tried again after these pauses (seconds).
+# When Google is busy (503), a limit is hit (429) or no answer comes in time (504), a request is tried again
+# after these pauses (seconds).
 # The app uses short pauses, because a person is waiting; evaluation runs keep the Lab 3.3 pauses (30, 60).
 APP_RETRY_PAUSES = (5.0, 15.0)
+# The longest the app waits for one request (seconds); then it is stopped and tried again. A whole answer normally
+# takes 1 to 13 seconds, but Google sometimes holds a request for more than a minute. Evaluation runs set no limit.
+APP_REQUEST_TIMEOUT = 15.0
 
 
 @dataclass(frozen=True)
@@ -84,7 +87,7 @@ class Settings:
 
 
 # ---------------------------------------------------------------------------- versions v1 to v4
-# Each later version is the version before it with exactly ONE setting changed (brief 7.5: one aspect per
+# Each later version is the version before it with exactly ONE setting changed (one aspect per
 # intervention, each carried out, evaluated and documented in sequence). Each change is chosen after the failure
 # analysis of the version before it.
 # v2: the v1 development run had two failures, one per category. In one, "Retrieval returned the right passage, and
@@ -139,7 +142,7 @@ def get_settings(version: str = "v1") -> Settings:
     if not change:
         raise ValueError(f"{version} is not chosen yet: its change is decided after the {previous} failure analysis")
     if len(change) > 1:
-        raise ValueError(f"{version} must change exactly ONE setting of {previous} (brief 7.5)")
+        raise ValueError(f"{version} must change exactly ONE setting of {previous}")
     unknown = set(change) - set(base.as_dict())
     if unknown:
         raise ValueError(f"Unknown setting(s) in the {version} change: {unknown}")

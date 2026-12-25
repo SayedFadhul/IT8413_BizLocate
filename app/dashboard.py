@@ -1,11 +1,11 @@
 """F3 - Analytics dashboard: the tables behind the charts and the summary figures (lead: Mohamed Alradhi).
 
 Every function takes data that is ALREADY filtered by the current Selection (app/filters.py),
-so every chart and figure follows the filters (brief F2). The charts themselves are drawn in
-streamlit_app.py (on screen) and app/report.py (in the downloaded report) from these tables.
+so every chart and figure follows the filters (F2). The charts themselves are drawn in
+app/ui_dashboard.py (on screen) and app/report.py (in the downloaded report) from these tables.
 
-The brief asks for at least three visualizations: change over time, composition or
-distribution, and a comparison between categories, plus summary figures for the selection.
+The charts show change over time, composition and a comparison between categories, next to
+the summary figures for the selection.
   - change over time ........ population_trend, land_use_trend
   - composition ............. business_type_mix, land_use_mix
   - comparison .............. businesses_by_governorate, residents_per_business

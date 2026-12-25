@@ -1,14 +1,14 @@
 """Evaluation runs: control, baseline and the tool's versions (v1, v2, ...) on the test set (lead: Sayed Fadhul Hashem).
 
-The four configurations of the brief (Section 7.2), all with the same model and settings, and any later version:
+The configurations, all with the same model and settings:
   control   the question alone, exactly as asked; no system instruction, no data, documents, retrieval
             or tools (measures what the model knows from training).
   baseline  plain prompting: all sources pasted into the request as text (the six prepared datasets
             and the full text of the eight documents); no retrieval and no tool use.
   v1 / v2   the tool as built (app/assistant.py), with the v1 settings or the v2 settings (one change);
-            v3 and v4, if made, each change one more setting (app/config.py).
+            v3 and v4 each change one more setting (app/config.py).
 
-Held-out protection (brief 7.1): only Development questions are loaded unless the final evaluation
+Held-out protection: only Development questions are loaded unless the final evaluation
 is explicitly unlocked (allow_held_out=True). Held-out rows are skipped before their text is read
 into a question object, so no development run can see, print or log them.
 

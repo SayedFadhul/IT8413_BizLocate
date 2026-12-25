@@ -3,7 +3,8 @@
   - One `genai.Client` with the key from the environment (never written in code).
   - `send()` retries a request twice when the service is busy (503) or a free-tier rate limit is
     reached (429): 30 and 60 seconds later by default, as in Lab 3.3 (evaluation runs). The app passes
-    shorter pauses so a person is not left waiting, and shows each wait on screen (`on_wait`).
+    shorter pauses so a person is not left waiting, and shows each wait on screen (`on_wait`). It also
+    sets a time limit (`timeout`): a request with no answer by then is stopped and tried again.
   - Instead of a fixed pause after every request, the client waits only when the next request
     would go over the per-minute limit (15 generation requests, 100 embedding requests). The time
     spent waiting is recorded, so latency can be reported with and without it.
@@ -17,6 +18,7 @@ from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+import httpx2                      # the network library that google-genai uses
 from google import genai
 from google.genai import errors, types
 
@@ -25,24 +27,31 @@ from app.config import EMBEDDING_REQUESTS_PER_MINUTE, GENERATION_REQUESTS_PER_MI
 logging.getLogger("google_genai").setLevel(logging.ERROR)
 
 
+def error_code(err: Exception) -> int | None:
+    """The error number of a failed request; one stopped by our own time limit counts as 504 (too slow)."""
+    return 504 if isinstance(err, httpx2.TimeoutException) else getattr(err, "code", None)
+
+
 def failure_tag(err: Exception) -> str:
     """Name a failed request plainly, so it is never read as a result (Labs 2.2-2.8)."""
-    code = getattr(err, "code", None)
+    code = error_code(err)
     if code == 429:
         return "FAILED: RATE LIMIT (429)"
     if code == 503:
         return "FAILED: SERVER BUSY (503)"
+    if code == 504:
+        return "FAILED: NO ANSWER IN TIME (504)"
     return f"FAILED: {type(err).__name__} {code or ''}".strip()
 
 
 def is_busy(err: Exception) -> bool:
-    """True for the two errors that usually pass: server busy (503) and rate limit (429)."""
-    return getattr(err, "code", None) in (429, 503)
+    """True for the errors that usually pass: rate limit (429), server busy (503), no answer in time (504)."""
+    return error_code(err) in (429, 503, 504)
 
 
 def busy_text(code) -> str:
-    return ("Google's server is busy (503)." if code == 503
-            else "The free-tier request limit was reached (429).")
+    return {503: "Google's server is busy (503).", 504: "Google did not answer in time (504)."}.get(
+        code, "The free-tier request limit was reached (429).")
 
 
 class RateLimiter:
@@ -99,10 +108,11 @@ class Gemini:
     _emb_limiter = RateLimiter(EMBEDDING_REQUESTS_PER_MINUTE)
 
     def __init__(self, api_key: str, settings: Settings, retry_pauses: tuple[float, ...] = (30.0, 60.0),
-                 on_wait: Callable[[str], None] | None = None):
+                 on_wait: Callable[[str], None] | None = None, timeout: float | None = None):
         if not api_key:
-            raise ValueError("No Gemini API key. Put GEMINI_API_KEY in a .env file (README, step 4).")
-        self.client = genai.Client(api_key=api_key)
+            raise ValueError("No Gemini API key. Put GEMINI_API_KEY in a .env file (see the README).")
+        limit = types.HttpOptions(timeout=int(timeout * 1000)) if timeout else None     # in milliseconds
+        self.client = genai.Client(api_key=api_key, http_options=limit)
         self.settings = settings
         self.model = settings.model             # generation model (the app may switch to settings.fallback_model)
         self.retry_pauses = tuple(retry_pauses)
@@ -115,8 +125,8 @@ class Gemini:
 
     # ----------------------------------------------------------------- retries (Lab 3.3)
     def send(self, request, limiter: RateLimiter, usage: Usage | None = None):
-        """Submit a request. If the service is busy (503) or the rate limit is reached (429),
-        wait and try again, once for each pause in `retry_pauses`."""
+        """Submit a request. If the service is busy (503), the rate limit is reached (429) or no answer
+        comes in time (504), wait and try again, once for each pause in `retry_pauses`."""
         attempts = len(self.retry_pauses) + 1
         for attempt in range(attempts):
             waited = limiter.wait()
@@ -124,13 +134,13 @@ class Gemini:
                 usage.wait_seconds += waited
             try:
                 return request()
-            except errors.APIError as err:
+            except (errors.APIError, httpx2.TimeoutException) as err:
                 if not is_busy(err) or attempt == attempts - 1:
                     raise
                 pause = self.retry_pauses[attempt]
                 if usage:
                     usage.wait_seconds += pause
-                self.notify(f"{busy_text(err.code)} Trying again in {pause:g} seconds "
+                self.notify(f"{busy_text(error_code(err))} Trying again in {pause:g} seconds "
                             f"(attempt {attempt + 2} of {attempts}).")
                 time.sleep(pause)
 
@@ -158,7 +168,7 @@ class Gemini:
         try:
             response = self.send(lambda: self.client.models.generate_content(
                 model=self.model, contents=contents, config=cfg), self._gen_limiter, usage)
-        except errors.APIError as err:
+        except (errors.APIError, httpx2.TimeoutException) as err:
             err.stage = "generation"            # lets the app tell a busy model from a busy embedding service
             raise
         usage.add_response(response)

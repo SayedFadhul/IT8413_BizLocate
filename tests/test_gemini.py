@@ -1,4 +1,5 @@
 """Tests for the Gemini client helpers (app/gemini.py), with made-up responses: no API key, no network."""
+import httpx2
 from google.genai import errors, types
 
 from app import gemini
@@ -14,6 +15,7 @@ class FakeError(Exception):
 def test_failure_tags_name_the_problem_plainly():
     assert failure_tag(FakeError(429)) == "FAILED: RATE LIMIT (429)"
     assert failure_tag(FakeError(503)) == "FAILED: SERVER BUSY (503)"
+    assert failure_tag(FakeError(504)) == failure_tag(httpx2.ReadTimeout("late")) == "FAILED: NO ANSWER IN TIME (504)"
     assert failure_tag(ValueError("x")).startswith("FAILED: ValueError")
 
 
@@ -58,8 +60,10 @@ def test_retries_use_the_given_pauses_and_say_so(monkeypatch):
 
     def request():
         calls.append(1)
-        if len(calls) < 3:
+        if len(calls) == 1:
             raise busy_error()
+        if len(calls) == 2:
+            raise httpx2.ReadTimeout("late")           # stopped by the time limit
         return "ok"
 
     g = Gemini("test-value-not-a-key", get_settings("v1"), retry_pauses=(5, 15), on_wait=notes.append)
@@ -67,6 +71,7 @@ def test_retries_use_the_given_pauses_and_say_so(monkeypatch):
     assert g.send(request, RateLimiter(100), usage) == "ok"
     assert slept == [5, 15] and usage.wait_seconds == 20
     assert "busy (503)" in notes[0] and "5 seconds" in notes[0] and "attempt 2 of 3" in notes[0]
+    assert "in time (504)" in notes[1] and "15 seconds" in notes[1] and "attempt 3 of 3" in notes[1]
 
 
 def test_evaluation_keeps_the_lab_pauses_and_gives_up_after_them(monkeypatch):

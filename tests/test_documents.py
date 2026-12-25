@@ -78,7 +78,7 @@ def test_real_collection():
 
 
 def test_every_amended_document_carries_a_currency_note():
-    """Tutor's feedback: the legal texts may have been amended. Every document whose entry in
+    """The legal texts may have been amended. Every document whose entry in
     data/sources.csv records an amendment has a note, which goes with each of its passages."""
     import csv
     import re

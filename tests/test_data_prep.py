@@ -95,6 +95,6 @@ def test_exact_duplicate_flagged_once(ds):
 
 
 # ---------------------------------------------------------------- documentation
-def test_prep_log_covers_brief_topics(ds):
+def test_prep_log_covers_the_main_topics(ds):
     topics = set(ds.log.to_frame()["topic"])
-    assert {"missing values", "units", "labels"} <= topics  # the three topics the brief names
+    assert {"missing values", "units", "labels"} <= topics

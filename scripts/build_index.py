@@ -32,7 +32,7 @@ def main() -> int:
         return 0
     key = get_api_key()
     if not key:
-        print("No GEMINI_API_KEY found. Create a .env file first (README, step 4).")
+        print("No GEMINI_API_KEY found. Create a .env file first (see the README).")
         return 1
     try:
         out = build_index(Gemini(key, settings), settings)

@@ -130,6 +130,9 @@ button[data-testid="stBaseButton-secondary"]:hover { color: #14213D; background:
 /* ------------------------------------------------------------ example questions (Ask): show the whole question */
 div.st-key-card_ask_intro button { height: 100%; justify-content: flex-start; text-align: left; }
 div.st-key-card_ask_intro button p { white-space: normal; text-align: left; }
+/* narrow windows: the examples move onto a second row instead of being squeezed */
+div.st-key-card_ask_intro [data-testid="stHorizontalBlock"] { flex-wrap: wrap; row-gap: 1rem; }
+div.st-key-card_ask_intro [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 150px; }
 
 /* ------------------------------------------------------------ chat (Ask) */
 [data-testid="stChatMessage"] { background: #FBF7F0; border: 1px solid #E3D6C0; border-radius: 16px; padding: 14px 16px;
